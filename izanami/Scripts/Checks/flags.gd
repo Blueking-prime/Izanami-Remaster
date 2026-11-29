@@ -109,24 +109,29 @@ var join_refael: bool = false:
 			join_refael = value
 var guard_not_fought: bool = true
 
+var dragon_not_fought: bool = true
 var yuan_dao_side: bool = false:
 	set(value):
-		if black_dragon_side:
+		if demonkin_side:
 			yuan_dao_side = false
 		else :
 			yuan_dao_side = value
-var black_dragon_side: bool = false:
+var demonkin_side: bool = false:
 	set(value):
 		if yuan_dao_side:
-			black_dragon_side = false
+			demonkin_side = false
 		else :
-			black_dragon_side = value
+			demonkin_side = value
 var et_b_one_not_fought: bool = true
 var et_b_two_not_fought: bool = true
 var et_b_three_not_fought: bool = true
 var et_b_four_not_fought: bool = true
+var fu_huang_not_fought: bool = true
+var dragonlord_1_not_fought: bool = true
+var dragonlord_2_not_fought: bool = true
 var dragonlord_spoken_to: bool = false
 var symbiote_stabilizer: bool = false
+var fusion_deice_not_destroyed: bool = true
 
 var insurgent_intel: bool = false
 var open_secret_hideout: bool = false

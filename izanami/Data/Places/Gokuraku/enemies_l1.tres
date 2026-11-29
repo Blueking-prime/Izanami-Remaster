@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_stbj3")
+base_folder = "res://Models/Characters/Enemies/Types/RegularEnemies"
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

@@ -15,6 +15,7 @@ extends Base_Character
 @export var loot: Array[Resource]
 
 @export var heal_threshold: float = 0.8
+@export var basic_attack_chance: float = 0.5
 
 @export var map_size: Rect2i =  Rect2i(Vector2i.ZERO, Vector2(1000, 1000))
 
@@ -61,7 +62,11 @@ func update_stats():
 
 func battle_ai(player_array: Array, enemy_array: Array):
 	var skill_id = randi_range(0, get_skills().size() - 1)
-	var skill: Skill = get_skills()[skill_id]
+	var skill: Skill
+	if get_skills().size() > 0 and not Global.rand_chance(basic_attack_chance):
+		skill = get_skills()[skill_id]
+	else :
+		skill = skills.basic_attack
 
 	var target_array = player_array
 

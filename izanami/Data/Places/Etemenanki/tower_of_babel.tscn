@@ -1,8 +1,32 @@
 [gd_scene format=3 uid="uid://c4ypeu0ha3j5d"]
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_x8vga"]
+[ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="2_p606r"]
+[ext_resource type="PackedScene" uid="uid://bgpsfq06m5b46" path="res://Data/Places/Etemenanki/north_tower_boss_floor.tscn" id="2_vau47"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/7 - north-tower-conv/7-deserted-town-entrance-conv.json" id="3_n5uut"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/7 - north-tower-conv/7-zhu-mei-conv.json" id="3_nwe7p"]
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="3_p606r"]
+[ext_resource type="Resource" uid="uid://cc7jt776qgmyp" path="res://Data/Places/Etemenanki/enemies_l1.tres" id="4_n5uut"]
+[ext_resource type="Resource" uid="uid://dipbbnmwhf1v8" path="res://Data/Places/Etemenanki/enemies_l2.tres" id="5_nwe7p"]
+[ext_resource type="Resource" uid="uid://byb8icut6i44f" path="res://Data/Places/Etemenanki/item_drops_l3.tres" id="6_2yhcq"]
+[ext_resource type="Resource" uid="uid://da33c5uejp85n" path="res://Data/Gear/t4_gear.tres" id="7_7lqmf"]
 
 [node name="Babel" unique_id=1401756524 instance=ExtResource("1_x8vga")]
+
+[node name="ZhuMei" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_p606r")]
+position = Vector2(1411, 891)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+6: ExtResource("3_nwe7p")
+})
+
+[node name="EntranceTrigger" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=1295505275 instance=ExtResource("2_p606r")]
+position = Vector2(960, 1133)
+scale = Vector2(2, 2)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+6: ExtResource("3_n5uut")
+})
 
 [node name="Church" parent="." index="6" unique_id=971128350]
 visible = false
@@ -16,7 +40,25 @@ visible = false
 [node name="Apothecary" parent="." index="9" unique_id=411896941]
 visible = false
 
+[node name="Dungeon" parent="." index="10" unique_id=185818203]
+no_of_floors = 15
+no_of_layouts = 5
+dungeon_title = "Babel"
+dungeon_fixed = Array[bool]([false, false, false, false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, null, null, null, ExtResource("2_vau47")])
+dungeon_chunk_length = Array[int]([4, 5, 5, 6, 6])
+dungeon_enemies = Array[ExtResource("3_p606r")]([ExtResource("4_n5uut"), ExtResource("4_n5uut"), ExtResource("5_nwe7p"), ExtResource("5_nwe7p"), ExtResource("5_nwe7p")])
+dungeon_item_drops = Array[ExtResource("3_p606r")]([ExtResource("6_2yhcq"), ExtResource("6_2yhcq"), ExtResource("6_2yhcq"), ExtResource("6_2yhcq"), ExtResource("6_2yhcq")])
+dungeon_gear_drops = Array[ExtResource("3_p606r")]([ExtResource("7_7lqmf"), ExtResource("7_7lqmf"), ExtResource("7_7lqmf"), ExtResource("7_7lqmf"), ExtResource("7_7lqmf")])
+dungeon_MAX_ENEMIES = Array[int]([3, 3, 3, 3, 3])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8, 0.8, 0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.4, 0.5, 0.1, 0.2, 0.3])
+dungeon_gear_chance = Array[float]([0.2, 0.3, 0.1, 0.2, 0.5])
+
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
+visible = false
+
+[node name="CustomTrigger" parent="." index="13" unique_id=1206824539]
 visible = false
 
 [editable path="CanvasLayer/Overlays/Save"]

@@ -2,7 +2,45 @@
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_j7itn"]
 [ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="2_a6x4u"]
+[ext_resource type="Script" uid="uid://cwje46ywl7xsq" path="res://Data/Places/Yuan-Chao Stronghold/east_tower.gd" id="2_b2tfc"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-lui-dongmei-conv.json" id="3_4mk44"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-ragnarok-conv.json" id="3_53fp4"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-fu-huang-conv.json" id="3_asjou"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4.1 - dragon-encounter-conv/dragon-encounter-conv.json" id="3_atdkl"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-dragonlord-conv.json" id="3_fgsxs"]
 [ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="3_xvya1"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-return-conv.json" id="4_4mk44"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-fu-liang-east-conv.json" id="4_ktmqp"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-demonkin-goon-01-conv.json" id="4_u46a1"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-demonkin-goon-02-conv.json" id="5_58vo7"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/black_dragon.tscn" id="5_ktmqp"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-demonkin-goon-03-conv.json" id="6_h0dpi"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-demonkin-goon-04-conv.json" id="7_g5i4d"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-yuan-dao-reward-conv.json" id="10_kqdi2"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-yuan-dao-goon-01-conv.json" id="14_qmrsk"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-yuan-dao-goon-02-conv.json" id="15_82lp1"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-yuan-dao-goon-03-conv.json" id="16_b2tfc"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/5 - east-tower-conv/5-yuan-dao-goon-04-conv.json" id="17_82lp1"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/fu_huang.tscn" id="22_b2tfc"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/dragonlord.tscn" id="23_2edxu"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/dragonlords_dragon.tscn" id="24_fnm3i"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/dragonlord_fused.tscn" id="25_fnm3i"]
+[ext_resource type="PackedScene" uid="uid://bhd28mkqo13qy" path="res://Models/Scenes/barrier.tscn" id="26_yubef"]
+[ext_resource type="Resource" uid="uid://bncs274ip01mp" path="res://Data/Gear/t3_gear.tres" id="27_m620p"]
+[ext_resource type="PackedScene" uid="uid://mt62taplaxt5" path="res://Data/Places/Yuan-Chao Stronghold/east_tower_boss_floor.tscn" id="28_odqid"]
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="29_jnfof"]
+[ext_resource type="Resource" uid="uid://chture273vmb0" path="res://Data/Places/Yuan-Chao Stronghold/enemies_l1.tres" id="30_qo0oj"]
+[ext_resource type="Resource" uid="uid://d02wakr5wk5il" path="res://Data/Places/Yuan-Chao Stronghold/enemies_l2.tres" id="31_5jsx0"]
+[ext_resource type="Resource" uid="uid://bc5q4c5fa5wr1" path="res://Data/Places/Yuan-Chao Stronghold/item_drops_l2.tres" id="32_ctk52"]
+[ext_resource type="Resource" uid="uid://bbg3cw5r40yij" path="res://Data/Places/Yuan-Chao Stronghold/item_drops_l3.tres" id="33_fgqr5"]
+[ext_resource type="Resource" uid="uid://da33c5uejp85n" path="res://Data/Gear/t4_gear.tres" id="34_4syut"]
+
+[sub_resource type="Resource" id="Resource_sil2p"]
+script = ExtResource("3_xvya1")
+data = Dictionary[StringName, bool]({
+&"dragon_not_fought": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
 [sub_resource type="Resource" id="Resource_soed5"]
 script = ExtResource("3_xvya1")
@@ -16,10 +54,10 @@ size = Vector2(145, 1156)
 
 [sub_resource type="Resource" id="Resource_2bng1"]
 script = ExtResource("3_xvya1")
-data = Dictionary[StringName, bool]({
-&"et_b_two_not_fought": false
-})
 metadata/_custom_type_script = "uid://d3yxx42ra51hx"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82lp1"]
+size = Vector2(145, 490)
 
 [sub_resource type="Resource" id="Resource_6ajgp"]
 script = ExtResource("3_xvya1")
@@ -35,42 +73,195 @@ data = Dictionary[StringName, bool]({
 })
 metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
-[node name="EastTower" unique_id=1401756524 instance=ExtResource("1_j7itn")]
+[sub_resource type="Resource" id="Resource_82lp1"]
+script = ExtResource("3_xvya1")
+data = Dictionary[StringName, bool]({
+&"dragonlord_1_not_fought": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
-[node name="Dragonlord" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_a6x4u")]
-position = Vector2(1684, 862)
+[sub_resource type="Resource" id="Resource_b2tfc"]
+script = ExtResource("3_xvya1")
+data = Dictionary[StringName, bool]({
+&"dragonlord_2_not_fought": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
-[node name="FuHuang" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=1222301955 instance=ExtResource("2_a6x4u")]
-position = Vector2(793, 864)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnm3i"]
+size = Vector2(20, 1502)
 
-[node name="YuanDaoFight" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=1412619568 instance=ExtResource("2_a6x4u")]
-position = Vector2(793, 749)
+[node name="EastTower" unique_id=1401756524 node_paths=PackedStringArray("yuan_dao_npcs", "demonkin_npcs") instance=ExtResource("1_j7itn")]
+script = ExtResource("2_b2tfc")
+yuan_dao_npcs = NodePath("ObjectsSort/NPCs/YuanDao")
+demonkin_npcs = NodePath("ObjectsSort/NPCs/Demonkin")
+
+[node name="YuanDao" type="Node2D" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=1588031997]
+
+[node name="FuHuang" parent="ObjectsSort/NPCs/YuanDao" index="0" unique_id=1222301955 instance=ExtResource("2_a6x4u")]
+position = Vector2(1118, 959)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("3_asjou")
+})
+
+[node name="FuHuangPost" parent="ObjectsSort/NPCs/YuanDao" index="1" unique_id=1190129581 instance=ExtResource("2_a6x4u")]
+position = Vector2(1118, 959)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("10_kqdi2")
+})
+
+[node name="LuiDongmei" parent="ObjectsSort/NPCs/YuanDao" index="2" unique_id=1092560122 instance=ExtResource("2_a6x4u")]
+position = Vector2(771, 539)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("3_4mk44")
+})
+
+[node name="FuLiang" parent="ObjectsSort/NPCs/YuanDao" index="3" unique_id=677507335 instance=ExtResource("2_a6x4u")]
+position = Vector2(772, 862)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("4_ktmqp")
+})
+
+[node name="YuanDao1" parent="ObjectsSort/NPCs/YuanDao" index="4" unique_id=1440887737 instance=ExtResource("2_a6x4u")]
+position = Vector2(821, 662)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("14_qmrsk")
+})
+
+[node name="YuanDao2" parent="ObjectsSort/NPCs/YuanDao" index="5" unique_id=700446491 instance=ExtResource("2_a6x4u")]
+position = Vector2(933, 663)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("15_82lp1")
+})
+
+[node name="YuanDao3" parent="ObjectsSort/NPCs/YuanDao" index="6" unique_id=2069211525 instance=ExtResource("2_a6x4u")]
+position = Vector2(932, 782)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("16_b2tfc")
+})
+
+[node name="YuanDao4" parent="ObjectsSort/NPCs/YuanDao" index="7" unique_id=696176886 instance=ExtResource("2_a6x4u")]
+position = Vector2(821, 782)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("17_82lp1")
+})
+
+[node name="Demonkin" type="Node2D" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=288900878]
+
+[node name="Dragonlord" parent="ObjectsSort/NPCs/Demonkin" index="0" unique_id=845832440 instance=ExtResource("2_a6x4u")]
+position = Vector2(1951, 884)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("3_fgsxs")
+})
+
+[node name="DragonlordPost" parent="ObjectsSort/NPCs/Demonkin" index="1" unique_id=948529364 instance=ExtResource("2_a6x4u")]
+position = Vector2(1951, 884)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("3_fgsxs")
+})
+
+[node name="Demonkin1" parent="ObjectsSort/NPCs/Demonkin" index="2" unique_id=1128446236 instance=ExtResource("2_a6x4u")]
+position = Vector2(1951, 686)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("4_u46a1")
+})
+
+[node name="Demonkin2" parent="ObjectsSort/NPCs/Demonkin" index="3" unique_id=1430518563 instance=ExtResource("2_a6x4u")]
+position = Vector2(1817, 797)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("5_58vo7")
+})
+
+[node name="Demonkin3" parent="ObjectsSort/NPCs/Demonkin" index="4" unique_id=18823021 instance=ExtResource("2_a6x4u")]
+position = Vector2(1953, 796)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("6_h0dpi")
+})
+
+[node name="Demonkin4" parent="ObjectsSort/NPCs/Demonkin" index="5" unique_id=1247415034 instance=ExtResource("2_a6x4u")]
+position = Vector2(1816, 686)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("7_g5i4d")
+})
+
+[node name="Ragnarok" parent="ObjectsSort/NPCs/Demonkin" index="6" unique_id=1517923415 instance=ExtResource("2_a6x4u")]
+position = Vector2(1952, 566)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("3_53fp4")
+})
+
+[node name="EntranceTrigger" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=2022128534 instance=ExtResource("2_a6x4u")]
+position = Vector2(1304, 1133)
+scale = Vector2(2, 2)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+4: ExtResource("3_atdkl"),
+5: ExtResource("4_4mk44")
+})
+battles = Dictionary[int, Array]({
+4: [ExtResource("5_ktmqp")]
+})
 extra_battle_flags = Dictionary[int, PackedStringArray]({
-4: PackedStringArray("et_b_one_not_fought", "black_dragon_side")
+4: PackedStringArray("dragon_not_fought")
+})
+battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
+4: SubResource("Resource_sil2p")
+})
+sprite_texture = null
+
+[node name="YuanDaoFights" type="Node2D" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=1455327793]
+
+[node name="YuanDaoFight" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights" index="0" unique_id=1412619568 instance=ExtResource("2_a6x4u")]
+position = Vector2(323, 773)
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("et_b_one_not_fought", "demonkin_side")
 })
 battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
 4: SubResource("Resource_soed5")
 })
 
-[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/YuanDaoFight" index="0" unique_id=226285900]
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights/YuanDaoFight" index="0" unique_id=226285900]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_xvya1")
 
-[node name="YuanDaoFight2" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=116142957 instance=ExtResource("2_a6x4u")]
-position = Vector2(559, 749)
+[node name="YuanDaoFight2" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights" index="1" unique_id=116142957 instance=ExtResource("2_a6x4u")]
+position = Vector2(89, 773)
 extra_battle_flags = Dictionary[int, PackedStringArray]({
-4: PackedStringArray("et_b_two_not_fought", "black_dragon_side")
+4: PackedStringArray("et_b_two_not_fought", "demonkin_side")
 })
 battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
 4: SubResource("Resource_2bng1")
 })
 
-[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/YuanDaoFight2" index="0" unique_id=226285900]
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights/YuanDaoFight2" index="0" unique_id=226285900]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_xvya1")
 
-[node name="BlackDragonFight" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="2" unique_id=1862693056 instance=ExtResource("2_a6x4u")]
-position = Vector2(1818, 749)
+[node name="FuHuangFight" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights" index="2" unique_id=1040197332 instance=ExtResource("2_a6x4u")]
+position = Vector2(-370, 773)
+battles = Dictionary[int, Array]({
+4: [ExtResource("22_b2tfc")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("fu_huang_not_fought", "demonkin_side")
+})
+battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
+4: SubResource("Resource_2bng1")
+})
+
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/YuanDaoFights/FuHuangFight" index="0" unique_id=226285900]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_82lp1")
+
+[node name="DemonkinFights" type="Node2D" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="2" unique_id=1885557908]
+
+[node name="BlackDragonFight" parent="ObjectsSort/CutsceneTriggers/DemonkinFights" index="0" unique_id=1862693056 instance=ExtResource("2_a6x4u")]
+position = Vector2(2430, 749)
 extra_battle_flags = Dictionary[int, PackedStringArray]({
 4: PackedStringArray("et_b_one_not_fought", "yuan_dao_side")
 })
@@ -78,12 +269,12 @@ battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
 4: SubResource("Resource_6ajgp")
 })
 
-[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/BlackDragonFight" index="0" unique_id=226285900]
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/DemonkinFights/BlackDragonFight" index="0" unique_id=226285900]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_xvya1")
 
-[node name="BlackDragonFight2" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="3" unique_id=411217385 instance=ExtResource("2_a6x4u")]
-position = Vector2(2062, 749)
+[node name="BlackDragonFight2" parent="ObjectsSort/CutsceneTriggers/DemonkinFights" index="1" unique_id=411217385 instance=ExtResource("2_a6x4u")]
+position = Vector2(2674, 749)
 extra_battle_flags = Dictionary[int, PackedStringArray]({
 4: PackedStringArray("et_b_two_not_fought", "yuan_dao_side")
 })
@@ -91,15 +282,71 @@ battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
 4: SubResource("Resource_bxxin")
 })
 
-[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/BlackDragonFight2" index="0" unique_id=226285900]
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/DemonkinFights/BlackDragonFight2" index="0" unique_id=226285900]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_xvya1")
+
+[node name="DragonlordFight" parent="ObjectsSort/CutsceneTriggers/DemonkinFights" index="2" unique_id=1881652861 instance=ExtResource("2_a6x4u")]
+position = Vector2(3192, 749)
+battles = Dictionary[int, Array]({
+4: [ExtResource("23_2edxu"), ExtResource("24_fnm3i")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("et_b_two_not_fought", "yuan_dao_side")
+})
+battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
+4: SubResource("Resource_82lp1")
+})
+
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/DemonkinFights/DragonlordFight" index="0" unique_id=226285900]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_82lp1")
+
+[node name="DragonlordFight2" parent="ObjectsSort/CutsceneTriggers/DemonkinFights" index="3" unique_id=1218353700 instance=ExtResource("2_a6x4u")]
+position = Vector2(3539, 749)
+battles = Dictionary[int, Array]({
+4: [ExtResource("25_fnm3i")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("et_b_two_not_fought", "yuan_dao_side")
+})
+battle_set_flags = Dictionary[int, ExtResource("3_xvya1")]({
+4: SubResource("Resource_b2tfc")
+})
+
+[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/DemonkinFights/DragonlordFight2" index="0" unique_id=226285900]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_82lp1")
+
+[node name="DemonkinBarrier" parent="ObjectsSort/Barriers" parent_id_path=PackedInt32Array(660711449) index="0" unique_id=1564323056 instance=ExtResource("26_yubef")]
+position = Vector2(2113, 748)
+states = Dictionary[int, bool]({
+4: true
+})
+extra_checks = Array[StringName]([&"yuan_dao_side"])
+
+[node name="CollisionShape2D" parent="ObjectsSort/Barriers/DemonkinBarrier" index="0" unique_id=243484287]
+shape = SubResource("RectangleShape2D_fnm3i")
+
+[node name="YuanDaoBarrier" parent="ObjectsSort/Barriers" parent_id_path=PackedInt32Array(660711449) index="1" unique_id=13612406 instance=ExtResource("26_yubef")]
+position = Vector2(688, 748)
+states = Dictionary[int, bool]({
+4: true
+})
+extra_checks = Array[StringName]([&"demonkin_side"])
+
+[node name="CollisionShape2D" parent="ObjectsSort/Barriers/YuanDaoBarrier" index="0" unique_id=243484287]
+shape = SubResource("RectangleShape2D_fnm3i")
+
+[node name="Entrance" parent="." index="5" unique_id=1069221630]
+position = Vector2(1304, 1133)
 
 [node name="Church" parent="." index="6" unique_id=971128350]
 visible = false
 
 [node name="Smithy" parent="." index="7" unique_id=1205182863]
-position = Vector2(1181, 298)
+position = Vector2(954, 202)
+stock = ExtResource("27_m620p")
 
 [node name="SlaveMarket" parent="." index="8" unique_id=213523245]
 visible = false
@@ -108,7 +355,20 @@ visible = false
 visible = false
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
-visible = false
+position = Vector2(1838, 216)
+no_of_floors = 10
+no_of_layouts = 4
+dungeon_title = "EastTower"
+dungeon_fixed = Array[bool]([false, false, false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, null, null, ExtResource("28_odqid")])
+dungeon_chunk_length = Array[int]([3, 4, 4, 5])
+dungeon_enemies = Array[ExtResource("29_jnfof")]([ExtResource("30_qo0oj"), ExtResource("30_qo0oj"), ExtResource("31_5jsx0"), ExtResource("31_5jsx0")])
+dungeon_item_drops = Array[ExtResource("29_jnfof")]([ExtResource("32_ctk52"), ExtResource("32_ctk52"), ExtResource("33_fgqr5"), ExtResource("33_fgqr5")])
+dungeon_gear_drops = Array[ExtResource("29_jnfof")]([ExtResource("27_m620p"), ExtResource("27_m620p"), ExtResource("34_4syut"), ExtResource("34_4syut")])
+dungeon_MAX_ENEMIES = Array[int]([3, 3, 3, 3])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8, 0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.4, 0.5, 0.1, 0.2])
+dungeon_gear_chance = Array[float]([0.2, 0.3, 0.1, 0.2])
 
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
 visible = false
@@ -116,10 +376,15 @@ visible = false
 [node name="CustomTrigger" parent="." index="13" unique_id=1206824539]
 visible = false
 
-[editable path="ObjectsSort/CutsceneTriggers/YuanDaoFight"]
-[editable path="ObjectsSort/CutsceneTriggers/YuanDaoFight2"]
-[editable path="ObjectsSort/CutsceneTriggers/BlackDragonFight"]
-[editable path="ObjectsSort/CutsceneTriggers/BlackDragonFight2"]
+[editable path="ObjectsSort/CutsceneTriggers/YuanDaoFights/YuanDaoFight"]
+[editable path="ObjectsSort/CutsceneTriggers/YuanDaoFights/YuanDaoFight2"]
+[editable path="ObjectsSort/CutsceneTriggers/YuanDaoFights/FuHuangFight"]
+[editable path="ObjectsSort/CutsceneTriggers/DemonkinFights/BlackDragonFight"]
+[editable path="ObjectsSort/CutsceneTriggers/DemonkinFights/BlackDragonFight2"]
+[editable path="ObjectsSort/CutsceneTriggers/DemonkinFights/DragonlordFight"]
+[editable path="ObjectsSort/CutsceneTriggers/DemonkinFights/DragonlordFight2"]
+[editable path="ObjectsSort/Barriers/DemonkinBarrier"]
+[editable path="ObjectsSort/Barriers/YuanDaoBarrier"]
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

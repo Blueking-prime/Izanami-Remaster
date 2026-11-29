@@ -5,6 +5,7 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-refael-conv.json" id="2_ufyf7"]
 [ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="4_3fh1u"]
 [ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="5_n0o6j"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-refael-entry-conv.json" id="6_7gqif"]
 
 [sub_resource type="Resource" id="Resource_cabmq"]
 script = ExtResource("5_n0o6j")
@@ -34,6 +35,10 @@ battle_set_flags = Dictionary[int, ExtResource("5_n0o6j")]({
 
 [node name="RefaelRoomEntry" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=168777189 instance=ExtResource("4_3fh1u")]
 position = Vector2(312, 312)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+3: ExtResource("6_7gqif")
+})
 
 [editable path="ObjectsSort/CutsceneTriggers/Boss"]
 [editable path="CanvasLayer/Overlays/Save"]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://mt62taplaxt5"]
+
+[ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="1_nnuvc"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/demonkin_fusion_device.tscn" id="2_ueuhy"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="5_eiboh"]
+
+[sub_resource type="Resource" id="Resource_okkng"]
+script = ExtResource("5_eiboh")
+data = Dictionary[StringName, bool]({
+&"fusion_deice_not_destroyed": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
+
+[node name="CaliburnFloor" unique_id=1510255609 instance=ExtResource("1_nnuvc")]
+dungeon_name = "Prisons"
+town = &"Prisons"
+
+[node name="Boss" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=845832440]
+battles = Dictionary[int, Array]({
+4: [ExtResource("2_ueuhy")],
+5: [ExtResource("2_ueuhy")],
+6: [ExtResource("2_ueuhy")],
+7: [ExtResource("2_ueuhy")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("fusion_deice_not_destroyed"),
+5: PackedStringArray("fusion_deice_not_destroyed"),
+6: PackedStringArray("fusion_deice_not_destroyed"),
+7: PackedStringArray("fusion_deice_not_destroyed")
+})
+battle_set_flags = Dictionary[int, ExtResource("5_eiboh")]({
+4: SubResource("Resource_okkng"),
+5: SubResource("Resource_okkng"),
+6: SubResource("Resource_okkng"),
+7: SubResource("Resource_okkng")
+})
+
+[editable path="ObjectsSort/CutsceneTriggers/Boss"]
+[editable path="CanvasLayer/Overlays/Save"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

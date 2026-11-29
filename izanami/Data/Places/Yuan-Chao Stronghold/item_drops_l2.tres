@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://bc5q4c5fa5wr1"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_camw0"]
+
+[resource]
+script = ExtResource("1_camw0")
+base_folder = "res://Data/Items"
+excludes = Array[String](["koban_coin.tres", "panacea.tres"])
+metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

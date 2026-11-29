@@ -130,6 +130,9 @@ func remove_from_party(player: Player):
 		else:
 			switch_leader(0)
 
+	player.gear.unequip_gear('head')
+	player.gear.unequip_gear('weapon')
+	player.gear.unequip_gear('body')
 	remove_child(player)
 	load_party()
 	player.gear.inventory = null

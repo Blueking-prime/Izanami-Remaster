@@ -2,71 +2,144 @@
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_d4xe5"]
 [ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="2_bdfll"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-kobaneko-conv.json" id="3_0qegm"]
 [ext_resource type="PackedScene" uid="uid://bhd28mkqo13qy" path="res://Models/Scenes/barrier.tscn" id="3_bdfll"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-layabout-ashura-corps-01-conv.json" id="3_kbnjk"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-kobaneko-conv.json" id="4_4styo"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-layabout-ashura-corps-02-conv.json" id="4_8tjeb"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-ashura-o-conv.json" id="5_4styo"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-layabout-ashura-corps-03-conv.json" id="5_6gd8b"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-kobaneko-conv.json" id="5_tqy45"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-ashura-o-conv.json" id="6_gh27j"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-layabout-ashura-corps-01-conv.json" id="6_kx4yl"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-slave-market-npc-01-conv.json" id="6_t0k0l"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-slave-market-npc-02-conv.json" id="7_k778h"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-slave-market-npc-03-conv.json" id="8_3xxgo"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-layabout-ashura-corps-02-conv.json" id="8_gh27j"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/ashura_o.tscn" id="8_w6fxn"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-slave-market-npc-04-conv.json" id="9_mvb48"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="9_vce60"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-layabout-ashura-corps-03-conv.json" id="10_tqy45"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-layabout-ashura-corps-01-conv.json" id="12_0jwe7"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-slave-market-npc-01-conv.json" id="12_2d8we"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-slave-market-npc-02-conv.json" id="14_ixtoe"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-layabout-ashura-corps-02-conv.json" id="15_7hmhh"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-slave-market-npc-03-conv.json" id="16_5ak23"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-layabout-ashura-corps-03-conv.json" id="18_cy3r7"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/6 - yomotsu-2-conv/6-slave-market-npc-04-conv.json" id="18_twrfk"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-01-conv.json" id="21_f70y0"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-intro-conv.json" id="21_gh27j"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-02-conv.json" id="24_1o5ui"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-03-conv.json" id="27_gwlhp"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-04-conv.json" id="30_hc3ws"]
+[ext_resource type="PackedScene" uid="uid://b3mnq6om7euyp" path="res://Data/Places/Yomotsu-Hirasaka/yomotsu_boss_floor.tscn" id="33_1o5ui"]
+[ext_resource type="Script" uid="uid://bn6tdwm4hho4f" path="res://Models/Scenes/Town/dungeon_town.gd" id="34_gwlhp"]
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="35_hc3ws"]
+[ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="36_3neid"]
+[ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="37_lqhuc"]
+[ext_resource type="Resource" uid="uid://umirx22rugjw" path="res://Configs/all_gear.tres" id="38_p5mfy"]
+
+[sub_resource type="Resource" id="Resource_2d8we"]
+script = ExtResource("9_vce60")
+data = Dictionary[StringName, bool]({
+&"ashura_o_fought": true
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ndgr8"]
+radius = 170.012
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ujed2"]
+polygon = PackedVector2Array(120, 123, 120, -126, -123, -126, -123, 123)
 
 [node name="YomotsuHirasaka" unique_id=1401756524 instance=ExtResource("1_d4xe5")]
 entrance = Vector2(0, 0)
 
 [node name="Kobaneko" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_bdfll")]
 position = Vector2(663.99994, 560)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+1: ExtResource("3_0qegm"),
+5: ExtResource("4_4styo"),
+7: ExtResource("5_tqy45")
+})
 
 [node name="Ashura-O" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=786942742 instance=ExtResource("2_bdfll")]
-position = Vector2(1291.9999, 563)
+position = Vector2(1415, 835)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+1: ExtResource("5_4styo"),
+7: ExtResource("6_gh27j")
+})
+battles = Dictionary[int, Array]({
+7: [ExtResource("8_w6fxn")]
+})
+battle_set_flags = Dictionary[int, ExtResource("9_vce60")]({
+7: SubResource("Resource_2d8we")
+})
 
-[node name="AshuraCorps1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=347093550 instance=ExtResource("2_bdfll")]
+[node name="AshuraCorps1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=347093550 instance=ExtResource("2_bdfll")]
 position = Vector2(-269, 360)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("3_kbnjk")
+0: ExtResource("3_kbnjk"),
+5: ExtResource("6_kx4yl"),
+7: ExtResource("12_0jwe7")
 })
 
-[node name="AshuraCorps2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=374873736 instance=ExtResource("2_bdfll")]
+[node name="AshuraCorps2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=374873736 instance=ExtResource("2_bdfll")]
 position = Vector2(-361, 586)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("4_8tjeb")
+0: ExtResource("4_8tjeb"),
+5: ExtResource("8_gh27j"),
+7: ExtResource("15_7hmhh")
 })
 
-[node name="AshuraCorps3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=166741634 instance=ExtResource("2_bdfll")]
+[node name="AshuraCorps3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=166741634 instance=ExtResource("2_bdfll")]
 position = Vector2(-439, 360)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("5_6gd8b")
+0: ExtResource("5_6gd8b"),
+5: ExtResource("10_tqy45"),
+7: ExtResource("18_cy3r7")
 })
 
-[node name="SlaveMarket1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=475192953 instance=ExtResource("2_bdfll")]
+[node name="SlaveMarket1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=475192953 instance=ExtResource("2_bdfll")]
 position = Vector2(2645, 646)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("6_t0k0l")
+0: ExtResource("6_t0k0l"),
+5: ExtResource("12_2d8we"),
+7: ExtResource("21_f70y0")
 })
 
-[node name="SlaveMarket2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="7" unique_id=437865458 instance=ExtResource("2_bdfll")]
+[node name="SlaveMarket2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=437865458 instance=ExtResource("2_bdfll")]
 position = Vector2(2514, 646)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("7_k778h")
+0: ExtResource("7_k778h"),
+5: ExtResource("14_ixtoe"),
+7: ExtResource("24_1o5ui")
 })
 
-[node name="SlaveMarket3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="8" unique_id=584874203 instance=ExtResource("2_bdfll")]
+[node name="SlaveMarket3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="7" unique_id=584874203 instance=ExtResource("2_bdfll")]
 position = Vector2(2643, 809)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-1: ExtResource("8_3xxgo")
+0: ExtResource("8_3xxgo"),
+5: ExtResource("16_5ak23"),
+7: ExtResource("27_gwlhp")
 })
 
-[node name="SlaveMarket4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="9" unique_id=317338969 instance=ExtResource("2_bdfll")]
+[node name="SlaveMarket4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="8" unique_id=317338969 instance=ExtResource("2_bdfll")]
 position = Vector2(2515, 809)
 cutscenes = Dictionary[int, Resource]({
+0: ExtResource("9_mvb48"),
+5: ExtResource("18_twrfk"),
+7: ExtResource("30_hc3ws")
+})
+
+[node name="EntranceTrigger" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=1742645006 instance=ExtResource("2_bdfll")]
+position = Vector2(960, 1133)
+scale = Vector2(2, 2)
+cutscenes = Dictionary[int, Resource]({
 0: null,
-1: ExtResource("9_mvb48")
+7: ExtResource("21_gh27j")
 })
 
 [node name="DungeonBarrier" parent="ObjectsSort/Barriers" parent_id_path=PackedInt32Array(660711449) index="0" unique_id=1564323056 instance=ExtResource("3_bdfll")]
@@ -76,6 +149,38 @@ states = Dictionary[int, bool]({
 7: true
 })
 extra_checks = Array[StringName]([&"ashura_o_fought"])
+
+[node name="Dungeon" parent="." index="10" unique_id=185818203]
+dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("33_1o5ui")])
+
+[node name="Dungeon2" type="StaticBody2D" parent="." index="11" unique_id=962465035]
+position = Vector2(1644, 718)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("34_gwlhp")
+dungeon_title = "Test"
+dungeon_fixed = Array[bool]([false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("33_1o5ui")])
+dungeon_chunk_length = Array[int]([3, 4])
+dungeon_enemies = Array[ExtResource("35_hc3ws")]([ExtResource("36_3neid"), ExtResource("36_3neid")])
+dungeon_item_drops = Array[ExtResource("35_hc3ws")]([ExtResource("37_lqhuc"), ExtResource("37_lqhuc")])
+dungeon_gear_drops = Array[ExtResource("35_hc3ws")]([ExtResource("38_p5mfy"), ExtResource("38_p5mfy")])
+dungeon_MAX_ENEMIES = Array[int]([1, 2])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.2, 0.2])
+dungeon_gear_chance = Array[float]([0.5, 0.5])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dungeon2" index="0" unique_id=414138835]
+shape = SubResource("CircleShape2D_ndgr8")
+
+[node name="Label" type="Label" parent="Dungeon2" index="1" unique_id=2026320745]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Dungeon"
+metadata/_edit_use_anchors_ = true
+
+[node name="LightOccluder2D4" type="LightOccluder2D" parent="Dungeon2" index="2" unique_id=1668601713]
+occluder = SubResource("OccluderPolygon2D_ujed2")
 
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]

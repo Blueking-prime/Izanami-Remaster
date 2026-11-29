@@ -19,7 +19,14 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-03-conv.json" id="10_rjnaw"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-04-conv.json" id="11_052d2"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-05-conv.json" id="12_glgma"]
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="21_3bftv"]
 [ext_resource type="PackedScene" uid="uid://nkb8ul07e50h" path="res://Data/Places/Gokuraku/south_tower_boss_floor.tscn" id="21_4sadx"]
+[ext_resource type="Resource" uid="uid://cbyfrpetfxit3" path="res://Data/Places/Gokuraku/enemies_l1.tres" id="22_s65hf"]
+[ext_resource type="Resource" uid="uid://dxh7hda1pyccy" path="res://Data/Places/Gokuraku/enemies_l2.tres" id="23_32s1s"]
+[ext_resource type="Resource" uid="uid://davu4ccrtl07i" path="res://Data/Places/Gokuraku/item_drops_l2.tres" id="24_p356e"]
+[ext_resource type="Resource" uid="uid://c6crlumywq0j6" path="res://Data/Places/Gokuraku/item_drops_l3.tres" id="25_57u2n"]
+[ext_resource type="Resource" uid="uid://iadtya660esv" path="res://Data/Gear/t2_gear.tres" id="26_lhug7"]
+[ext_resource type="Resource" uid="uid://bncs274ip01mp" path="res://Data/Gear/t3_gear.tres" id="27_nqe8h"]
 
 [sub_resource type="Resource" id="Resource_gby1l"]
 script = ExtResource("6_glgma")
@@ -141,12 +148,13 @@ visible = false
 visible = false
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
-visible = false
-position = Vector2(957, 66.00001)
-scale = Vector2(0.2, 0.2)
+position = Vector2(957, 193)
 no_of_floors = 5
 dungeon_title = "Gokuraku"
 dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("21_4sadx")])
+dungeon_enemies = Array[ExtResource("21_3bftv")]([ExtResource("22_s65hf"), ExtResource("23_32s1s")])
+dungeon_item_drops = Array[ExtResource("21_3bftv")]([ExtResource("24_p356e"), ExtResource("25_57u2n")])
+dungeon_gear_drops = Array[ExtResource("21_3bftv")]([ExtResource("26_lhug7"), ExtResource("27_nqe8h")])
 
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
 visible = false

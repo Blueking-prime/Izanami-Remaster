@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bgpsfq06m5b46"]
+
+[ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="1_f7n3u"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/7 - north-tower-conv/7-babel-chaos-conv.json" id="2_5inre"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/babel_chaos.tscn" id="3_pyebx"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="4_o7r20"]
+[ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="5_1hted"]
+
+[sub_resource type="Resource" id="Resource_n5uut"]
+script = ExtResource("4_o7r20")
+data = Dictionary[StringName, bool]({
+&"babel_chaos_orb": true
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
+
+[node name="RefaelFloor" unique_id=1510255609 instance=ExtResource("1_f7n3u")]
+dungeon_name = "Prisons"
+town = &"Prisons"
+
+[node name="Boss" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=845832440]
+cutscenes = Dictionary[int, Resource]({
+0: null,
+6: ExtResource("2_5inre")
+})
+battles = Dictionary[int, Array]({
+6: [ExtResource("3_pyebx")]
+})
+battle_set_flags = Dictionary[int, ExtResource("4_o7r20")]({
+6: SubResource("Resource_n5uut")
+})
+
+[node name="RefaelRoomEntry" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=168777189 instance=ExtResource("5_1hted")]
+position = Vector2(312, 312)
+
+[editable path="ObjectsSort/CutsceneTriggers/Boss"]
+[editable path="CanvasLayer/Overlays/Save"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

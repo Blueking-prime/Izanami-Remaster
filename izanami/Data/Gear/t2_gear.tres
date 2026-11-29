@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://iadtya660esv"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_6gmlx"]
+
+[resource]
+script = ExtResource("1_6gmlx")
+base_folder = "res://Data/Gear/Tier2"
+excludes = Array[String](["royal_armour.tres", "mask_of_ichor.tres"])
+metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

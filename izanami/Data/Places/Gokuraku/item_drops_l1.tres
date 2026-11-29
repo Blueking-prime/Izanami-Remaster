@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_qq30k")
-resource_array = null
-scene_array = null
+base_folder = "res://Data/Items"
+excludes = Array[String](["koban_coin.tres", "panacea.tres", "sencha_tea.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

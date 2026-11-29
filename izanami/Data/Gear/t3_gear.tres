@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://bncs274ip01mp"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_53bph"]
+
+[resource]
+script = ExtResource("1_53bph")
+base_folder = "res://Data/Gear/Tier3"
+metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

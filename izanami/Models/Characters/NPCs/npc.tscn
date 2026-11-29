@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b7n03nsf3sf1j" path="res://Models/Characters/NPCs/npc.gd" id="1_45exu"]
 [ext_resource type="Texture2D" uid="uid://4wrb6xe7w3o3" path="res://Assets/Art/icon.svg" id="1_yxwxv"]
-[ext_resource type="JSON" path="res://Assets/Cutscenes/test_cutscene.json" id="2_bq6y0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_45exu"]
 radius = 25.0
@@ -12,11 +11,8 @@ collision_layer = 128
 collision_mask = 0
 script = ExtResource("1_45exu")
 cutscenes = Dictionary[int, Resource]({
-0: ExtResource("2_bq6y0")
+0: null
 })
-battles = null
-extra_battle_flags = null
-battle_set_flags = null
 sprite_texture = ExtResource("1_yxwxv")
 label = NodePath("Label")
 sprite = NodePath("Sprite2D")

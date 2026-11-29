@@ -17,10 +17,10 @@
 [ext_resource type="Resource" uid="uid://dg12tyl1rx3q5" path="res://Data/Places/Prisons/enemies_l1.tres" id="16_70o4e"]
 [ext_resource type="Resource" uid="uid://brcldafmrooc1" path="res://Data/Places/Prisons/item_drops_l1.tres" id="17_6pjyf"]
 [ext_resource type="Resource" uid="uid://okidkpcnwcgk" path="res://Data/Places/Prisons/enemies_l2.tres" id="17_737p1"]
-[ext_resource type="Resource" uid="uid://kpxvya64kwm7" path="res://Data/Places/Prisons/item_drops_l2.tres" id="18_6q7ec"]
-[ext_resource type="Resource" uid="uid://br0gqokqfk4yo" path="res://Data/Places/Prisons/boss_floor_drops.tres" id="19_ajdk7"]
-[ext_resource type="Resource" uid="uid://1av45702vvor" path="res://Data/Places/Prisons/gear_drops_l1.tres" id="20_6q7ec"]
-[ext_resource type="Resource" uid="uid://oiqe03o8gomf" path="res://Data/Places/Prisons/gear_drops_l2.tres" id="21_ajdk7"]
+[ext_resource type="Resource" uid="uid://ddwmwiocjoxbf" path="res://Data/Places/Prisons/item_drops_l2.tres" id="18_6q7ec"]
+[ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="19_6pjyf"]
+[ext_resource type="Resource" uid="uid://cyj6bcmkt4mjo" path="res://Data/Places/Prisons/item_drops_l3.tres" id="19_6q7ec"]
+[ext_resource type="Resource" uid="uid://iadtya660esv" path="res://Data/Gear/t2_gear.tres" id="20_6q7ec"]
 
 [sub_resource type="Resource" id="Resource_5el7e"]
 script = ExtResource("10_6aa1h")
@@ -138,8 +138,8 @@ dungeon_fixed = Array[bool]([false, false, true])
 dungeon_fixed_layouts = Array[PackedScene]([null, null, ExtResource("13_6q7ec")])
 dungeon_chunk_length = Array[int]([3, 3])
 dungeon_enemies = Array[ExtResource("15_4s53a")]([ExtResource("16_70o4e"), ExtResource("17_737p1")])
-dungeon_item_drops = Array[ExtResource("15_4s53a")]([ExtResource("17_6pjyf"), ExtResource("18_6q7ec"), ExtResource("19_ajdk7")])
-dungeon_gear_drops = Array[ExtResource("15_4s53a")]([ExtResource("20_6q7ec"), ExtResource("21_ajdk7")])
+dungeon_item_drops = Array[ExtResource("15_4s53a")]([ExtResource("17_6pjyf"), ExtResource("18_6q7ec"), ExtResource("19_6q7ec")])
+dungeon_gear_drops = Array[ExtResource("15_4s53a")]([ExtResource("19_6pjyf"), ExtResource("19_6pjyf"), ExtResource("20_6q7ec")])
 dungeon_MAX_ENEMIES = Array[int]([2, 3])
 dungeon_enemy_spawn_chance = Array[float]([0.6, 0.8])
 dungeon_treasure_spawn_chance = Array[float]([0.2, 0.3])

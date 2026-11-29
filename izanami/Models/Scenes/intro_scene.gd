@@ -31,6 +31,11 @@ func implement_starting_materials(player: Player):
 		'Doctor':
 			for i in 10:
 				Global.players.inventory.add_entry(Global.get_resource('Medicine', 'Item'))
+		'Destitute':
+			var gear: Gear = Global.get_resource('Wool Cap', 'Gear')
+			Global.players.inventory.add_entry(gear)
+			player.gear.equip_gear(gear)
+
 
 func play_post_select_intro():
 	Global.set_seed()
