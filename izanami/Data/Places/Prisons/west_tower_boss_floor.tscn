@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://by7epox1eodv"]
+
+[ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="1_vesbr"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-caliburn-conv.json" id="2_cabmq"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-caliburn-defeat-conv.json" id="3_7riej"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/caliburn.tscn" id="4_vdqf7"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="5_xj4h3"]
+
+[sub_resource type="Resource" id="Resource_ajdk7"]
+script = ExtResource("5_xj4h3")
+data = Dictionary[StringName, bool]({
+&"caliburn_orb": true
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
+
+[node name="CaliburnFloor" unique_id=1510255609 instance=ExtResource("1_vesbr")]
+dungeon_name = "Prisons"
+town = &"Prisons"
+
+[node name="Boss" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=845832440]
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("2_cabmq"),
+3: ExtResource("3_7riej")
+})
+battles = Dictionary[int, Array]({
+2: [ExtResource("4_vdqf7")]
+})
+battle_set_flags = Dictionary[int, ExtResource("5_xj4h3")]({
+2: SubResource("Resource_ajdk7")
+})
+
+[editable path="ObjectsSort/CutsceneTriggers/Boss"]
+[editable path="CanvasLayer/Overlays/Save"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

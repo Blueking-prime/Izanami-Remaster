@@ -29,14 +29,21 @@ func set_key_text():
 	var event: InputEvent = get_key_event()
 	if event is InputEventKey:
 		button.text = event.as_text_keycode()
-
+	#elif event is InputEventJoypadButton:
+		#button.text = Checks.input_map.get_joypad_button_text(event.button_index)
 
 func check_duplicate_assignment(event: InputEvent):
 	for i in get_tree().get_nodes_in_group("rebinds"): if i.action_name != action_name:
 		match input_type:
 			0: if i.get_key_event().keycode == event.keycode: i.call_deferred('rebind_action', get_key_event())
 
+func check_blocked_assignments(event: InputEvent) -> bool:
+	#Fill in filter logic
+	return false
+
 func rebind_action(event: InputEventKey):
+	if check_blocked_assignments(event): return
+
 	check_duplicate_assignment(event)
 
 	InputMap.action_erase_events(action_name)

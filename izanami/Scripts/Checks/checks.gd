@@ -60,6 +60,10 @@ var dungeons: Dictionary = {
 	'test': {
 		'level': 2,
 		'boss_floor': 2
+	},
+	'prisons': {
+		'level': 1,
+		'boss_floor': 10
 	}
 }
 

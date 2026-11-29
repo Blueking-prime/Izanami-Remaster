@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dt2lmeeqmhqj0"]
 
-[ext_resource type="PackedScene" path="res://Models/Scenes/location.tscn" id="1_pweoc"]
+[ext_resource type="PackedScene" uid="uid://d4fsdqxn6alxo" path="res://Models/Scenes/location.tscn" id="1_pweoc"]
 [ext_resource type="Script" uid="uid://bec8jnwutx78b" path="res://Models/Scenes/Dungeon/dungeon.gd" id="2_g8y5j"]
 [ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="3_khi17"]
-[ext_resource type="Script" path="res://Models/Scenes/Dungeon/dungeon_map.gd" id="3_kk8fo"]
+[ext_resource type="Script" uid="uid://cl1xfi8potiq4" path="res://Models/Scenes/Dungeon/dungeon_map.gd" id="3_kk8fo"]
 [ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="4_1cpbm"]
 [ext_resource type="Resource" uid="uid://umirx22rugjw" path="res://Configs/all_gear.tres" id="5_uay2u"]
-[ext_resource type="Script" path="res://Models/Scenes/Dungeon/wall_chunks.gd" id="7_yj5q6"]
-[ext_resource type="PackedScene" path="res://Models/Scenes/Dungeon/Chunk.tscn" id="8_yjhow"]
-[ext_resource type="Script" path="res://Models/Scenes/Dungeon/dungeon_enemy_display.gd" id="11_co7ba"]
+[ext_resource type="Script" uid="uid://b75f6fmdm2y1x" path="res://Models/Scenes/Dungeon/wall_chunks.gd" id="7_yj5q6"]
+[ext_resource type="PackedScene" uid="uid://vssfk8x0qnt2" path="res://Models/Scenes/Dungeon/Chunk.tscn" id="8_yjhow"]
+[ext_resource type="Script" uid="uid://6hw0pek0fysd" path="res://Models/Scenes/Dungeon/dungeon_enemy_display.gd" id="11_co7ba"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_f2ske"]
 
@@ -118,7 +118,8 @@ enemy_level = 1
 dungeon_name = "test"
 fixed_layout = false
 fixed_exit = Vector2i(0, 0)
-town = ""
+town = &"YomotsuHirasaka"
+cur_floor = 0
 item_drop_group = ExtResource("4_1cpbm")
 gear_drop_group = ExtResource("5_uay2u")
 enemy_spawn_chance_per_battle = 0.6
@@ -166,13 +167,14 @@ offset_right = 8.0
 offset_bottom = 8.0
 
 [node name="EnemyDisplay" type="PanelContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(688247954) index="3" unique_id=285730089 node_paths=PackedStringArray("container")]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -40.0
-offset_right = 40.0
-offset_bottom = -30.0
+offset_left = 11.0
+offset_top = -106.0
+offset_right = 60.0
+offset_bottom = -43.0
 grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -202,6 +204,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="FloorIndicator" type="PanelContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(688247954) index="5" unique_id=207685416]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = -9.0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/FloorIndicator" index="0" unique_id=85156636]
+layout_mode = 2
+text = "Floor 1"
 
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]

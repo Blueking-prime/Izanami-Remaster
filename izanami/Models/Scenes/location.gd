@@ -114,6 +114,9 @@ func _post_lacrima():
 func _post_north_tower():
 	_post_lacrima()
 
+func ability_flags():
+	pass
+
 func size() -> Vector2:
 	if tilemap:
 		var _size: Vector2 = tilemap.get_used_rect().size  * TILEMAP_CELL_SIZE

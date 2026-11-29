@@ -2,15 +2,112 @@
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_inqw0"]
 [ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="2_iqdpw"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-beatrix-trapped-conv.json" id="3_4tvt1"]
 [ext_resource type="PackedScene" uid="uid://bhd28mkqo13qy" path="res://Models/Scenes/barrier.tscn" id="3_i0xtu"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-fu-liang-trapped-conv.json" id="4_75shj"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-demon-01-conv.json" id="5_8crm0"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-demon-02-conv.json" id="6_ff5fv"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-human-01-conv.json" id="7_lwjce"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-human-02-conv.json" id="8_5el7e"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-jail-entry-scene-conv.json" id="9_5el7e"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="10_6aa1h"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/RegularEnemies/iron_gigas.tscn" id="10_u2kaj"]
+[ext_resource type="PackedScene" uid="uid://by7epox1eodv" path="res://Data/Places/Prisons/west_tower_boss_floor.tscn" id="13_6q7ec"]
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="15_4s53a"]
+[ext_resource type="Resource" uid="uid://dg12tyl1rx3q5" path="res://Data/Places/Prisons/enemies_l1.tres" id="16_70o4e"]
+[ext_resource type="Resource" uid="uid://brcldafmrooc1" path="res://Data/Places/Prisons/item_drops_l1.tres" id="17_6pjyf"]
+[ext_resource type="Resource" uid="uid://okidkpcnwcgk" path="res://Data/Places/Prisons/enemies_l2.tres" id="17_737p1"]
+[ext_resource type="Resource" uid="uid://kpxvya64kwm7" path="res://Data/Places/Prisons/item_drops_l2.tres" id="18_6q7ec"]
+[ext_resource type="Resource" uid="uid://br0gqokqfk4yo" path="res://Data/Places/Prisons/boss_floor_drops.tres" id="19_ajdk7"]
+[ext_resource type="Resource" uid="uid://1av45702vvor" path="res://Data/Places/Prisons/gear_drops_l1.tres" id="20_6q7ec"]
+[ext_resource type="Resource" uid="uid://oiqe03o8gomf" path="res://Data/Places/Prisons/gear_drops_l2.tres" id="21_ajdk7"]
+
+[sub_resource type="Resource" id="Resource_5el7e"]
+script = ExtResource("10_6aa1h")
+data = Dictionary[StringName, bool]({
+&"jail_key": true,
+&"keeper_not_fought": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
 [node name="Prisons" unique_id=1401756524 instance=ExtResource("1_inqw0")]
 
 [node name="Beatrix" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_iqdpw")]
-position = Vector2(592.00006, 705)
+position = Vector2(596, 692)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("3_4tvt1")
+})
+battles = Dictionary[int, Array]({})
+extra_battle_flags = Dictionary[int, Array]({})
+battle_set_flags = Dictionary[int, Array]({})
+speed = 100.0
 
 [node name="FuLiang" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=959031724 instance=ExtResource("2_iqdpw")]
 position = Vector2(1259.0001, 693.00006)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("4_75shj")
+})
+speed = 100.0
+
+[node name="DPrisoner1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=667529352 instance=ExtResource("2_iqdpw")]
+position = Vector2(1260, 864)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("5_8crm0")
+})
+speed = 100.0
+
+[node name="DPrisoner2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=167496614 instance=ExtResource("2_iqdpw")]
+position = Vector2(596, 863)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("6_ff5fv")
+})
+speed = 100.0
+
+[node name="HPrisoner1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=1949363714 instance=ExtResource("2_iqdpw")]
+position = Vector2(1261, 1024)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("7_lwjce")
+})
+speed = 100.0
+
+[node name="HPrisoner2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=684731096 instance=ExtResource("2_iqdpw")]
+position = Vector2(597, 1023)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("8_5el7e")
+})
+speed = 100.0
+
+[node name="JailKeeper" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=1027320075 instance=ExtResource("2_iqdpw")]
+position = Vector2(948, 595)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("9_5el7e")
+})
+battles = Dictionary[int, Array]({
+2: [ExtResource("10_u2kaj")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+2: PackedStringArray("keeper_antagonized", "keeper_not_fought")
+})
+battle_set_flags = Dictionary[int, ExtResource("10_6aa1h")]({
+2: SubResource("Resource_5el7e")
+})
+speed = 100.0
+
+[node name="EntranceTrigger" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=309046219 instance=ExtResource("2_iqdpw")]
+position = Vector2(960, 1133)
+scale = Vector2(2, 2)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+2: ExtResource("9_5el7e")
+})
+speed = 100.0
 
 [node name="DungeonBarrier" parent="ObjectsSort/Barriers" parent_id_path=PackedInt32Array(660711449) index="0" unique_id=1564323056 instance=ExtResource("3_i0xtu")]
 position = Vector2(908, 281)
@@ -34,6 +131,19 @@ visible = false
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
 position = Vector2(908, 281)
+no_of_floors = 7
+no_of_layouts = 3
+dungeon_title = "Prisons"
+dungeon_fixed = Array[bool]([false, false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, null, ExtResource("13_6q7ec")])
+dungeon_chunk_length = Array[int]([3, 3])
+dungeon_enemies = Array[ExtResource("15_4s53a")]([ExtResource("16_70o4e"), ExtResource("17_737p1")])
+dungeon_item_drops = Array[ExtResource("15_4s53a")]([ExtResource("17_6pjyf"), ExtResource("18_6q7ec"), ExtResource("19_ajdk7")])
+dungeon_gear_drops = Array[ExtResource("15_4s53a")]([ExtResource("20_6q7ec"), ExtResource("21_ajdk7")])
+dungeon_MAX_ENEMIES = Array[int]([2, 3])
+dungeon_enemy_spawn_chance = Array[float]([0.6, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.2, 0.3])
+dungeon_gear_chance = Array[float]([0.4, 0.5])
 
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
 visible = false

@@ -2,30 +2,134 @@
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_hxbt1"]
 [ext_resource type="PackedScene" uid="uid://bh8db4jwqh3fd" path="res://Models/Characters/NPCs/npc.tscn" id="2_4ckt4"]
+[ext_resource type="Script" uid="uid://dbotq7trtuo4d" path="res://Data/Places/Gokuraku/gokuraku.gd" id="2_gby1l"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-angel-cutscene-01-conv.json" id="3_052d2"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-entry-conv.json" id="3_g155q"]
-[ext_resource type="JSON" path="res://Assets/Cutscenes/test_cutscene.json" id="3_nx240"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-farmers-01-conv.json" id="3_m8tge"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-farmers-02-conv.json" id="4_7fhi2"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-angel-cutscene-02-conv.json" id="4_glgma"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-lottery-conv.json" id="4_m8tge"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/SpecialEnemies/luminary.tscn" id="5_2x2bb"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-farmers-03-conv.json" id="5_k7am1"]
+[ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="6_glgma"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-farmers-04-conv.json" id="6_i0sj4"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-farmers-05-conv.json" id="7_hbhme"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-01-conv.json" id="8_73i13"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-02-conv.json" id="9_5xxmf"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-03-conv.json" id="10_rjnaw"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-04-conv.json" id="11_052d2"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/4 - south-tower-conv/4-aristocrat-05-conv.json" id="12_glgma"]
+[ext_resource type="PackedScene" uid="uid://nkb8ul07e50h" path="res://Data/Places/Gokuraku/south_tower_boss_floor.tscn" id="21_4sadx"]
 
-[node name="Gokuraku" unique_id=1401756524 instance=ExtResource("1_hxbt1")]
+[sub_resource type="Resource" id="Resource_gby1l"]
+script = ExtResource("6_glgma")
+data = Dictionary[StringName, bool]({
+&"guard_not_fought": false
+})
+metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
-[node name="Refael" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_4ckt4")]
-position = Vector2(957.00006, 170)
+[node name="Gokuraku" unique_id=1401756524 node_paths=PackedStringArray("guard") instance=ExtResource("1_hxbt1")]
+script = ExtResource("2_gby1l")
+guard = NodePath("ObjectsSort/NPCs/AngelGuard")
+
+[node name="Players" parent="ObjectsSort" parent_id_path=PackedInt32Array(1553400495) index="0" unique_id=1401413597]
+position = Vector2(972.99994, 1542)
+
+[node name="AngelGuard" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=1701578806 instance=ExtResource("2_4ckt4")]
+position = Vector2(957, 467)
+cutscenes = Dictionary[int, Resource]({
+0: null,
+3: ExtResource("3_052d2"),
+4: ExtResource("4_glgma")
+})
+battles = Dictionary[int, Array]({
+4: [ExtResource("5_2x2bb")]
+})
+extra_battle_flags = Dictionary[int, PackedStringArray]({
+4: PackedStringArray("guard_not_fought")
+})
+battle_set_flags = Dictionary[int, ExtResource("6_glgma")]({
+4: SubResource("Resource_gby1l")
+})
+
+[node name="Farmer1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=631274737 instance=ExtResource("2_4ckt4")]
+position = Vector2(1923, 396)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("3_m8tge")
+})
+
+[node name="Farmer2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=2084585650 instance=ExtResource("2_4ckt4")]
+position = Vector2(2092, 395)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("4_7fhi2")
+})
+
+[node name="Farmer3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=1635389167 instance=ExtResource("2_4ckt4")]
+position = Vector2(2092, 550)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("5_k7am1")
+})
+
+[node name="Farmer4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=1230620883 instance=ExtResource("2_4ckt4")]
+position = Vector2(1923, 549)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("6_i0sj4")
+})
+
+[node name="Farmer5" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=1647735829 instance=ExtResource("2_4ckt4")]
+position = Vector2(2007, 467)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("7_hbhme")
+})
+
+[node name="Aristocrat1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=1678547170 instance=ExtResource("2_4ckt4")]
+position = Vector2(48, 430)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("8_73i13")
+})
+
+[node name="Aristocrat2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="7" unique_id=1102444651 instance=ExtResource("2_4ckt4")]
+position = Vector2(174, 430)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("9_5xxmf")
+})
+
+[node name="Aristocrat3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="8" unique_id=1610961910 instance=ExtResource("2_4ckt4")]
+position = Vector2(310, 430)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("10_rjnaw")
+})
+
+[node name="Aristocrat4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="9" unique_id=1427875825 instance=ExtResource("2_4ckt4")]
+position = Vector2(108, 584)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("11_052d2")
+})
+
+[node name="Aristocrat5" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="10" unique_id=1785976438 instance=ExtResource("2_4ckt4")]
+position = Vector2(243, 584)
+cutscenes = Dictionary[int, Resource]({
+0: ExtResource("12_glgma")
+})
 
 [node name="EntranceCutscene" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=1596376467 instance=ExtResource("2_4ckt4")]
-position = Vector2(957.00006, 1133)
+position = Vector2(965, 1473)
 scale = Vector2(4, 4)
 cutscenes = Dictionary[int, Resource]({
-0: ExtResource("3_nx240"),
-1: ExtResource("3_g155q")
+0: null,
+3: ExtResource("3_g155q")
 })
 
 [node name="LotteryCutscene" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=1636696922 instance=ExtResource("2_4ckt4")]
-position = Vector2(973, 653)
+position = Vector2(980.99994, 993)
 scale = Vector2(10, 10)
 cutscenes = Dictionary[int, Resource]({
-0: ExtResource("3_nx240"),
-1: ExtResource("4_m8tge")
+0: null,
+3: ExtResource("4_m8tge")
 })
+
+[node name="Entrance" parent="." index="5" unique_id=1069221630]
+position = Vector2(967.99994, 1473)
 
 [node name="Church" parent="." index="6" unique_id=971128350]
 visible = false
@@ -38,9 +142,17 @@ visible = false
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
 visible = false
+position = Vector2(957, 66.00001)
+scale = Vector2(0.2, 0.2)
+no_of_floors = 5
+dungeon_title = "Gokuraku"
+dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("21_4sadx")])
 
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
 visible = false
+
+[node name="Palace" parent="." index="12" unique_id=1161247768]
+position = Vector2(967.99994, 1542)
 
 [node name="CustomTrigger" parent="." index="13" unique_id=1206824539]
 visible = false

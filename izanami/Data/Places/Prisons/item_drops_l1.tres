@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://brcldafmrooc1"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_wgiou"]
+
+[resource]
+script = ExtResource("1_wgiou")
+metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

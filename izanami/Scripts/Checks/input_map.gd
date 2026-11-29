@@ -52,3 +52,6 @@ func load_input_map():
 					event = InputEventJoypadMotion.new()
 					event.axis = key_code[1]
 			InputMap.action_add_event(action, event)
+
+func get_joypad_button_text(buton_code: int) -> String:
+	return ''

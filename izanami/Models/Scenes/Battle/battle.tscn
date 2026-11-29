@@ -197,7 +197,6 @@ text = "Run"
 [node name="SkillPanel" parent="CanvasLayer/ActionBoxUI/HBox" unique_id=1833934955 instance=ExtResource("11_bvqio")]
 visible = false
 layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="DescriptionPanel" type="PanelContainer" parent="CanvasLayer/ActionBoxUI/HBox" unique_id=2036361183]
 layout_mode = 2

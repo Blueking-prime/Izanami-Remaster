@@ -22,6 +22,8 @@ const PathVerifier = preload("path_verifier.gd")
 ## The paths of the project that match this resource group.
 @export var paths:Array[String] = []
 
+@export var resource_array: Array[Resource] = []
+@export var scene_array: Array[PackedScene] = []
 
 ## Loads all resources in this resource group and returns them.
 func load_all() -> Array[Resource]:
@@ -40,6 +42,9 @@ func load_all_into(destination:Array):
 			object = object.duplicate(true)
 			object.path = path
 		destination.append(object)
+
+	destination.append_array(resource_array)
+	destination.append_array(scene_array)
 
 ## Gets all paths of resources inside of this resource group that
 ## match the given include and exclude criteria

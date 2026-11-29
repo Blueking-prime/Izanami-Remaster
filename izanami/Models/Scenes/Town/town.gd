@@ -14,8 +14,8 @@ class_name Town
 var locations = ["Palace", "Church", "Smithy", "Apothecary", "Demonitorium", "Dungeon", "SlaveMarket", "CustomTrigger"]
 var disable_entrance: bool = false
 
-func load_scene():
-	super.load_scene()
+func set_scene_state():
+	super.set_scene_state()
 	_disable_hidden_buildings()
 
 func _disable_hidden_buildings():

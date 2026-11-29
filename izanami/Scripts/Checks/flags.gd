@@ -84,7 +84,9 @@ var fu_liang_saved: bool = false:
 			fu_liang_saved = false
 		else :
 			fu_liang_saved = value
-
+var jail_key: bool = false
+var keeper_antagonized: bool = false
+var keeper_not_fought: bool = true
 var girl_saved: bool:
 	get():
 		return fu_liang_saved or beatrix_saved
@@ -93,8 +95,19 @@ var agree_to_fight_bros: bool = false
 var demon_bros_fought: bool = false
 var kinta_npcs_spoken_to: bool = false
 
-var fight_refael: bool = false
-var join_refael: bool = false
+var fight_refael: bool = false:
+	set(value):
+		if join_refael:
+			fight_refael = false
+		else :
+			fight_refael = value
+var join_refael: bool = false:
+	set(value):
+		if fight_refael:
+			join_refael = false
+		else :
+			join_refael = value
+var guard_not_fought: bool = true
 
 var yuan_dao_side: bool = false:
 	set(value):
@@ -131,6 +144,8 @@ var giles_cleanse_ending: bool = false
 var cave_one_trigger: bool = false
 var cave_two_trigger: bool = false
 var cave_three_trigger: bool = false
+
+var enemy_display_ability: bool = false
 
 #region Party Member Flags
 var is_party_full: bool:

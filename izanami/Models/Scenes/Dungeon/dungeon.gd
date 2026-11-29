@@ -17,6 +17,7 @@ var dungeon_sample = [
 
 #@export var navigation_region: NavigationRegion2D
 @export var enemy_display: DungeonEnemyDisplay
+@export var floor_indicator: Label
 
 ## MAP PROPERTIES
 @export var width: int = 8
@@ -31,7 +32,8 @@ var dungeon_sample = [
 @export var dungeon_name: String = 'test'
 @export var fixed_layout: bool = false
 @export var fixed_exit: Vector2i
-@export_dir var town: String
+@export var town: StringName = 'YomotsuHirasaka'
+@export var cur_floor: int = 0
 
 ## DROPS
 @export var item_drop_group: ResourceGroup
@@ -57,6 +59,10 @@ var boss_enemy: Enemy
 	#get():
 		#return [player.position.x / 16, player.position.y / 16]
 
+func ability_flags():
+	super.ability_flags()
+	if Checks.check_flags(['enemy_display_ability']):
+		enemy_display.show()
 
 func load_scene():
 	#var start_time = Time.get_ticks_msec()
@@ -89,6 +95,8 @@ func load_scene():
 
 	overlay.save_enabled = false
 
+	floor_indicator.text = 'Floor: ' + str(cur_floor + 1)
+
 	await LoadingScreen.hide()
 	#print('Final time ', (start_time - Time.get_ticks_msec()) * -1)
 
@@ -99,7 +107,6 @@ func connect_signals():
 	player.detector.hit_exit.connect(_on_detector_hit_exit)
 	player.detector.left_entrance.connect(_on_detector_left_entrance)
 	player.detector.left_chunk_border.connect(_on_detector_hit_border)
-	print('Dungeon sig connected')
 
 func disconnect_signals():
 	super.disconnect_signals()
@@ -139,9 +146,12 @@ func exit_dungeon(completed: bool):
 
 	Global.players.unfreeze()
 	if confirm:
-		if completed: Checks.dungeons[dungeon_name].level += 1
+		if completed:
+			Checks.dungeons[dungeon_name.to_lower()].level = maxi(
+				Checks.dungeons[dungeon_name.to_lower()].level, cur_floor
+			)
 		player.light.enabled = false
-		Global.warp(self, load(town))
+		Global.warp(self, Global.town_scenes[town])
 	else :
 		unfreeze_enemies()
 
@@ -240,7 +250,7 @@ func reset_from_battle():
 	super.reset_from_battle()
 	objectsort.show()
 	enemy_display.update_display()
-	enemy_display.show()
+	ability_flags()
 	unfreeze_enemies()
 	await LoadingScreen.hide()
 

@@ -77,7 +77,7 @@ func render_objects():
 		render_outer_walls()
 		render_inner_walls()
 
-	place_enemies()
+		place_enemies()
 	root_node.freeze_enemies()
 
 	set_connections()

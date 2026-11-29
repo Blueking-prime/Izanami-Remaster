@@ -50,7 +50,6 @@ func set_state():
 
 	# Set cutscene
 	if cutscenes.has(Checks.state) and not Checks.check_cutscene_played(cutscenes[Checks.state]):
-		print(Checks.flags.played_cutscenes)
 		current_cutscene = cutscenes[Checks.state]
 	else:
 		current_cutscene = cutscenes[StateHandler.STATE.DEFAULT]
