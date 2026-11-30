@@ -6,4 +6,5 @@
 script = ExtResource("1_6gmlx")
 base_folder = "res://Data/Gear/Tier2"
 excludes = Array[String](["royal_armour.tres", "mask_of_ichor.tres"])
+paths = Array[String](["res://Data/Gear/Tier2/earth_pendulum.tres", "res://Data/Gear/Tier2/gambeson.tres", "res://Data/Gear/Tier2/heaven_pendulum.tres", "res://Data/Gear/Tier2/hell_pendulum.tres", "res://Data/Gear/Tier2/kaiken.tres", "res://Data/Gear/Tier2/misericorde.tres", "res://Data/Gear/Tier2/odos_club.tres", "res://Data/Gear/Tier2/pointed_cap.tres", "res://Data/Gear/Tier2/royal_armor.tres", "res://Data/Gear/Tier2/shinobi_gear.tres", "res://Data/Gear/Tier2/silver_longsword.tres", "res://Data/Gear/Tier2/steel_mail.tres", "res://Data/Gear/Tier2/wakizashi.tres", "res://Data/Gear/Tier2/wild_axe.tres", "res://Data/Gear/Tier2/witch_hat.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://d4k148f5wltcw" path="res://Models/Scenes/Town/Demonitarium/demonitarium_counter.gd" id="3_yclhr"]
 [ext_resource type="Script" uid="uid://csyec5oqhni8b" path="res://Models/Scenes/Town/Demonitarium/demonitarium_upgrades.gd" id="4_mvtyy"]
 [ext_resource type="JSON" path="res://Assets/Cutscenes/test_cutscene.json" id="4_nbg27"]
-[ext_resource type="JSON" path="res://Assets/izanami-dialogue/1 - yomotsu-1/1-beatrix-questions.json" id="4_quoik"]
 [ext_resource type="Script" uid="uid://ld1ypj1eypg3" path="res://Models/Scenes/Town/Demonitarium/demonitarium_fights.gd" id="5_eahef"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/1 - yomotsu-1-conv/1-beatrix-questions-conv.json" id="5_o0hg5"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-beatrix-trapped-conv.json" id="6_nbg27"]
 [ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="6_xkcin"]
 [ext_resource type="Script" uid="uid://dgtk2ys57t7r2" path="res://Models/Scenes/Town/Demonitarium/demonitarium_mag.gd" id="7_88gcs"]
@@ -47,7 +47,7 @@ entrance_area = NodePath("Exit")
 position = Vector2(715.99994, 470)
 cutscenes = Dictionary[int, Resource]({
 0: ExtResource("4_nbg27"),
-1: ExtResource("4_quoik"),
+1: ExtResource("5_o0hg5"),
 2: ExtResource("6_nbg27")
 })
 

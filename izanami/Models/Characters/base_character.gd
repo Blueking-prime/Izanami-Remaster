@@ -187,7 +187,7 @@ func assign_ui_element_to_character(ui_object: Control):
 	if 'hp_bar' in ui_object and is_instance_valid(ui_object.hp_bar):
 		ui_object.hp_bar.value = (float(hp) / max_hp) * 100
 		ui_object.hp_bar_text.text = str(hp, ' / ', max_hp)
-		hp_signal.connect(ui_object._update_hp_bar)
+		if not hp_signal.is_connected(ui_object._update_hp_bar): hp_signal.connect(ui_object._update_hp_bar)
 
 	if 'stats' in ui_object:
 		ui_object.stats = stats.duplicate_deep()

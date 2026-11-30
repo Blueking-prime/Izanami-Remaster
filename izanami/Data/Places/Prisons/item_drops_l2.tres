@@ -6,4 +6,5 @@
 script = ExtResource("1_pqort")
 base_folder = "res://Data/Items"
 excludes = Array[String](["koban_coin.tres", "panacea.tres"])
+paths = Array[String](["res://Data/Items/antidote.tres", "res://Data/Items/energy_candy.tres", "res://Data/Items/five_finger_seal.tres", "res://Data/Items/leaf.tres", "res://Data/Items/medicine.tres", "res://Data/Items/razor.tres", "res://Data/Items/sencha_tea.tres", "res://Data/Items/stamina_pill.tres", "res://Data/Items/tonic.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

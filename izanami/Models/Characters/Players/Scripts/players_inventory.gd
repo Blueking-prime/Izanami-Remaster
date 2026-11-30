@@ -27,7 +27,7 @@ func _filter_item_data() -> Dictionary[StringName, Array]:
 func load_stock(data: ResourceGroup):
 	inventory_data = {}
 
-	for i in data.load_all():
+	if is_instance_valid(data): for i in data.load_all():
 		add_entry(i)
 
 func add_entry(entry: Variant):

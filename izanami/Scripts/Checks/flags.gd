@@ -143,7 +143,20 @@ var bio_material: bool = false
 
 var asura_o_defeated: bool = false
 var kijo_momiji: bool = false
+
 var giles_cleanse_ending: bool = false
+var refael_not_fought: bool = true
+var reject_refael: bool = false
+
+var post_final_battle: bool = false
+enum ENDINGS {
+	COUP,
+	UNITY,
+	URSURPATION,
+	RESURRECTION,
+	NEW_CATACLYSM,
+	UTOPIAN
+}
 #endregion
 
 var cave_one_trigger: bool = false

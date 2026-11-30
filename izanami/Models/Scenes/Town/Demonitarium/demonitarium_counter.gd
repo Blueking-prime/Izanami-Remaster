@@ -46,7 +46,8 @@ func use_shop():
 	await shop.main()
 
 func talk_to_keep():
-	await shopkeep.dialogue()
+	await shopkeep.play_cutscene()
+	await choose_option()
 
 func hide_shop_menu():
 	shop.close_shop()

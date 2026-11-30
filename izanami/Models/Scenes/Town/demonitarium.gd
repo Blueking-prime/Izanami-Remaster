@@ -7,7 +7,7 @@ class_name TownDemonitarium
 func main():
 	Global.players.freeze()
 	Global.push_back_player(global_position, 20)
-	var confirm:= await Global.show_confirmation_box('Go to Demonitarium?')
+	var confirm: bool = await Global.show_confirmation_box('Go to Demonitarium?')
 	if confirm:
 		#await get_tree().create_timer(0.1).timeout
 		Global.warp.call_deferred(get_parent(), Global.demonitarium_scene)

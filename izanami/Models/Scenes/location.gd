@@ -141,6 +141,7 @@ func _on_map_loaded():
 func reset_from_battle():
 	if get_tree().current_scene != self:
 		get_tree().current_scene = self
+	set_scene_state()
 	Audio.call_deferred('set_background_music')
 	overlay.load_ui_elements()
 	Global.players.reset_battle_collision()

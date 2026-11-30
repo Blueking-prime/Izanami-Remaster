@@ -11,9 +11,12 @@ class_name NPC
 @export var sprite_texture: Texture2D
 @export var label: Label
 @export var sprite: Sprite2D
+@export var collider: CollisionShape2D
 @export var path_follow: PathFollow2D
 
 @export var speed: float = 100
+
+@export var fixed: bool = true
 
 var frozen: bool = false
 var current_cutscene: JSON
@@ -32,9 +35,13 @@ func _ready() -> void:
 		sprite.texture = sprite_texture
 
 func _physics_process(delta: float) -> void:
-	if not path_follow: return
-	if not frozen: path_follow.progress += speed * delta
-	if frozen and not Global.players.frozen: frozen = false
+	if path_follow and not frozen:
+		path_follow.progress += speed * delta
+		collider.global_position = path_follow.global_position
+		sprite.global_position = path_follow.global_position
+
+	if not Global.players.frozen:
+		frozen = fixed
 
 
 func set_state():
@@ -53,7 +60,6 @@ func set_state():
 		current_cutscene = cutscenes[Checks.state]
 	else:
 		current_cutscene = cutscenes[StateHandler.STATE.DEFAULT]
-
 
 func play_cutscene():
 	frozen = true

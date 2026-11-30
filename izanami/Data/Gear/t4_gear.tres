@@ -6,4 +6,5 @@
 script = ExtResource("1_q86or")
 base_folder = "res://Data/Gear/Tier4"
 excludes = Array[String](["devourer_chitin.tres"])
+paths = Array[String](["res://Data/Gear/Tier4/Cursed/excalihuh.tres", "res://Data/Gear/Tier4/Cursed/frenzied_lacrima.tres", "res://Data/Gear/Tier4/Cursed/moralltach.tres", "res://Data/Gear/Tier4/Cursed/muramasa.tres", "res://Data/Gear/Tier4/Cursed/serendipity.tres", "res://Data/Gear/Tier4/Cursed/tyrfrind.tres", "res://Data/Gear/Tier4/Cursed/vajra.tres", "res://Data/Gear/Tier4/Legendary/aramasa.tres", "res://Data/Gear/Tier4/Legendary/chainmail_bikini.tres", "res://Data/Gear/Tier4/Legendary/daimaou_helm.tres", "res://Data/Gear/Tier4/Legendary/devourer_chitin.tres", "res://Data/Gear/Tier4/Legendary/excalibur.tres", "res://Data/Gear/Tier4/Legendary/fragarach.tres", "res://Data/Gear/Tier4/Legendary/gae_bolg.tres", "res://Data/Gear/Tier4/Legendary/hopesfire.tres", "res://Data/Gear/Tier4/Legendary/rhongomiant.tres", "res://Data/Gear/Tier4/Legendary/ribbon.tres", "res://Data/Gear/Tier4/Legendary/yuan_chao_bioarmor.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

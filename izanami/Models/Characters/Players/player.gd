@@ -200,7 +200,7 @@ func assign_ui_element_to_character(ui_object: Control):
 	if 'sp_bar' in ui_object and is_instance_valid(ui_object.sp_bar):
 		ui_object.sp_bar.value = (float(sp) / max_sp) * 100
 		ui_object.sp_bar_text.text = str(sp, ' / ', max_sp)
-		sp_signal.connect(ui_object._update_sp_bar)
+		if not sp_signal.is_connected(ui_object._update_sp_bar): sp_signal.connect(ui_object._update_sp_bar)
 
 	if 'xp_bar' in ui_object and is_instance_valid(ui_object.xp_bar):
 		ui_object.xp_bar.value = (float(xp) / level_up_xp) * 100

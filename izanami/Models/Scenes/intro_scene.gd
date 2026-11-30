@@ -13,7 +13,7 @@ func play_intro():
 	if not is_instance_valid(Global.players):
 		Global.players = party_scene.instantiate()
 
-	#await Dialogue.show_cutscene(intro_cutscene)
+	await Dialogue.show_cutscene(intro_cutscene)
 	character_selector.load_menu()
 	character_selector.show()
 

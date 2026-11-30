@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_53bph")
 base_folder = "res://Data/Gear/Tier3"
+paths = Array[String](["res://Data/Gear/Tier3/blood_sword.tres", "res://Data/Gear/Tier3/crusaders_armor.tres", "res://Data/Gear/Tier3/dark_vestige.tres", "res://Data/Gear/Tier3/demon_horn.tres", "res://Data/Gear/Tier3/gehenna_hat.tres", "res://Data/Gear/Tier3/gigant_edge.tres", "res://Data/Gear/Tier3/master_shinobi_gear.tres", "res://Data/Gear/Tier3/raincleaver.tres", "res://Data/Gear/Tier3/soul_sword.tres", "res://Data/Gear/Tier3/spinning_chakram.tres", "res://Data/Gear/Tier3/thorn_armor.tres", "res://Data/Gear/Tier3/turtle_shell.tres", "res://Data/Gear/Tier3/uchigatana.tres", "res://Data/Gear/Tier3/vizards_focusing_lens.tres", "res://Data/Gear/Tier3/vizard_mask.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

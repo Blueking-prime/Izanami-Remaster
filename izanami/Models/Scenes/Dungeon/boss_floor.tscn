@@ -8,8 +8,6 @@
 [sub_resource type="Resource" id="Resource_s2euh"]
 script = ExtResource("2_5rmpu")
 paths = Array[String](["res://Models/Characters/Enemies/Types/RegularEnemies/goblin.tscn"])
-resource_array = null
-scene_array = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qknd2"]
 size = Vector2(226, 104.5)
@@ -43,20 +41,20 @@ tile_map_data = PackedByteArray("AAAAABcAAQACAAQAAAAAABYAAQAGAAIAAAAAABUAAQAFAAM
 [node name="Players" parent="ObjectsSort" parent_id_path=PackedInt32Array(1553400495) index="1" unique_id=1401413597]
 position = Vector2(227, 283)
 
-[node name="Boss" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="0" unique_id=845832440 instance=ExtResource("4_5rmpu")]
+[node name="Boss" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("4_5rmpu")]
 position = Vector2(312, 184)
 battles = Dictionary[int, Array]({
 0: [ExtResource("2_tvrad")]
 })
 
-[node name="CollisionShape2D" parent="ObjectsSort/CutsceneTriggers/Boss" index="0" unique_id=226285900]
+[node name="CollisionShape2D" parent="ObjectsSort/NPCs/Boss" index="0" unique_id=226285900]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_qknd2")
 
 [node name="CanvasModulate" parent="." index="8" unique_id=2059945218]
 visible = false
 
-[editable path="ObjectsSort/CutsceneTriggers/Boss"]
+[editable path="ObjectsSort/NPCs/Boss"]
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

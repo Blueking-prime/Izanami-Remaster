@@ -6,6 +6,7 @@ extends Node
 @export var settings_flags: SettingsFlags
 @export var input_map: ChecksInputMap
 @export var state: StateHandler.STATE = StateHandler.STATE.BEGIN
+@export var ending: Flags.ENDINGS
 
 @export var custom_seed: int = 0
 

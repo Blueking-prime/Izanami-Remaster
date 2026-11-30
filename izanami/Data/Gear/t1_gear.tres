@@ -6,4 +6,5 @@
 script = ExtResource("1_2nxgq")
 base_folder = "res://Data/Gear/Tier1"
 excludes = Array[String](["bamboo_shoot.tres"])
+paths = Array[String](["res://Data/Gear/Tier1/cleaver.tres", "res://Data/Gear/Tier1/demon_wand.tres", "res://Data/Gear/Tier1/expensive_shirt.tres", "res://Data/Gear/Tier1/fighting_knife.tres", "res://Data/Gear/Tier1/iron_helmet.tres", "res://Data/Gear/Tier1/leather_armor.tres", "res://Data/Gear/Tier1/quarterstaff.tres", "res://Data/Gear/Tier1/saber.tres", "res://Data/Gear/Tier1/shirt.tres", "res://Data/Gear/Tier1/shortsword.tres", "res://Data/Gear/Tier1/turban.tres", "res://Data/Gear/Tier1/wool_cap.tres"])
 metadata/_custom_type_script = "uid://b17sy7t5x0ufu"

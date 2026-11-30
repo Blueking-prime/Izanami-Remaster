@@ -33,7 +33,7 @@ battle_set_flags = Dictionary[int, ExtResource("5_n0o6j")]({
 3: SubResource("Resource_cabmq")
 })
 
-[node name="RefaelRoomEntry" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=168777189 instance=ExtResource("4_3fh1u")]
+[node name="RoomEntry" parent="ObjectsSort/CutsceneTriggers" parent_id_path=PackedInt32Array(1033116959) index="1" unique_id=168777189 instance=ExtResource("4_3fh1u")]
 position = Vector2(312, 312)
 cutscenes = Dictionary[int, Resource]({
 0: null,

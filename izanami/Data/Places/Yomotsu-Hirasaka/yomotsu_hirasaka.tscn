@@ -33,6 +33,7 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-03-conv.json" id="27_gwlhp"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-04-conv.json" id="30_hc3ws"]
 [ext_resource type="PackedScene" uid="uid://b3mnq6om7euyp" path="res://Data/Places/Yomotsu-Hirasaka/yomotsu_boss_floor.tscn" id="33_1o5ui"]
+[ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="33_gwlhp"]
 [ext_resource type="Script" uid="uid://bn6tdwm4hho4f" path="res://Models/Scenes/Town/dungeon_town.gd" id="34_gwlhp"]
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="35_hc3ws"]
 [ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="36_3neid"]
@@ -149,6 +150,9 @@ states = Dictionary[int, bool]({
 7: true
 })
 extra_checks = Array[StringName]([&"ashura_o_fought"])
+
+[node name="Smithy" parent="." index="7" unique_id=1205182863]
+stock = ExtResource("33_gwlhp")
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
 dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("33_1o5ui")])
