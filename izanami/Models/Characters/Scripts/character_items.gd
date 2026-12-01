@@ -51,7 +51,7 @@ func remove_item(item: Item):
 		if _item_dict[item.name].is_empty():
 			_item_dict.erase(item.name)
 
-func get_items():
+func get_items() -> Dictionary[StringName, Array]:
 	if inventory:
 		return inventory.item_data
 	else:

@@ -7,7 +7,7 @@
 [node name="Gold Gigas" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Gold Gigas attacks."])
 gold = 5000
-exp = 400
+xp = 400
 character_name = "Gold Gigas"
 root_stats = Dictionary[StringName, int]({
 &"AGI": 4,

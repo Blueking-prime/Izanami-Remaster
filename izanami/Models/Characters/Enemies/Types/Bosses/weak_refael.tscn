@@ -9,7 +9,7 @@
 [node name="Weak Refael" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Weak Refael attacks."])
 gold = 500
-exp = 300
+xp = 300
 character_name = "Weak Refael"
 root_stats = Dictionary[StringName, int]({
 &"STR": 8,

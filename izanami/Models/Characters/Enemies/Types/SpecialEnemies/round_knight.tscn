@@ -8,7 +8,7 @@
 [node name="Round Knight" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Round Knight attacks."])
 gold = 30
-exp = 35
+xp = 35
 character_name = "Round Knight"
 root_stats = Dictionary[StringName, int]({
 &"AGI": 5,

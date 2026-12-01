@@ -4,6 +4,8 @@ extends Node
 
 @export var log_panel: Control
 
+var idx: int = 0
+
 var choice: Control:
 	get():
 		return get_parent().choice
@@ -39,16 +41,30 @@ func _input(event: InputEvent) -> void:
 		if not is_instance_valid(current_focus): return
 		#if current_focus is not Button: return
 		if choice != current_focus.get_parent(): return
+		if not choice.get_children().any(func(x): return not x.disabled): return
 
-		var curr_index = current_focus.get_index()
+		idx = current_focus.get_index()
 
-		if event.is_action_pressed("ui_down"):
-			if curr_index + 1 < choice.get_child_count():
-				choice.get_child(curr_index + 1).call_deferred('grab_focus')
-			else :
-				choice.get_child(0).call_deferred('grab_focus')
-		if event.is_action_pressed("ui_up"):
-			if curr_index - 1 >= 0:
-				choice.get_child(curr_index - 1).call_deferred('grab_focus')
-			else :
-				choice.get_child(-1).call_deferred('grab_focus')
+		if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
+			_up_step()
+			choice.get_child(idx).call_deferred('grab_focus')
+
+		if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+			_down_step()
+			choice.get_child(idx).call_deferred('grab_focus')
+
+func _up_step():
+	if idx + 1 < choice.get_child_count():
+		idx += 1
+	else :
+		idx = 0
+
+	if choice.get_child(idx).disabled: _up_step()
+
+func _down_step():
+	if idx - 1 >= 0:
+		idx -= 1
+	else :
+		idx = choice.get_child_count() - 1
+
+	if choice.get_child(idx).disabled: _down_step()

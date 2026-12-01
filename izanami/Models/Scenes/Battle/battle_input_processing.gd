@@ -3,7 +3,7 @@ extends Node
 class_name BattleInput
 
 @export var choice: Control
-@export var skill_panel: Options
+@export var options: Options
 @export var dummy_control: Control
 @export var desc_box: Control
 @export var dummy_option: Button
@@ -34,9 +34,10 @@ var actors: Array:
 	get():
 		return process_turns.actors
 
+var option_selected: Resource
 var targetting: bool = false
 var index: int = 0
-var flag: StringName
+var flag: BattleActions.COMMANDS
 var aoe_targetting: bool = false
 var target_group: Array = []
 var offense: bool = true
@@ -60,7 +61,6 @@ func _left_press():
 			switch_focus(index, 0)
 
 	if not actors[index].statuses.targetable: _left_press()
-
 
 func _right_press():
 	if aoe_targetting:
@@ -98,7 +98,7 @@ func _set_target_by_index(event: InputEvent):
 
 func _cancel_targetting():
 	current_player.reset_menu()
-	skill_panel.hide()
+	options.hide()
 	show_choice()
 	reset_target()
 
@@ -155,12 +155,12 @@ func show_choice():
 	toggle_option_selectable(true)
 	targetting = false
 	choice.show()
-	skill_panel.disable()
-	skill_panel.hide()
+	options.disable()
+	options.hide()
 	if current_player.statuses.exhausted:
-		skills_button.hide()
+		skills_button.disabled = true
 	else :
-		skills_button.show()
+		skills_button.disabled = false
 
 	if current_player in Checks.battle_option:
 		choice.get_child(Checks.battle_option[current_player]).call_deferred('grab_focus')
@@ -168,16 +168,15 @@ func show_choice():
 		choice.get_child(0).call_deferred('grab_focus')
 
 func show_options():
-	skill_panel.enable()
-	skill_panel.grab_focus()
+	options.enable()
+	options.grab_focus()
 	match flag:
-		'Items':
+		BattleActions.COMMANDS.ITEM:
 			if current_player in Checks.item_option:
-				skill_panel.get_item_option(Checks.item_option[current_player]).call_deferred('grab_focus')
-		'Skills':
+				options.get_item_option(Checks.item_option[current_player]).call_deferred('grab_focus')
+		BattleActions.COMMANDS.SKILL:
 			if current_player in Checks.skill_option:
-				skill_panel.get_item_option(Checks.skill_option[current_player]).call_deferred('grab_focus')
-
+				options.get_item_option(Checks.skill_option[current_player]).call_deferred('grab_focus')
 	choice.hide()
 
 func _release_focus():
@@ -190,28 +189,28 @@ func disable_input():
 ## ACTION MENU SIGNAL PROCESSORS
 func _on_attack_pressed() -> void:
 	toggle_option_selectable(false)
-	flag = 'Attack'
+	flag = BattleActions.COMMANDS.ATTACK
 	Checks.set_action_persistence(current_player, attack_button.get_index())
 	_release_focus()
 	start_choosing()
 
 func _on_skills_pressed() -> void:
 	toggle_option_selectable(false)
-	flag = 'Skills'
+	flag = BattleActions.COMMANDS.SKILL
 	Checks.set_action_persistence(current_player, skills_button.get_index())
-	current_player.show_skill_menu(skill_panel)
+	current_player.show_skill_menu(options)
 	show_options()
 
 func _on_items_pressed() -> void:
 	toggle_option_selectable(false)
-	flag = 'Items'
+	flag = BattleActions.COMMANDS.ITEM
 	Checks.set_action_persistence(current_player, items_button.get_index())
-	current_player.show_item_menu(skill_panel)
+	current_player.show_item_menu(options)
 	show_options()
 
 func _on_guard_pressed() -> void:
 	toggle_option_selectable(false)
-	flag = 'Guard'
+	flag = BattleActions.COMMANDS.GUARD
 	Checks.set_action_persistence(current_player, guard_button.get_index())
 	_release_focus()
 	process_actions.action()
@@ -222,61 +221,53 @@ func _on_run_pressed() -> void:
 		Global.print_to_log('You cannot run!')
 		toggle_option_selectable(true)
 		return
-	var confirm = await  Global.show_confirmation_box("Do you want to run?")
+	var confirm: bool = await  Global.show_confirmation_box("Do you want to run?")
 	if not confirm:
 		toggle_option_selectable(true)
 		return
-	flag = 'Run'
+	flag = BattleActions.COMMANDS.RUN
 	Checks.set_action_persistence(current_player, run_button.get_index())
 	_release_focus()
 	process_actions.action()
 
 
 ## SIGNALS
-func _on_skill_panel_item_activated(idx: int) -> void:
+func _on_options_item_activated(idx: int) -> void:
 	_release_focus()
-	current_player.active_selection = idx
-	skill_panel.disable()
+	options.disable()
 
-	var aoe_check: bool = false
-	if flag == 'Skills':
-		Checks.set_skill_persistence(current_player, idx)
-		var skill: Skill = current_player.get_skills()[current_player.active_selection]
-		if skill.aoe:
-			aoe_check = true
-		if skill.universal:
-			target = actors
-			process_actions.action()
-			return
-		if not skill.targetable:
-			target = current_player
-			process_actions.action()
-			return
-		if skill.type == 'Offensive':
-			offense = true
-		if skill.type == 'Support':
-			offense = false
-	if flag == 'Items':
-		Checks.set_item_persistence(current_player, idx)
-		var item: Item = current_player.items.get_item(skill_panel.get_item_text(idx))
-		if item.aoe:
-			aoe_check = true
-		if item.universal:
-			target = actors
-			process_actions.action()
-			return
+	match flag:
+		BattleActions.COMMANDS.SKILL:
+			Checks.set_skill_persistence(current_player, idx)
+			option_selected = current_player.get_skill_by_id(idx)
+			if option_selected.type == 'Offensive':
+				offense = true
+			if option_selected.type == 'Support':
+				offense = false
 
-		offense = item.offensive
+		BattleActions.COMMANDS.ITEM:
+			Checks.set_item_persistence(current_player, idx)
+			option_selected = current_player.get_item_by_name(options.get_item_text(idx))
+			offense = option_selected.offensive
 
-	if aoe_check:
+	if option_selected.universal:
+		target = actors
+		process_actions.action()
+		return
+	if not option_selected.targetable:
+		target = current_player
+		process_actions.action()
+		return
+
+	if option_selected.aoe:
 		start_choosing_aoe()
 	else:
 		start_choosing()
 
-func _on_skill_panel_item_selected(_index: int) -> void:
+func _on_options_item_selected(_index: int) -> void:
 	if desc_box.visible:
 		desc_box.hide()
 
-func _on_skill_panel_hidden() -> void:
-	if not desc_box.visible and not skill_panel.visible:
+func _on_options_hidden() -> void:
+	if not desc_box.visible and not options.visible:
 		desc_box.show()

@@ -11,7 +11,7 @@
 [node name="True Refael" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["True Refael attacks."])
 gold = 1000
-exp = 1000
+xp = 1000
 character_name = "True Refael"
 root_stats = Dictionary[StringName, int]({
 &"STR": 18,

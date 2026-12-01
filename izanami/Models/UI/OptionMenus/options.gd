@@ -3,13 +3,19 @@ extends Container
 class_name Options
 
 @export var button_container: VBoxContainer
-
+@export var scrollable: bool = true
 @export var option_scene: PackedScene
+@export var scroll_container: ScrollContainer
 
 var last_focus: int = -1
+var curr_index: int = 0
 
 signal item_activated(index: int)
 signal item_selected(index: int)
+
+func _ready() -> void:
+	if not scrollable:
+		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 
 func clear():
 	last_focus = -1
@@ -81,19 +87,32 @@ func _input(event: InputEvent) -> void:
 	if not is_instance_valid(current_focus): return
 	if current_focus is not Option: return
 	if button_container != current_focus.get_parent(): return
+	if not button_container.get_children().any(func(x): return not x.disabled): return
 
-	var curr_index = current_focus.get_index()
+	curr_index = current_focus.get_index()
+	if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
+		_up_step()
+		button_container.get_child(curr_index).call_deferred('grab_focus')
 
-	if event.is_action_pressed("ui_down"):
-		if curr_index + 1 < button_container.get_child_count():
-			button_container.get_child(curr_index + 1).call_deferred('grab_focus')
-		else :
-			button_container.get_child(0).call_deferred('grab_focus')
-	if event.is_action_pressed("ui_up"):
-		if curr_index - 1 >= 0:
-			button_container.get_child(curr_index - 1).call_deferred('grab_focus')
-		else :
-			button_container.get_child(-1).call_deferred('grab_focus')
+	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+		_down_step()
+		button_container.get_child(curr_index).call_deferred('grab_focus')
+
+func _up_step():
+	if curr_index + 1 < button_container.get_child_count():
+		curr_index += 1
+	else :
+		curr_index = 0
+
+	if button_container.get_child(curr_index).disabled: _up_step()
+
+func _down_step():
+	if curr_index - 1 >= 0:
+		curr_index -= 1
+	else :
+		curr_index = button_container.get_child_count() - 1
+
+	if button_container.get_child(curr_index).disabled: _down_step()
 
 func _on_visibility_changed() -> void:
 	if visible:

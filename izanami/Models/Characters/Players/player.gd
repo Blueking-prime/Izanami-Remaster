@@ -38,6 +38,7 @@ class_name Player
 @export var mag: int = 0
 
 ## CONSTANTS
+const SP_RESTORE_FRACTION: float = 0.05
 @export var level_cap: int = 60
 @export var speed: int = 50
 @export var cost: int = 100
@@ -45,7 +46,6 @@ class_name Player
 @export var lock: bool = false
 
 ## STATES
-var active_selection
 var freeze_movement: bool = false
 
 func load_character():
@@ -114,7 +114,6 @@ func level_up(value):
 			return
 
 		Global.print_to_log(character_name + " leveled up!")
-		print(character_name + " leveled up!")
 
 		xp -= level_up_xp
 		lvl += 1
@@ -136,16 +135,17 @@ func restore(value: float):
 	sp += value
 	#Global.print_to_log(' %s restored %f SP' % [character_name, value])
 
+func guard():
+	super.guard()
+	restore(max_sp * SP_RESTORE_FRACTION)
 
 ## CHILD NODE FUNCTIONS
 ### SP
-func consume_sp(value: float):
-	#Global.print_to_log('sp', sp)
+func consume_sp(value: float) -> bool:
 	if sp <= 0:
 		Global.print_to_log('Out of SP')
 		return false
 	sp -= value
-	#Global.print_to_log('sp ', sp)
 	return true
 
 
@@ -164,7 +164,7 @@ func show_skill_menu(menu: Options):
 
 
 func _on_skill_list_selected(index: int) -> void:
-	Global.show_description(skills.get_skill(index))
+	Global.show_description(get_skill_by_id(index))
 	Global.description_box.size_flags_stretch_ratio = 2
 
 
@@ -183,9 +183,8 @@ func show_item_menu(menu: Options):
 	item_menu.grab_focus()
 
 
-func use_item(item_name, _target):
-	if item_name is int: item_name = item_menu.get_item_text(active_selection)
-	super.use_item(item_name, _target)
+func use_item(item: Item, _target):
+	super.use_item(item, _target)
 	_display_items()
 
 func _on_item_list_selected(index: int) -> void:
@@ -209,7 +208,6 @@ func assign_ui_element_to_character(ui_object: Control):
 func reset_menu():
 	item_menu.clear()
 	skill_menu.clear()
-	active_selection = null
 	if is_instance_valid(skill_menu) and skill_menu.item_selected.is_connected(_on_skill_list_selected): skill_menu.item_selected.disconnect(_on_skill_list_selected)
 	if is_instance_valid(item_menu) and item_menu.item_selected.is_connected(_on_item_list_selected): item_menu.item_selected.disconnect(_on_item_list_selected)
 	if is_instance_valid(Global.description_box):

@@ -62,8 +62,8 @@ func remove_entry(entry: Variant):
 	if inventory_data[entry.name].is_empty():
 		inventory_data.erase(entry.name)
 
-func get_entry_by_name(entry: String):
-	var value
+func get_entry_by_name(entry: String) -> Resource:
+	var value: Resource
 	if entry in inventory_data:
 		if not inventory_data[entry].is_empty():
 			value = inventory_data[entry].front()
@@ -77,7 +77,7 @@ func get_entry_by_name(entry: String):
 
 	return value
 
-func get_count(entry: Variant):
+func get_count(entry: Variant) -> int:
 	if entry is String:
 		return inventory_data[entry].size()
 	else:

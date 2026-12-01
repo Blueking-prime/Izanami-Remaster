@@ -51,8 +51,6 @@ var _stats: Array[StringName] = []
 ## Chance to steal from the enemy
 @export var steal_chance: Array[float] = [0, 0, 0]
 
-## Effect on users ATK and DEF attributes respectively (multiplicative)
-@export var boost: Array[Vector2] = [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
 ## The status effect applied by this skill
 @export var status_effect: Array[Script]
 ## How many turns the status effect would last (if applicable)
@@ -93,6 +91,7 @@ var _stats: Array[StringName] = []
 
 ## WORKING VARIABLES
 var value: int
+const VALUE_MULTIPLIER: int = 5
 
 func action(obj: Base_Character, target_: Variant) -> bool:
 	var stat_total = 0
@@ -102,12 +101,14 @@ func action(obj: Base_Character, target_: Variant) -> bool:
 	else:
 		target = target_
 
-	if type == 'Support' and not targetable and aoe:
+	if type == 'Support' and (not targetable) and aoe:
 		target = Global.players.party
 
-	if not Global.rand_chance(accuracy[rank]): return false
-
 	if not Checks.check_flags(flags_to_check): return false
+
+	if not Global.rand_chance(accuracy[rank]):
+		Global.print_to_log('Miss')
+		return false
 
 	if conditions:
 		var condition_check = false
@@ -142,10 +143,7 @@ func action(obj: Base_Character, target_: Variant) -> bool:
 		if stat in _stats:
 			stat_total += obj.stats[stat]
 
-	obj.ATK *= boost[rank].x
-	obj.DEF *= boost[rank].y
-
-	value = stat_total * stat_multiplier[rank]
+	value = stat_total * stat_multiplier[rank] * VALUE_MULTIPLIER
 
 	if Global.rand_chance(crit_chance[rank]):
 		Global.print_to_log('CRIT!')
@@ -183,8 +181,8 @@ func _trigger_new_skill(obj: Base_Character, target_: Variant):
 
 
 func _apply_status(obj: Base_Character, target: Base_Character, effect: Script):
+	var status: Status = effect.new()
 	if Global.rand_chance(effect_chance[rank]):
-		var status: Status = effect.new()
 		status.duration = effect_duration[effect][rank]
 		if effect_delay.has(effect):
 			status.delay = effect_delay[effect][rank]
@@ -202,10 +200,11 @@ func _apply_status(obj: Base_Character, target: Base_Character, effect: Script):
 			if mag_stat_total > 0:
 				status.magnitude *= mag_stat_total
 
+		Global.print_to_log(target.name + ' hit with ' + status.name)
 		target.statuses.add_status(status)
 		target.audio.play_status_sfx()
 	else:
-		Global.print_to_log('Miss on ' + target.character_name + '!')
+		Global.print_to_log(status.name + ' on ' + target.character_name + ' unsuccessful!')
 
 #func rand_chance(chance: float) -> bool:
 	#if randf() < chance:

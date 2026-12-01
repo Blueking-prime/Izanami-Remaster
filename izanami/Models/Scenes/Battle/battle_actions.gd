@@ -8,18 +8,27 @@ class_name BattleActions
 
 var target
 
+enum COMMANDS {
+		NULL,
+		ATTACK,
+		SKILL,
+		ITEM,
+		GUARD,
+		RUN
+}
+
 ## TURN FUNCTIONS
 func action():
 	Global.print_to_log(process_turns.current_player.character_name + ' is acting')
 	process_input.input_disabled = true
 	match process_input.flag:
-		'Attack': await use_basic_attack()
-		'Skills': await use_skills()
-		'Items': await use_items()
-		'Guard': await use_guard()
-		'Run': await use_run()
+		COMMANDS.ATTACK: await use_basic_attack()
+		COMMANDS.SKILL: await use_skills()
+		COMMANDS.ITEM: await use_items()
+		COMMANDS.GUARD: await use_guard()
+		COMMANDS.RUN: await use_run()
 
-	process_input.flag = ''
+	process_input.flag = COMMANDS.NULL
 
 	process_input.targetting = false
 	process_input.aoe_targetting = false
@@ -36,11 +45,13 @@ func use_basic_attack():
 	await get_tree().create_timer(1).timeout
 
 func use_skills():
-	process_turns.current_player.use_skill(process_turns.current_player.active_selection, target)
+	process_turns.current_player.use_skill(process_input.option_selected, target)
+	process_input.option_selected = null
 	await get_tree().create_timer(1).timeout
 
 func use_items():
-	process_turns.current_player.use_item(process_turns.current_player.active_selection, target)
+	process_turns.current_player.use_item(process_input.option_selected, target)
+	process_input.option_selected = null
 	await get_tree().create_timer(1).timeout
 
 func use_guard():

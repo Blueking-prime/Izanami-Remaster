@@ -11,7 +11,7 @@ class_name InventorySkillCard
 @export var target_selector: Options
 
 ## WORKING VARIABLES
-var selected_skill_index: int
+var skill: Skill
 
 func load_stock():
 	if player:
@@ -43,21 +43,20 @@ func show_target_selector():
 	target_selector.grab_focus()
 
 func choose_target(index: int):
-	player.use_skill(selected_skill_index, Global.players.party[index])
+	player.use_skill(skill, Global.players.party[index])
 	target_selector.hide()
 
 func _on_item_activated(index: int) -> void:
-	selected_skill_index = index
-	var skill: Skill = player.skills.get_skills()[index]
+	skill = player.get_skill_by_id(index)
 	if skill.aoe:
-		player.use_skill(index, Global.players.party)
+		player.use_skill(skill, Global.players.party)
 	elif not skill.targetable:
-		player.use_skill(index, player)
+		player.use_skill(skill, player)
 	else:
 		show_target_selector()
 	_on_item_selected(index)
 
 func _on_item_selected(index: int) -> void:
-	var skill: Skill = player.skills.get_skills()[index]
+	skill = player.get_skill_by_id(index)
 	if skill:
 		Global.show_description(skill)

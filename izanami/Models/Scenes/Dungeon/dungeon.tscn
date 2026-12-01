@@ -102,12 +102,13 @@ _data = {
 &"leave_chunk": SubResource("Animation_gtkgy")
 }
 
-[node name="Dungeon" unique_id=1510255609 node_paths=PackedStringArray("map", "wall_chunks", "animation_player", "enemy_display") instance=ExtResource("1_pweoc")]
+[node name="Dungeon" unique_id=1510255609 node_paths=PackedStringArray("map", "wall_chunks", "animation_player", "enemy_display", "floor_indicator") instance=ExtResource("1_pweoc")]
 script = ExtResource("2_g8y5j")
 map = NodePath("Map")
 wall_chunks = NodePath("ObjectsSort/WallChunks")
 animation_player = NodePath("AnimationPlayer")
 enemy_display = NodePath("CanvasLayer/EnemyDisplay")
+floor_indicator = NodePath("CanvasLayer/FloorIndicator/Label")
 width = 46
 height = 24
 chunk_length = 3

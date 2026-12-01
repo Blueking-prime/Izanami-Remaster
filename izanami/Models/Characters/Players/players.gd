@@ -25,6 +25,8 @@ var chased: bool = false
 
 var party_panels: Dictionary = {}
 var stored_pos: Vector2
+
+signal dead
 #var sprites: Array = []
 
 #func _input(event: InputEvent) -> void:
@@ -48,6 +50,7 @@ func load_party():
 		i.hide()
 		i.detector.monitoring = false
 		i.hitbox.disabled = true
+		if not i.dead.is_connected(die): i.dead.connect(die)
 		#i.listener.clear_current()
 
 	#Checks if there are nodes in the party array, and then checks if there is no leader or if the current leader has been removed from the party

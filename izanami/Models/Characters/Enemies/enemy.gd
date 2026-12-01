@@ -11,7 +11,7 @@ extends Base_Character
 @export var freeze: bool = false
 
 @export var gold: int = 1
-@export var exp: int = 1
+@export var xp: int = 1
 @export var loot: Array[Resource]
 
 @export var heal_threshold: float = 0.8
@@ -50,9 +50,9 @@ func _physics_process(delta: float) -> void:
 
 	super._physics_process(delta)
 
-func use_skill(skill_id, _target):
+func use_skill(skill: Skill, _target) -> bool:
 	Global.print_to_log(atk_lines.pick_random())
-	super.use_skill(skill_id,_target)
+	return super.use_skill(skill, _target)
 
 func update_stats():
 	for i in root_stats:
@@ -61,20 +61,18 @@ func update_stats():
 	super.update_stats()
 
 func battle_ai(player_array: Array, enemy_array: Array):
-	var skill_id = randi_range(0, get_skills().size() - 1)
-	var skill: Skill
+	var skill: Skill = skills.basic_attack
+
 	if get_skills().size() > 0 and not Global.rand_chance(basic_attack_chance):
-		skill = get_skills()[skill_id]
-	else :
-		skill = skills.basic_attack
+		skill = get_skills().pick_random()
 
 	var target_array = player_array
 
-	if skill is Heal_Skill or skill.type == 'Support':
+	if skill.type == 'Support':
 		target_array = enemy_array
 
 	if skill.aoe:
-		use_skill(skill_id, target_array)
+		use_skill(skill, target_array)
 		await get_tree().create_timer(1).timeout
 
 
@@ -98,7 +96,7 @@ func battle_ai(player_array: Array, enemy_array: Array):
 				# heal lowest hp ally
 				target_actor = target_array.reduce(func(a, b): return a if a.hp < b.hp else b)
 
-		use_skill(skill_id, target_actor)
+		use_skill(skill, target_actor)
 		await get_tree().create_timer(1).timeout
 
 	Global.print_to_log('from ' + character_name)
@@ -106,8 +104,8 @@ func battle_ai(player_array: Array, enemy_array: Array):
 func gold_drop() -> int:
 	return gold
 
-func exp_drop() -> int:
-	return exp
+func xp_drop() -> int:
+	return xp
 
 func item_drop():
 	return loot.pick_random()

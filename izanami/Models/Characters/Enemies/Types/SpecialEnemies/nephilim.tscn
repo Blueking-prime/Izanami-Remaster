@@ -7,7 +7,7 @@
 [node name="Nephilim" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Nephilim attacks."])
 gold = 35
-exp = 45
+xp = 45
 character_name = "Nephilim"
 root_stats = Dictionary[StringName, int]({
 &"AGI": 8,

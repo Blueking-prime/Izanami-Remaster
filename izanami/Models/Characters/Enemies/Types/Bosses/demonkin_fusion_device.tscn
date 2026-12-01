@@ -7,7 +7,7 @@
 [node name="Demonkin Fusion Device" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Demonkin Fusion Device attacks."])
 gold = 350
-exp = 450
+xp = 450
 character_name = "Demonkin Fusion Device"
 root_stats = Dictionary[StringName, int]({
 &"STR": 6,

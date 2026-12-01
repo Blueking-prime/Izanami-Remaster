@@ -8,7 +8,7 @@
 [node name="Goblin" unique_id=1885853659 instance=ExtResource("1_adh4s")]
 atk_lines = Array[String](["\"The Goblin slashes at you with its claws and you take\""])
 gold = 30
-exp = 25
+xp = 25
 character_name = "Goblin"
 root_stats = Dictionary[StringName, int]({
 &"AGI": 1,
@@ -20,7 +20,7 @@ root_stats = Dictionary[StringName, int]({
 })
 max_hp = 35
 gold = 30
-exp = 25
+xp = 25
 loot = Array[Resource]([ExtResource("5_medicine")])
 
 [node name="Skills" parent="." index="2" unique_id=330096693]

@@ -20,7 +20,7 @@ class_name Battle
 @export var process_actions: BattleActions
 @export var canvas_layer: CanvasLayer
 
-var earned_exp: int
+var earned_xp: int
 var earned_gold: int
 var drops: Array[Resource] = []
 

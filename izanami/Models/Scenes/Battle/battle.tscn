@@ -29,19 +29,19 @@ process_turns = NodePath("Turns")
 process_actions = NodePath("Actions")
 canvas_layer = NodePath("CanvasLayer")
 
-[node name="Setup" type="Node" parent="." unique_id=980132329 node_paths=PackedStringArray("results_screen", "player_section", "choice", "skill_panel", "desc_box_parent", "action_log")]
+[node name="Setup" type="Node" parent="." unique_id=980132329 node_paths=PackedStringArray("results_screen", "player_section", "choice", "options", "desc_box_parent", "action_log")]
 script = ExtResource("3_dbox5")
 results_screen = NodePath("../CanvasLayer/ResultsScreen")
 player_section = NodePath("../CanvasLayer/ActorContainer/PlayerSection")
 choice = NodePath("../CanvasLayer/ActionBoxUI/HBox/Actions")
-skill_panel = NodePath("../CanvasLayer/ActionBoxUI/HBox/SkillPanel")
+options = NodePath("../CanvasLayer/ActionBoxUI/HBox/Options")
 desc_box_parent = NodePath("../CanvasLayer/ActionBoxUI/HBox")
 action_log = NodePath("../CanvasLayer/ActionBoxUI/HBox/LogPanel/ScrollContainer/MarginContainer/LogText")
 
-[node name="Input" type="Node" parent="." unique_id=1400202352 node_paths=PackedStringArray("choice", "skill_panel", "dummy_control", "desc_box", "dummy_option", "attack_button", "skills_button", "items_button", "guard_button", "run_button", "key_processing")]
+[node name="Input" type="Node" parent="." unique_id=1400202352 node_paths=PackedStringArray("choice", "options", "dummy_control", "desc_box", "dummy_option", "attack_button", "skills_button", "items_button", "guard_button", "run_button", "key_processing")]
 script = ExtResource("4_1gqnq")
 choice = NodePath("../CanvasLayer/ActionBoxUI/HBox/Actions")
-skill_panel = NodePath("../CanvasLayer/ActionBoxUI/HBox/SkillPanel")
+options = NodePath("../CanvasLayer/ActionBoxUI/HBox/Options")
 dummy_control = NodePath("../DummyControl")
 desc_box = NodePath("../CanvasLayer/ActionBoxUI/HBox/DescriptionPanel")
 dummy_option = NodePath("../CanvasLayer/ActionBoxUI/DummyOption")
@@ -194,7 +194,7 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Run"
 
-[node name="SkillPanel" parent="CanvasLayer/ActionBoxUI/HBox" unique_id=1833934955 instance=ExtResource("11_bvqio")]
+[node name="Options" parent="CanvasLayer/ActionBoxUI/HBox" unique_id=1833934955 instance=ExtResource("11_bvqio")]
 visible = false
 layout_mode = 2
 
@@ -261,6 +261,6 @@ visible = false
 [connection signal="pressed" from="CanvasLayer/ActionBoxUI/HBox/Actions/Items" to="Input" method="_on_items_pressed"]
 [connection signal="pressed" from="CanvasLayer/ActionBoxUI/HBox/Actions/Guard" to="Input" method="_on_guard_pressed"]
 [connection signal="pressed" from="CanvasLayer/ActionBoxUI/HBox/Actions/Run" to="Input" method="_on_run_pressed"]
-[connection signal="hidden" from="CanvasLayer/ActionBoxUI/HBox/SkillPanel" to="Input" method="_on_skill_panel_hidden"]
-[connection signal="item_activated" from="CanvasLayer/ActionBoxUI/HBox/SkillPanel" to="Input" method="_on_skill_panel_item_activated"]
-[connection signal="item_selected" from="CanvasLayer/ActionBoxUI/HBox/SkillPanel" to="Input" method="_on_skill_panel_item_selected"]
+[connection signal="hidden" from="CanvasLayer/ActionBoxUI/HBox/Options" to="Input" method="_on_options_hidden"]
+[connection signal="item_activated" from="CanvasLayer/ActionBoxUI/HBox/Options" to="Input" method="_on_options_item_activated"]
+[connection signal="item_selected" from="CanvasLayer/ActionBoxUI/HBox/Options" to="Input" method="_on_options_item_selected"]

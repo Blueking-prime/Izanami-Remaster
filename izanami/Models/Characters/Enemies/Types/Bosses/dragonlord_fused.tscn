@@ -9,7 +9,7 @@
 [node name="Dragonlord Fused" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Dragonlord Fused attacks."])
 gold = 400
-exp = 650
+xp = 650
 character_name = "Dragonlord Fused"
 root_stats = Dictionary[StringName, int]({
 &"STR": 14,

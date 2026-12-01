@@ -48,6 +48,8 @@ extends Resource
 @export var aoe: bool = false
 ## Check if item targets the whole field
 @export var universal: bool = false
+## Check if item can target others besides self
+@export var targetable: bool = true
 ## Check if item is expired after one use
 @export var reuseable: bool = false
 

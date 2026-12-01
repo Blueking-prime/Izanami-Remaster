@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cg6blmcotgqs7"]
 
-[ext_resource type="Texture2D" uid="uid://4wrb6xe7w3o3" path="res://Assets/Art/icon.svg" id="1_bewby"]
+[ext_resource type="Texture2D" uid="uid://bkc024iv5jdeu" path="res://addons/godot_resource_groups/resource_group.svg" id="1_8i0gi"]
 [ext_resource type="Script" uid="uid://cmfdojklyhj1w" path="res://Models/UI/Overlays/status_effect_icon.gd" id="2_gnp15"]
 
 [node name="StatusEffectIcon" type="TextureRect" unique_id=1024100983 node_paths=PackedStringArray("counter", "effect_name")]
-offset_right = 10.0
-offset_bottom = 10.0
+offset_right = 8.0
+offset_bottom = 8.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_bewby")
+texture = ExtResource("1_8i0gi")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_gnp15")
@@ -16,7 +16,6 @@ counter = NodePath("Counter")
 effect_name = NodePath("EffectName")
 
 [node name="EffectName" type="Label" parent="." unique_id=2004895023]
-visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -30,16 +29,16 @@ vertical_alignment = 1
 
 [node name="Counter" type="Label" parent="." unique_id=1099565035]
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -2.0
-offset_right = 2.0
-offset_bottom = 8.0
+anchor_bottom = 1.0
+offset_right = 4.0
 grow_horizontal = 0
-scale = Vector2(0.6296247, 0.47492167)
+grow_vertical = 2
 text = "0"
-horizontal_alignment = 2
+horizontal_alignment = 3
+vertical_alignment = 3
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

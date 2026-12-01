@@ -33,14 +33,14 @@ func update_skills() -> void:
 			add_skill(skill)
 
 
-func get_skills() -> Array:
+func get_skills() -> Array[Skill]:
 	return _skills
 
 func get_skill(index: int) -> Skill:
-	if index < _skills.size():
+	if index >= 0 and index < _skills.size():
 		return _skills.get(index)
 	else :
-		return _skills.back()
+		return null
 
 func save() -> Array[Skill]:
 	return _all_skills

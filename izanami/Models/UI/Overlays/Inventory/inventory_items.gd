@@ -5,7 +5,7 @@ extends OptionMenu
 
 ## WORKING VARIABLES
 var inventory: Inventory
-var selected_item_name: String
+var selected_item: Item
 
 func load_stock():
 	if Global.players:
@@ -33,23 +33,23 @@ func show_target_selector():
 	target_selector.grab_focus()
 
 func choose_target(index: int):
-	Global.players.leader.use_item(selected_item_name, Global.players.party[index])
+	Global.players.leader.use_item(selected_item, Global.players.party[index])
 	target_selector.hide()
 	update_listing()
 
 func _on_item_activated(index: int) -> void:
-	selected_item_name = options.get_item_text(index)
-	if inventory.get_entry_by_name(selected_item_name).aoe:
-		Global.players.leader.use_item(selected_item_name, Global.players.party)
+	selected_item = inventory.get_entry_by_name(options.get_item_text(index))
+	if selected_item.aoe or selected_item.universal:
+		Global.players.leader.use_item(selected_item, Global.players.party)
 		update_listing()
 	else:
 		show_target_selector()
 	_on_item_selected(index)
 
 func _on_item_selected(index: int) -> void:
-	var item = inventory.get_entry_by_name(options.get_item_text(index))
-	if item:
-		Global.show_description(item)
+	selected_item = inventory.get_entry_by_name(options.get_item_text(index))
+	if selected_item:
+		Global.show_description(selected_item)
 
 
 func _on_visibility_changed() -> void:

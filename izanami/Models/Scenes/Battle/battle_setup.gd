@@ -6,7 +6,7 @@ class_name BattleSetup
 
 @export var player_section: Control
 @export var choice: Control
-@export var skill_panel: Control
+@export var options: Control
 @export var desc_box_parent: Control
 @export var action_log: Label
 
@@ -43,7 +43,7 @@ func actor_setup():
 func _player_party_setup():
 	Global.players.player_section = player_section
 	Global.players.action_menu = choice
-	Global.players.skill_panel = skill_panel
+	Global.players.skill_panel = options
 	Global.players.battle_setup()
 
 
@@ -53,7 +53,7 @@ func exit_battle(exit_type: StringName):
 	Checks.reset_battle_flags()
 
 	if exit_type == "run":
-		get_parent().earned_exp /= 2
+		get_parent().earned_xp /= 2
 		get_parent().earned_gold = 0
 
 		results_screen.set_banner(false)
@@ -63,15 +63,15 @@ func exit_battle(exit_type: StringName):
 		Checks.set_flags(get_parent().flags)
 		results_screen.set_banner(true)
 	#elif exit_type == "win":
-		#get_parent().earned_exp
+		#get_parent().earned_xp
 		#get_parent().earned_gold
 
-	Global.players.level_up(get_parent().earned_exp, get_parent().enemy_level, results_screen)
+	Global.players.level_up(get_parent().earned_xp, get_parent().enemy_level, results_screen)
 	Global.players.gold += get_parent().earned_gold
 
 
 	results_screen.show_g(get_parent().earned_gold)
-	results_screen.show_xp(get_parent().earned_exp)
+	results_screen.show_xp(get_parent().earned_xp)
 
 	results_screen.show()
 	# Prepare return scene

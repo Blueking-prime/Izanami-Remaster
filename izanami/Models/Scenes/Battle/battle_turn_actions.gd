@@ -21,10 +21,6 @@ var idx: int = 0
 
 
 func act():
-	if check_if_players_all_dead():
-		# Run game over
-		end_battle()
-
 	if not actor:
 		actor = turn_order[0]
 
@@ -77,7 +73,7 @@ func advance_actor():
 func kill_enemies():
 	for i in enemy_array:
 		if not i.alive:
-			get_parent().earned_exp += i.exp_drop()
+			get_parent().earned_xp += i.xp_drop()
 			get_parent().earned_gold += i.gold_drop()
 			get_parent().drops.append(i.item_drop())
 			enemy_array.erase(i)
@@ -87,12 +83,6 @@ func kill_enemies():
 
 func check_if_enemies_all_dead():
 	for i in enemy_array:
-		if i.alive:
-			return false
-	return true
-
-func check_if_players_all_dead():
-	for i in player_array:
 		if i.alive:
 			return false
 	return true

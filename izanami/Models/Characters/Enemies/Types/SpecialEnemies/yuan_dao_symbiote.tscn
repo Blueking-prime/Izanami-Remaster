@@ -8,7 +8,7 @@
 [node name="Yuan-Dao Symbiote" instance=ExtResource("1_enemy")]
 atk_lines = Array[String](["Yuan-Dao Symbiote attacks."])
 gold = 65
-exp = 80
+xp = 80
 character_name = "Yuan-Dao Symbiote"
 root_stats = Dictionary[StringName, int]({
 &"AGI": 11,

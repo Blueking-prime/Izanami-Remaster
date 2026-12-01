@@ -37,7 +37,7 @@ func warp(source: Location, destination_scene: PackedScene):
 
 	destination.call_deferred('connect_signals')
 
-	print(destination.get_script().get_global_name(), ' Loaded')
+	print(destination.name, ' Loaded')
 	destination.show()
 	await LoadingScreen.hide()
 

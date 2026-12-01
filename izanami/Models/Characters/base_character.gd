@@ -90,6 +90,7 @@ var init_pos: Vector2
 
 signal state_changed
 signal moved
+signal dead
 
 
 func _get_maxhp_value(_value: int = 1) -> int:
@@ -200,18 +201,24 @@ func update_stats():
 	stats = base_stats.duplicate()
 
 
-func get_skills(): return skills.get_skills()
+func get_skills() -> Array[Skill]:
+	return skills.get_skills()
 
-func use_skill(skill_id, _target):
-	skills.get_skill(skill_id).action(self, _target)
+func use_skill(skill: Skill, _target) -> bool:
+	return skill.action(self, _target)
 
+func get_skill_by_id(skill_id: int) -> Skill:
+	return skills.get_skill(skill_id)
 
-func get_items(): return items.get_items()
+func get_items() -> Dictionary[StringName, Array]:
+	return items.get_items()
 
-func use_item(item_name, _target):
-	var item: Item = items.get_item(item_name)
+func use_item(item: Item, _target):
 	item.use(_target)
 	if not item.reuseable: items.remove_item(item)
+
+func get_item_by_name(item_name: String) -> Item:
+	return items.get_item(item_name)
 
 
 func guard():
@@ -248,6 +255,7 @@ func die():
 	audio.play_die_sfx()
 	Global.print_to_log('%s is dead' % [character_name])
 	alive = false
+	dead.emit()
 
 
 func save() -> CharacterSaveData:
