@@ -92,7 +92,6 @@ func parse_branch(branch: Dictionary):
 		current_line += 1
 		auto_delay_timer.stop()
 
-
 func show_cutscene(cutscene_name: Variant):
 	var scroll_state: bool = Checks.retreive_setting('scroll')
 	Global.pause_timer.connect(_on_pause_timeout)
@@ -139,7 +138,6 @@ func show_cutscene(cutscene_name: Variant):
 	if get_tree().current_scene is Location:
 		get_tree().current_scene.set_scene_state()
 
-
 func add_party_member(party_member: StringName):
 	if Checks.check_flags([party_member + '_in_party']):
 		var new_member: Player = Global.load_packed_scene(party_member, 'NPC')
@@ -161,14 +159,12 @@ func give_rewards(rewards: Array):
 func get_valid_choices(choices: Array) -> Array:
 	return choices.filter(func(x): return Checks.check_flags(x.checks)).map(func(x): return x.name)
 
-
 func parse_valid_choices(choices: Array, names: Array, index: int) -> int:
 	return choices.find_custom(func(x): return x.name == names[index])
 
 
 func _calculate_wait_time(text: String):
 	return text.split(' ').size() * Checks.retreive_setting('scroll_speed') * 2 + Checks.retreive_setting('wait_time')
-
 
 func _check_screenside(speaker: String) -> String:
 	if speaker == "PLAYER_NAME" or speaker == '{pl}':

@@ -30,7 +30,7 @@ func main():
 	if not Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.connect(_on_exit_button_pressed)
 
 	var choices = []
-	for i in mini(Checks.dungeons[dungeon_title.to_lower()].level, no_of_floors - 1):
+	for i in mini(Checks.dungeon_levels[dungeon_title.to_lower()], no_of_floors - 1):
 		choices.append(str(i + 1))
 
 	floor = await Global.show_text_choice('System', 'Select dungeon floor', choices)

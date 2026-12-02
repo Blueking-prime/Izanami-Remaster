@@ -147,8 +147,8 @@ func exit_dungeon(completed: bool):
 	Global.players.unfreeze()
 	if confirm:
 		if completed:
-			Checks.dungeons[dungeon_name.to_lower()].level = maxi(
-				Checks.dungeons[dungeon_name.to_lower()].level, cur_floor
+			Checks.dungeon_levels[dungeon_name.to_lower()] = maxi(
+				Checks.dungeon_levels[dungeon_name.to_lower()], cur_floor
 			)
 		player.light.enabled = false
 		Global.warp(self, Global.town_scenes[town])

@@ -23,6 +23,7 @@ func clear():
 		button_container.remove_child(i)
 		i.queue_free()
 
+
 func add_item(option_name: String, quantities: Array = []) -> Option:
 	var option: Option = option_scene.instantiate()
 
@@ -55,6 +56,7 @@ func get_item_option(index: int) -> Option:
 func get_item_text(index: int) -> String:
 	return get_item_option(index).option_name
 
+
 func disable():
 	for i in button_container.get_children():
 		i.disabled = true
@@ -64,6 +66,7 @@ func enable():
 	for i in button_container.get_children():
 		i.disabled = false
 	process_mode = Node.PROCESS_MODE_INHERIT
+
 
 func _on_option_selected(index: int):
 	last_focus = index
@@ -75,9 +78,10 @@ func _on_option_activated(index: int):
 func _on_focus_entered() -> void:
 	if button_container.get_children():
 		if last_focus >= 0:
-			button_container.get_child(last_focus).call_deferred('grab_focus')
+			curr_index = last_focus
 		else:
-			button_container.get_child(0).call_deferred('grab_focus')
+			curr_index = 0
+		button_container.get_child(curr_index).call_deferred('grab_focus')
 
 
 func _input(event: InputEvent) -> void:
@@ -91,14 +95,14 @@ func _input(event: InputEvent) -> void:
 
 	curr_index = current_focus.get_index()
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
-		_up_step()
-		button_container.get_child(curr_index).call_deferred('grab_focus')
-
-	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
 		_down_step()
 		button_container.get_child(curr_index).call_deferred('grab_focus')
 
-func _up_step():
+	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+		_up_step()
+		button_container.get_child(curr_index).call_deferred('grab_focus')
+
+func _down_step():
 	if curr_index + 1 < button_container.get_child_count():
 		curr_index += 1
 	else :
@@ -106,7 +110,7 @@ func _up_step():
 
 	if button_container.get_child(curr_index).disabled: _up_step()
 
-func _down_step():
+func _up_step():
 	if curr_index - 1 >= 0:
 		curr_index -= 1
 	else :

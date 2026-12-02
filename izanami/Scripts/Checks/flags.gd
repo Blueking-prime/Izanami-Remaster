@@ -18,6 +18,12 @@ var player_name: String:
 var completed_quests: Array[GlobalQuests.Quest]:
 	get(): return get_parent().completed_quests
 	set(value): get_parent().completed_quests = value
+var dungeon_levels: Dictionary[StringName, int]:
+	get(): return get_parent().dungeon_levels
+	set(value): get_parent().dungeon_levels = value
+var defeated_demons: Dictionary[String, Variant]:
+	get(): return get_parent().defeated_demons
+	set(value): get_parent().defeated_demons = value
 #endregion
 
 #region Test Flags

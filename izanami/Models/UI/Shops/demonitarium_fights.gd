@@ -5,7 +5,6 @@ class_name DemonitariumFightsUI
 ## EXTERNAL PARAMETERS
 #@export var desc_box_container: BoxContainer
 @export var players: Party
-@export var demon_group: ResourceGroup
 
 ## WORKING VARIABLES
 @export var demons: Dictionary
@@ -17,23 +16,26 @@ func _ready() -> void:
 	#Global.description_box_parent = desc_box_container
 	#Global.sell.connect(_sell)
 	display_demons()
+	heading_name.text = 'Demons'
+	heading_q1.text = 'Stats'
+	heading_q2.text = 'Cost'
 
 #func _sell(cond: String):
 	#print(cond)
 	#Global.sell.disconnect(_sell)
 
 func display_demons():
-	if demon_group:
 		demons.clear()
-		for i in demon_group.load_all():
-			var enemy: Enemy = i.instantiate()
+		for i in Checks.defeated_demons.keys():
+			var enemy_scene: PackedScene = load(i)
+			var enemy: Enemy = enemy_scene.instantiate()
 			demons.get_or_add(enemy.name, {
-				'scene'			: i,
-				'stats'			: enemy.stats,
-				'sprite_texture': enemy.battle_sprite_texture,
-				'lvl'			: enemy.lvl,
+				'scene'			: enemy_scene,
+				'stats'			: enemy.stats.duplicate(),
+				'sprite_texture': enemy.battle_sprite_texture.duplicate(),
 				'price'			: enemy.stats.values().reduce(func(accum, x): return accum + (10 * x), 10)
 			})
+			enemy.queue_free()
 		update_listing()
 
 func update_listing():
@@ -53,12 +55,6 @@ func _process_desc_text(entry: Dictionary) -> String:
 	var desc_text = ''
 	for i in entry.stats:
 		desc_text += i + ': ' + str(entry.stats[i]) + ' '
-
-	desc_text += '\n'
-
-	#desc_text += str(entry.element) + '\n'
-
-	desc_text += str(entry.lvl)
 
 	return desc_text
 
@@ -94,8 +90,8 @@ func _check_price(demon: Dictionary) -> bool:
 		return false
 
 func _on_item_activated(index: int) -> void:
-	var confirm = await Global.show_text_choice("Crowley", 'Are you sure about that one?')
+	var confirm = await Global.show_text_choice("Micah", 'Are you sure about that one?')
 	if confirm == 0:
 		fight_entry(index)
 	else:
-		Global.show_text_box("Crowley", 'What do you want to fight?', true)
+		Global.show_text_box("Micah", 'What do you want to fight?', true)

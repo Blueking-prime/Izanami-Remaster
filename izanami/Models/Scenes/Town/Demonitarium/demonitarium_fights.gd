@@ -9,9 +9,7 @@ class_name DemonitariumFights
 @onready var root_node: Demonitarium = get_parent().get_parent()
 
 func main():
-	demonitarium_display.demon_group = stock
 	demonitarium_display.players = Global.players
-	demonitarium_display.display_demons()
 	demonitarium_display.show()
 	demonitarium_display.options.grab_focus()
 	Global.show_text_box(get_parent().dialogue_text.speaker, 'What do you want to fight?', true)

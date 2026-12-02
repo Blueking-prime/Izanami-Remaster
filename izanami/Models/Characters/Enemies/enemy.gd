@@ -117,7 +117,6 @@ func _on_navigation_agent_2d_navigation_finished() -> void:
 	)
 	path_switch_timer.start()
 
-
 func _on_path_switch_timer_timeout() -> void:
 	target_position = Vector2(
 		randi_range(map_size.position.x, map_size.end.x),

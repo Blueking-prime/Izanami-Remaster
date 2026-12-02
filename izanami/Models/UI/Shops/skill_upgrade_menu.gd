@@ -21,7 +21,6 @@ func _on_visibility_changed() -> void:
 		if not Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.connect(_on_exit_button_pressed)
 		Global.exit_button.show()
 		Global.description_box_parent = desc_box_container
-		print(Global.description_box_parent)
 	else :
 		if Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.disconnect(_on_exit_button_pressed)
 		if is_instance_valid(Global.exit_button): Global.exit_button.hide()

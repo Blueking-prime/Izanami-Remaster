@@ -9,7 +9,7 @@ func main():
 
 	upgrade_menu.load_menu()
 	upgrade_menu.show()
-	Global.show_text_box("Crowley", 'What skills would you like to upgrade?', true)
+	Global.show_text_box(get_parent().dialogue_text.speaker, 'What skills would you like to upgrade?', true)
 
 func choose_option():
 	Global.sell.connect(get_parent()._sell_parser)

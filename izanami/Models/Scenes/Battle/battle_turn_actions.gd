@@ -73,6 +73,7 @@ func advance_actor():
 func kill_enemies():
 	for i in enemy_array:
 		if not i.alive:
+			Checks.defeated_demons[i.scene_file_path] = null
 			get_parent().earned_xp += i.xp_drop()
 			get_parent().earned_gold += i.gold_drop()
 			get_parent().drops.append(i.item_drop())

@@ -11,7 +11,7 @@ extends Node
 @export var custom_seed: int = 0
 
 var refresh_shops: bool = false
-var player_name: String = 'Magnolia'
+var player_name: String = '???'
 
 func check_flags(_flags: Array) -> bool:
 	return _flags.all(func(x): return flags.get(x))
@@ -57,16 +57,14 @@ var current_quest: GlobalQuests.Quest
 var completed_quests: Array[GlobalQuests.Quest]
 #endregion
 
-var dungeons: Dictionary = {
-	'test': {
-		'level': 2,
-		'boss_floor': 2
-	},
-	'prisons': {
-		'level': 1,
-		'boss_floor': 10
-	}
+#region TRACKERS
+var dungeon_levels: Dictionary [StringName, int] = {
+	'test': 2,
+	'prisons': 1,
 }
+
+var defeated_demons: Dictionary[String, Variant] = {'uid://dr3i0j0rl2a7g': null}
+#endregion
 
 #region PERSISTENCE HANDLING
 ## Menu persistance

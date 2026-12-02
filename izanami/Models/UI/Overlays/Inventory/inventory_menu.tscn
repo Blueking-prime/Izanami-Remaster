@@ -42,12 +42,11 @@ offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 2
-current_tab = 1
+current_tab = 0
 drag_to_rearrange_enabled = true
 use_hidden_tabs_for_min_size = true
 
 [node name="Skills" type="ScrollContainer" parent="TabContainer" unique_id=1111569557 node_paths=PackedStringArray("container", "target_selector")]
-visible = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
@@ -67,6 +66,7 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="Items" parent="TabContainer" unique_id=787460235 node_paths=PackedStringArray("target_selector") instance=ExtResource("1_ty00r")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_miuef")
 target_selector = NodePath("../../Selectors/ItemSelector")

@@ -7,7 +7,7 @@ class_name InventorySkillMenu
 
 ## EXTERNAL PARAMETERS
 @export var target_selector: Options
-var curr_index: int
+var curr_index: int = 0
 
 func load_stock():
 	_clear_data_cards()
@@ -33,11 +33,21 @@ func _clear_data_cards():
 
 
 func _on_visibility_changed() -> void:
-	if container.get_child(0) and visible:
+	if container.get_child(curr_index) and visible:
 		Audio.play_switch_menu_sfx()
-		if container.get_child(0).options.is_inside_tree(): container.get_child(0).options.grab_focus()
-		if get_parent() is TabContainer: Checks.inventory_tab = get_index()
+		focus_option()
+		if get_parent() is TabContainer:
+			Checks.inventory_tab = get_index()
 
+func _get_focus_index(node: Control):
+	for i in container.get_children():
+		if i.options == node:
+			return i.get_index()
+
+func focus_option():
+	var options: Options = container.get_child(curr_index).options
+	if options.is_inside_tree():
+		options.call_deferred('grab_focus')
 
 func _input(event: InputEvent) -> void:
 	if not visible: return
@@ -48,16 +58,23 @@ func _input(event: InputEvent) -> void:
 
 	if not is_ancestor_of(current_focus): return
 
-	curr_index = current_focus.root_menu.get_parent().get_parent().get_parent().get_index()
-
+	curr_index = _get_focus_index(current_focus.root_menu)
 
 	if event.is_action_pressed("ui_right"):
-		if curr_index + 1 < container.get_child_count():
-			container.get_child(curr_index + 1).options.call_deferred('grab_focus')
-		else :
-			container.get_child(0).options.call_deferred('grab_focus')
+		_down_step()
+		focus_option()
 	if event.is_action_pressed("ui_left"):
-		if curr_index - 1 >= 0:
-			container.get_child(curr_index - 1).options.call_deferred('grab_focus')
-		else :
-			container.get_child(-1).options.call_deferred('grab_focus')
+		_up_step()
+		focus_option()
+
+func _down_step():
+	if curr_index + 1 < container.get_child_count():
+		curr_index += 1
+	else :
+		curr_index = 0
+
+func _up_step():
+	if curr_index - 1 >= 0:
+		curr_index -= 1
+	else :
+		curr_index = container.get_child_count() - 1

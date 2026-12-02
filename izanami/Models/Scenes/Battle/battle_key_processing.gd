@@ -46,14 +46,14 @@ func _input(event: InputEvent) -> void:
 		idx = current_focus.get_index()
 
 		if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
-			_up_step()
-			choice.get_child(idx).call_deferred('grab_focus')
-
-		if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
 			_down_step()
 			choice.get_child(idx).call_deferred('grab_focus')
 
-func _up_step():
+		if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+			_up_step()
+			choice.get_child(idx).call_deferred('grab_focus')
+
+func _down_step():
 	if idx + 1 < choice.get_child_count():
 		idx += 1
 	else :
@@ -61,7 +61,7 @@ func _up_step():
 
 	if choice.get_child(idx).disabled: _up_step()
 
-func _down_step():
+func _up_step():
 	if idx - 1 >= 0:
 		idx -= 1
 	else :

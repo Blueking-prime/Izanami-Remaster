@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://d0825mxmc6hd1"]
+[gd_scene format=3 uid="uid://d0825mxmc6hd1"]
 
 [ext_resource type="Script" uid="uid://cogqei6awl5ev" path="res://Models/UI/OptionMenus/option_menu.gd" id="1_ds5no"]
 [ext_resource type="PackedScene" uid="uid://twvv0wexmurt" path="res://Models/UI/OptionMenus/options.tscn" id="1_vyclo"]
 
-[node name="OptionMenu" type="VBoxContainer" node_paths=PackedStringArray("heading_name", "heading_q1", "heading_q2", "options")]
+[node name="OptionMenu" type="VBoxContainer" unique_id=202986914 node_paths=PackedStringArray("heading_name", "heading_q1", "heading_q2", "options")]
 offset_right = 291.0
 offset_bottom = 260.0
 script = ExtResource("1_ds5no")
@@ -12,17 +12,17 @@ heading_q1 = NodePath("Heading/MarginContainer/HBoxContainer/Q1Label")
 heading_q2 = NodePath("Heading/MarginContainer/HBoxContainer/Q2label")
 options = NodePath("Options")
 
-[node name="Heading" type="PanelContainer" parent="."]
+[node name="Heading" type="PanelContainer" parent="." unique_id=1958270293]
 layout_mode = 2
 theme_type_variation = &"InternalPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="Heading"]
+[node name="MarginContainer" type="MarginContainer" parent="Heading" unique_id=1669795392]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Heading/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Heading/MarginContainer" unique_id=62884821]
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="Heading/MarginContainer/HBoxContainer"]
+[node name="NameLabel" type="Label" parent="Heading/MarginContainer/HBoxContainer" unique_id=338781010]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
@@ -30,7 +30,7 @@ text = "Name"
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="Q1Label" type="Label" parent="Heading/MarginContainer/HBoxContainer"]
+[node name="Q1Label" type="Label" parent="Heading/MarginContainer/HBoxContainer" unique_id=481837406]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Q1"
@@ -38,7 +38,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="Q2label" type="Label" parent="Heading/MarginContainer/HBoxContainer"]
+[node name="Q2label" type="Label" parent="Heading/MarginContainer/HBoxContainer" unique_id=625587040]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Q2"
@@ -46,7 +46,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="Options" parent="." instance=ExtResource("1_vyclo")]
+[node name="Options" parent="." unique_id=284836200 instance=ExtResource("1_vyclo")]
 layout_mode = 2
-
-[editable path="Options"]

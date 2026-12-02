@@ -1,56 +1,50 @@
-[gd_scene load_steps=3 format=3 uid="uid://0hx0wuw1wgpb"]
+[gd_scene format=3 uid="uid://0hx0wuw1wgpb"]
 
 [ext_resource type="Script" uid="uid://bifvorxvijgmj" path="res://Models/UI/Overlays/Inventory/inventory_skill_panel.gd" id="1_p4bdc"]
 [ext_resource type="PackedScene" uid="uid://d0825mxmc6hd1" path="res://Models/UI/OptionMenus/option_menu.tscn" id="2_xpor8"]
 
-[node name="Skills" type="VBoxContainer" node_paths=PackedStringArray("options", "nametag")]
+[node name="Skills" type="VBoxContainer" unique_id=1512363391 node_paths=PackedStringArray("options", "nametag")]
 offset_right = 192.0
 offset_bottom = 143.0
 size_flags_horizontal = 3
 focus_mode = 2
 script = ExtResource("1_p4bdc")
 options = NodePath("HBoxContainer/OptionMenu/Options")
-nametag = NodePath("HBoxContainer2/PanelContainer/Player")
+nametag = NodePath("PanelContainer/Player")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1620505494]
 layout_mode = 2
-
-[node name="Control" type="Control" parent="HBoxContainer2"]
-custom_minimum_size = Vector2(3, 0)
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2"]
-layout_mode = 2
+size_flags_horizontal = 0
 theme_type_variation = &"InternalPanel"
 
-[node name="Player" type="Label" parent="HBoxContainer2/PanelContainer"]
+[node name="Player" type="Label" parent="PanelContainer" unique_id=1144485674]
 layout_mode = 2
 text = "Player"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=829111651]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="HBoxContainer"]
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=940575091]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="OptionMenu" parent="HBoxContainer" instance=ExtResource("2_xpor8")]
+[node name="OptionMenu" parent="HBoxContainer" unique_id=2116489403 instance=ExtResource("2_xpor8")]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 10.0
+size_flags_stretch_ratio = 20.0
+scrollable = false
 
-[node name="Q1Label" parent="HBoxContainer/OptionMenu/Heading/MarginContainer/HBoxContainer" index="1"]
+[node name="Q1Label" parent="HBoxContainer/OptionMenu/Heading/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(2116489403, 62884821) index="1" unique_id=481837406]
 text = "Cost"
 
-[node name="Q2label" parent="HBoxContainer/OptionMenu/Heading/MarginContainer/HBoxContainer" index="2"]
+[node name="Q2label" parent="HBoxContainer/OptionMenu/Heading/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(2116489403, 62884821) index="2" unique_id=625587040]
 visible = false
 
-[node name="Options" parent="HBoxContainer/OptionMenu" index="1"]
-vertical_scroll_mode = 0
+[node name="Options" parent="HBoxContainer/OptionMenu" index="1" unique_id=284836200]
+scrollable = false
 
 [connection signal="item_activated" from="HBoxContainer/OptionMenu/Options" to="." method="_on_item_activated"]
 [connection signal="item_selected" from="HBoxContainer/OptionMenu/Options" to="." method="_on_item_selected"]
 
 [editable path="HBoxContainer/OptionMenu"]
-[editable path="HBoxContainer/OptionMenu/Options"]
