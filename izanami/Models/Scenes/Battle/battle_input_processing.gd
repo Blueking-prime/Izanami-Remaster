@@ -238,6 +238,7 @@ func _on_options_item_activated(idx: int) -> void:
 
 	match flag:
 		BattleActions.COMMANDS.SKILL:
+			if current_player.statuses.exhausted: return
 			Checks.set_skill_persistence(current_player, idx)
 			option_selected = current_player.get_skill_by_id(idx)
 			if option_selected.type == 'Offensive':

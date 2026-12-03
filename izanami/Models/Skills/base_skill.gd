@@ -127,8 +127,6 @@ func action(obj: Base_Character, target_: Variant) -> bool:
 
 		if not condition_check or (target is Array and target.is_empty()): return false
 
-	if obj.statuses.exhausted: return false
-
 	if 'sp' in obj:
 		if not obj.consume_sp(cost):
 			return false

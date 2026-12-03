@@ -46,10 +46,7 @@ func action(obj: Base_Character, target: Variant) -> bool:
 	return true
 
 func act(obj: Base_Character, target: Base_Character):
-	#target = target as Base_Character
-	#print('act begin value = ', value)
-
-	var el
+	var el: String
 	if element != '':
 		el = element
 	elif obj.statuses.enchantment != '':
@@ -66,23 +63,22 @@ func act(obj: Base_Character, target: Base_Character):
 		target = obj
 
 	if el:
-		value *= (1 - target.resistances[el])
-		value *= (1 - target.statuses.resistances[el])
-		if 'gear' in target:
-			value *= (1 - target.gear.resistances[el])
-
-
-	#print('act resist value = ', value)
+		var res_value: float = target.statuses.resistances[el]
+		if res_value > 1:
+			Global.print_to_log('Drained!')
+		elif res_value == 1:
+			Global.print_to_log('Blocked!')
+		elif res_value > 0:
+			Global.print_to_log('Resisted!')
+		elif res_value < 0:
+			Global.print_to_log('Weak')
+		value *= (1 - res_value)
 
 	if status_modifier:
 		for i in status_modifier:
 			if i in target.statuses.status_effects_scripts:
 				value *= status_effectiveness
 
-	#print('act staus value = ', value)
-
 	value *= obj.ATK
-
-	#print('act final value = ', value)
 
 	target.damage(value)

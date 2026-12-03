@@ -43,16 +43,6 @@ var stats: Dictionary[StringName, int] = base_stats.duplicate()
 @export var level_stats: Array[StringName] = ["STR", "INT", "WIS", "END", "GUI", "AGI"]
 @export var desc: String
 
-@export var resistances: Dictionary[StringName, float] = {
-	'Physical':	0,
-	'Fire':		0,
-	'Water':	0,
-	'Wind':		0,
-	'Dark':		0,
-	'Light':	0,
-	'Blood':	0,
-}
-
 @export var max_hp: int = 1:
 	get():
 		return _get_maxhp_value(max_hp)

@@ -16,25 +16,12 @@ var inventory: Inventory:
 		if get_parent().get_parent() is Party: return get_parent().get_parent().inventory
 		else: return null
 
-var resistances: Dictionary[StringName, float] = {
-	'Physical':	0,
-	'Fire':		0,
-	'Water':	0,
-	'Wind':		0,
-	'Dark':		0,
-	'Light':	0,
-	'Blood':	0,
-}
-
 
 func load_stock() -> void:
 	gear_dict = {'head': null, 'weapon': null, 'body': null}
 
 	if player_gear_data:
 		_curr_gear = player_gear_data.load_all()
-		if inventory:
-			for i in _curr_gear:
-				inventory.add_entry(i)
 		for gear in _curr_gear:
 			equip_gear(gear)
 
@@ -87,7 +74,7 @@ func _add_enchantments(gear: Gear):
 	if gear.element: get_parent().statuses.enchantment = gear.element
 
 func _remove_resistances(gear: Gear):
-	for i in gear.resistances: resistances[i] -= gear.resistances[i]
+	for i in gear.resistances: get_parent().statuses.base_resistances[i] -= gear.resistances[i]
 
 func _remove_enchantments(gear: Gear):
 	var curr_enchantment: StringName = get_parent().statuses.enchantment
@@ -97,7 +84,7 @@ func _remove_enchantments(gear: Gear):
 		get_parent().statuses.enchantment = ''
 
 func _add_resistances(gear: Gear):
-	for i in gear.resistances: resistances[i] += gear.resistances[i]
+	for i in gear.resistances: get_parent().statuses.base_resistances[i] += gear.resistances[i]
 
 
 func _update_total_stats():

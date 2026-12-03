@@ -119,10 +119,16 @@ func use_damage(target: Base_Character):
 		value = 0
 
 	if el:
-		value *= (1 - target.resistances[el])
-		value *= (1 - target.statuses.resistances[el])
-		if 'gear' in target:
-			value *= (1 - target.gear.resistances[el])
+		var res_value: float = target.statuses.resistances[el]
+		if res_value > 1:
+			Global.print_to_log('Drained!')
+		elif res_value == 1:
+			Global.print_to_log('Blocked!')
+		elif res_value > 0:
+			Global.print_to_log('Resisted!')
+		elif res_value < 0:
+			Global.print_to_log('Weak')
+		value *= (1 - res_value)
 
 	target.damage(value)
 
