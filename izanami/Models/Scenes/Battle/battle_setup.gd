@@ -66,7 +66,7 @@ func exit_battle(exit_type: StringName):
 		#get_parent().earned_xp
 		#get_parent().earned_gold
 
-	Global.players.level_up(get_parent().earned_xp, get_parent().enemy_level, results_screen)
+	Global.players.level_up(get_parent().earned_xp, results_screen)
 	Global.players.gold += get_parent().earned_gold
 
 

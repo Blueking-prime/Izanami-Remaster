@@ -10,11 +10,9 @@
 [ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="7_k1mvl"]
 [ext_resource type="Script" uid="uid://bn6tdwm4hho4f" path="res://Models/Scenes/Town/dungeon_town.gd" id="8_k31jc"]
 [ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="9_tt1ik"]
-[ext_resource type="Script" uid="uid://rakx3xuh5nds" path="res://Models/Scenes/Dungeon/dungeon_save_data.gd" id="10_dxb7f"]
 [ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="10_fvh20"]
 [ext_resource type="Script" uid="uid://dobwosnxelorr" path="res://Models/Scenes/Town/demonitarium.gd" id="10_h5qir"]
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="11_6gf2o"]
-[ext_resource type="PackedScene" uid="uid://5iv4fsku5g5x" path="res://Models/Scenes/Town/Demonitarium/demonitarium.tscn" id="14_k4n1q"]
 [ext_resource type="PackedScene" uid="uid://d05wcwvuplat0" path="res://Models/UI/Shops/slave_market.tscn" id="17_fvh20"]
 [ext_resource type="Script" uid="uid://dytjd2yhrw5eb" path="res://Models/Scenes/Town/test.gd" id="18_y17gc"]
 
@@ -29,6 +27,13 @@ polygon = PackedVector2Array(120, 123, 120, -126, -123, -126, -123, 123)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iypj6"]
 radius = 186.454
+
+[sub_resource type="Resource" id="Resource_ujed2"]
+script = ExtResource("11_6gf2o")
+base_folder = "res://Data/Items"
+includes = Array[String](["*.tres"])
+excludes = Array[String](["**koban_coin.tres"])
+paths = Array[String](["res://Data/Items/antidote.tres", "res://Data/Items/energy_candy.tres", "res://Data/Items/five_finger_seal.tres", "res://Data/Items/leaf.tres", "res://Data/Items/medicine.tres", "res://Data/Items/panacea.tres", "res://Data/Items/razor.tres", "res://Data/Items/sencha_tea.tres", "res://Data/Items/stamina_pill.tres", "res://Data/Items/tonic.tres"])
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wg0ch"]
 radius = 177.902
@@ -130,7 +135,7 @@ position = Vector2(960, 324)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("6_7ocav")
-stock = ExtResource("7_k1mvl")
+stock = SubResource("Resource_ujed2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Apothecary" index="0" unique_id=353428508]
 shape = SubResource("CircleShape2D_wg0ch")
@@ -149,14 +154,11 @@ position = Vector2(1644, 718)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("8_k31jc")
-no_of_floors = 2
 dungeon_title = "Test"
 dungeon_fixed = Array[bool]([false, true])
 dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("10_fvh20")])
 dungeon_chunk_length = Array[int]([3, 4])
-dungeon_data = Array[ExtResource("10_dxb7f")]([null, null])
 dungeon_enemies = Array[ExtResource("11_6gf2o")]([ExtResource("9_tt1ik"), ExtResource("9_tt1ik")])
-dungeon_levels = Array[int]([1, 5])
 dungeon_item_drops = Array[ExtResource("11_6gf2o")]([ExtResource("7_k1mvl"), ExtResource("7_k1mvl")])
 dungeon_gear_drops = Array[ExtResource("11_6gf2o")]([ExtResource("5_rbk51"), ExtResource("5_rbk51")])
 dungeon_MAX_ENEMIES = Array[int]([1, 2])
@@ -181,7 +183,6 @@ position = Vector2(268, 726)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("10_h5qir")
-demonitarium_scene = ExtResource("14_k4n1q")
 collision_shape = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Demonitarium" index="0" unique_id=127981267]

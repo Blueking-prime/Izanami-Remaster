@@ -59,7 +59,7 @@ func _down_step():
 	else :
 		idx = 0
 
-	if choice.get_child(idx).disabled: _up_step()
+	if choice.get_child(idx).disabled: _down_step()
 
 func _up_step():
 	if idx - 1 >= 0:
@@ -67,4 +67,4 @@ func _up_step():
 	else :
 		idx = choice.get_child_count() - 1
 
-	if choice.get_child(idx).disabled: _down_step()
+	if choice.get_child(idx).disabled: _up_step()

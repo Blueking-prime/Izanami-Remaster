@@ -1,1 +1,20 @@
-{"info": {"skippable": false, "characters": ["Demonkin Peasant"]}, "main": {"checks": [], "flags": {}, "rewards": {}, "dialogue": [["Demonkin Peasant", "IYAAAAA! Now you've done it! A mere human can't hope to stand before one of the Daimaou's chosen Heavenly Kings! This town's finished!"]]}}
+{
+	"info": {
+		"skippable": false,
+		"replayable": true,
+		"characters": [
+            "Demonkin Peasant"
+		]
+	},
+	"main": {
+		"checks": [],
+		"flags": {},
+		"rewards": {},
+		"dialogue": [
+			[
+				"Demonkin Peasant",
+                "IYAAAAA! Now you've done it! A mere human can't hope to stand before one of the Daimaou's chosen Heavenly Kings! This town's finished!"
+			]
+		]
+	}
+}

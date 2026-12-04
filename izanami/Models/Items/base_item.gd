@@ -82,10 +82,11 @@ func use_effect(target: Base_Character):
 				if effect_extra_prop.has(i):
 					status.extra_prop = effect_extra_prop[i]
 
+				target.statuses.add_status(status)
 				if status is StatusBuff:
 					status.magnitude = effect_magnitude[i]
+					status.trigger(target)
 
-				target.statuses.add_status(status)
 				target.audio.play_status_sfx()
 			else:
 				Global.print_to_log('Miss on ' + target.character_name + '!')

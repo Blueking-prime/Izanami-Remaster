@@ -191,6 +191,7 @@ func _on_attack_pressed() -> void:
 	toggle_option_selectable(false)
 	flag = BattleActions.COMMANDS.ATTACK
 	Checks.set_action_persistence(current_player, attack_button.get_index())
+	offense = true
 	_release_focus()
 	start_choosing()
 

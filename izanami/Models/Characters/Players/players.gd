@@ -38,8 +38,8 @@ signal dead
 
 func _ready() -> void:
 	load_party()
-	inventory.load_stock(inventory.item_group)
-	inventory.load_stock(inventory.gear_group)
+	inventory.load_stock(inventory.item_group, false)
+	inventory.load_stock(inventory.gear_group, false)
 
 func load_party():
 	party = get_children().filter(func(x): if x is Player and is_instance_valid(x): return x)
@@ -246,20 +246,22 @@ func revert_menu():
 func place_ui():
 	pass
 
-func level_up(xp: int, enemy_level: int, results: ResultsScreen = null):
-	var diff = clampf(enemy_level - avg_player_lvl(), -15, 15)
+func _scale_xp_to_lvl(xp: int, enemy_lvl: int) -> int:
+	var diff = clampf(enemy_lvl - avg_player_lvl(), -15, 15)
 	if diff > 0:
 		xp *= 1 + diff
 	else:
 		xp /= 1 + abs(diff)
+	return xp
 
+func level_up(xp: int, results: ResultsScreen = null):
 	xp /= party.size()
 	var _lvl: Array[int] = [0, 0]
 	var _stats: Array[Dictionary] = [{}, {}]
 	for i in party:
 		_lvl[0] = i.lvl
 		_stats[0] = i.base_stats.duplicate()
-		i.level_up(xp)
+		await i.level_up(xp)
 		_lvl[1] = i.lvl
 		_stats[1] = i.base_stats.duplicate()
 

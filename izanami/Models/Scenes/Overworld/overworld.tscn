@@ -37,6 +37,22 @@ script = ExtResource("4_rmeny")
 destination = &"Babel"
 flags = Array[String](["babel_trigger"])
 
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/NorthTower" unique_id=4884090]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -65.00006
+offset_top = -63.000008
+offset_right = -63.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "North Tower"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Cave2" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1167805853]
 visible = false
 position = Vector2(247, 125)
@@ -45,6 +61,22 @@ texture = ExtResource("3_4qj6l")
 script = ExtResource("4_rmeny")
 destination = &"RandomCave2"
 flags = Array[String](["cave_two_trigger"])
+
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/Cave2" unique_id=279768706]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Cave"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="WestTower" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=928285709]
 visible = false
@@ -55,6 +87,22 @@ script = ExtResource("4_rmeny")
 destination = &"Prisons"
 flags = Array[String](["demon_bros_fought"])
 
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/WestTower" unique_id=1750003838]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "West Tower"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Kinta" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1782758467]
 visible = false
 position = Vector2(184.00002, 171)
@@ -63,6 +111,22 @@ texture = ExtResource("3_4qj6l")
 script = ExtResource("4_rmeny")
 destination = &"Kinta"
 flags = Array[String](["true_flag"])
+
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/Kinta" unique_id=1241827655]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Kinta"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="YomotsuHirasaka" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=312232334]
 visible = false
@@ -73,6 +137,22 @@ script = ExtResource("4_rmeny")
 destination = &"YomotsuHirasaka"
 flags = Array[String](["true_flag"])
 
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/YomotsuHirasaka" unique_id=1984702848]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Yomotsu Hirasaka"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Cave1" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1347179348]
 visible = false
 position = Vector2(-296.99994, 80.00002)
@@ -81,7 +161,23 @@ texture = ExtResource("3_4qj6l")
 offset = Vector2(4144.9995, 584.9999)
 script = ExtResource("4_rmeny")
 destination = &"RandomCave1"
-flags = Array[String](["cave_one_trigger"])
+flags = Array[String](["true_flag"])
+
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/Cave1" unique_id=837260928]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4054.9995
+offset_top = 521.9998
+offset_right = 4106.999
+offset_bottom = 551.9998
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Cave"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Cave3" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=288271535]
 visible = false
@@ -92,6 +188,22 @@ script = ExtResource("4_rmeny")
 destination = &"RandomCave2"
 flags = Array[String](["cave_three_trigger"])
 
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/Cave3" unique_id=1736010204]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Csve"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SouthTower" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1599242387]
 visible = false
 position = Vector2(106.00003, 293)
@@ -101,6 +213,22 @@ script = ExtResource("4_rmeny")
 destination = &"Gokuraku"
 flags = Array[String](["caliburn_orb"])
 
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/SouthTower" unique_id=93691090]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "South Tower"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="EastTower" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1291398123]
 visible = false
 position = Vector2(479.99997, 306)
@@ -109,6 +237,22 @@ texture = ExtResource("3_4qj6l")
 script = ExtResource("4_rmeny")
 destination = &"EastTower"
 flags = Array[String](["refael_orb"])
+
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect/EastTower" unique_id=1879985005]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.00006
+offset_top = -63.000008
+offset_right = -38.00006
+offset_bottom = -33.000008
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "East Tower"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayerMarker" type="Sprite2D" parent="CanvasLayer" unique_id=226690333]
 position = Vector2(-0.085, -0.14)

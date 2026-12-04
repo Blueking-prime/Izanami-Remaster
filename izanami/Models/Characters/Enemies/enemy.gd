@@ -19,6 +19,7 @@ extends Base_Character
 
 @export var map_size: Rect2i =  Rect2i(Vector2i.ZERO, Vector2(1000, 1000))
 
+var revived: bool = false
 var player: Player
 var chase_player: bool = false
 var target_position: Vector2
@@ -59,6 +60,15 @@ func update_stats():
 		base_stats[i] = lvl * root_stats[i]
 
 	super.update_stats()
+
+func trigger_revive() -> bool:
+	if (not alive) and (not perma_dead) and (not revived):
+		for i in get_skills():
+			if i.name == 'Ressurection':
+				use_skill(i, self)
+				revived = true
+				return true
+	return false
 
 func battle_ai(player_array: Array, enemy_array: Array):
 	var skill: Skill = skills.basic_attack
@@ -108,7 +118,10 @@ func xp_drop() -> int:
 	return xp
 
 func item_drop():
-	return loot.pick_random()
+	if loot.is_empty():
+		return null
+	else:
+		return loot.pick_random()
 
 func _on_navigation_agent_2d_navigation_finished() -> void:
 	target_position = Vector2(

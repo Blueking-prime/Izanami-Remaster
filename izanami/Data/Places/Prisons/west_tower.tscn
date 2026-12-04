@@ -10,6 +10,7 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-human-01-conv.json" id="7_lwjce"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-imprisoned-human-02-conv.json" id="8_5el7e"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-jail-entry-scene-conv.json" id="9_5el7e"]
+[ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-west-tower-jailkeeper-01-conv.json" id="9_ajdk7"]
 [ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="10_6aa1h"]
 [ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/RegularEnemies/iron_gigas.tscn" id="10_u2kaj"]
 [ext_resource type="PackedScene" uid="uid://by7epox1eodv" path="res://Data/Places/Prisons/west_tower_boss_floor.tscn" id="13_6q7ec"]
@@ -49,36 +50,32 @@ cutscenes = Dictionary[int, Resource]({
 [node name="DPrisoner1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=667529352 instance=ExtResource("2_iqdpw")]
 position = Vector2(1260, 864)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-2: ExtResource("5_8crm0")
+0: ExtResource("5_8crm0")
 })
 
 [node name="DPrisoner2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=167496614 instance=ExtResource("2_iqdpw")]
 position = Vector2(596, 863)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-2: ExtResource("6_ff5fv")
+0: ExtResource("6_ff5fv")
 })
 
 [node name="HPrisoner1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=1949363714 instance=ExtResource("2_iqdpw")]
 position = Vector2(1261, 1024)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-2: ExtResource("7_lwjce")
+0: ExtResource("7_lwjce")
 })
 
 [node name="HPrisoner2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=684731096 instance=ExtResource("2_iqdpw")]
 position = Vector2(597, 1023)
 cutscenes = Dictionary[int, Resource]({
-0: null,
-2: ExtResource("8_5el7e")
+0: ExtResource("8_5el7e")
 })
 
 [node name="JailKeeper" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=1027320075 instance=ExtResource("2_iqdpw")]
 position = Vector2(948, 595)
 cutscenes = Dictionary[int, Resource]({
 0: null,
-2: ExtResource("9_5el7e")
+2: ExtResource("9_ajdk7")
 })
 battles = Dictionary[int, Array]({
 2: [ExtResource("10_u2kaj")]

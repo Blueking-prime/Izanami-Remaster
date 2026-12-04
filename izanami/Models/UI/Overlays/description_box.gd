@@ -69,9 +69,27 @@ func _set_skill(object: Skill):
 
 	value.hide()
 
+func _get_heal_value(object: Item):
+	var _text: String = ''
+	if object.percent_heal:
+		if object.hp_recover:
+			_text += str(object.max_hp_fraction * 100) + "% HP "
+		if object.sp_recover:
+			_text += str(object.max_sp_fraction * 100) + "% SP"
+	else:
+		if object.hp_recover:
+			_text += str(object.value) + 'HP '
+		if object.sp_recover:
+			_text += str(object.value * object.sp_fraction) + 'SP'
+	value.text = _text
+
 func _set_item(object: Item):
 	type.text = 'Item'
-	value.text = str(object.value)
+	if object.value:
+		value.text = str(object.value) + 'HP'
+	if object.type == 'Heal':
+		_get_heal_value(object)
+
 	#set_status_info(object)
 	sell_price.text = '#' + str(object.price)
 	subtype.text = object.type

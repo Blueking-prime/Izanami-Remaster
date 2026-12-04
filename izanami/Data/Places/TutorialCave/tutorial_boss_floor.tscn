@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://blnwlae28qk8o"]
+
+[ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="1_pb5bs"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/RegularEnemies/hobgoblin.tscn" id="2_7x8po"]
+
+[node name="CaliburnFloor" unique_id=1510255609 instance=ExtResource("1_pb5bs")]
+dungeon_name = "Tutorial"
+town = &"RandomCave1"
+
+[node name="Boss" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440]
+battles = Dictionary[int, Array]({
+1: [ExtResource("2_7x8po")]
+})
+
+[editable path="ObjectsSort/NPCs/Boss"]
+[editable path="CanvasLayer/Overlays/Save"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]
+[editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu/Options"]

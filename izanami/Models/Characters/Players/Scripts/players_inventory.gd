@@ -24,8 +24,9 @@ func _filter_item_data() -> Dictionary[StringName, Array]:
 	return _new_dict
 
 
-func load_stock(data: ResourceGroup):
-	inventory_data = {}
+func load_stock(data: ResourceGroup, clear_stock: bool = true):
+	if clear_stock:
+		inventory_data = {}
 
 	if is_instance_valid(data): for i in data.load_all():
 		add_entry(i)

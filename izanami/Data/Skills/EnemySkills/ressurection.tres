@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Heal_Skill" format=3]
+[gd_resource type="Resource" script_class="Heal_Skill" format=3 uid="uid://ct7cq7r2lmebg"]
 
 [ext_resource type="Script" uid="uid://5wdiyimyq1xd" path="res://Models/Skills/heal_skill.gd" id="1_heal"]
 
 [resource]
 script = ExtResource("1_heal")
 hp_recover = true
+percent_heal = true
 revive_skill = true
 name = &"Ressurection"
 stats = 4

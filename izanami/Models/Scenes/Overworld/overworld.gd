@@ -12,7 +12,7 @@ var visible_pins: Array[LocationPin]:
 	set(arg):
 		visible_pins = arg
 		visible_pins.sort_custom(func(a, b): return a.global_position < b.global_position)
-var current_pin_index: int:
+var current_pin_index: int = 0:
 	set(value): current_pin_index = maxi(value, 0)
 var source_location: Location
 
@@ -20,13 +20,13 @@ func _ready() -> void:
 	show_pins()
 
 func show_pins():
-	visible_pins = []
 	for i in map.get_children():
 		if i is LocationPin and Checks.check_flags(i.flags):
-			visible_pins.append(i)
 			i.show()
 		else :
 			i.hide()
+
+	visible_pins = map.get_children().filter(func (x): return x.visible)
 	get_current_node()
 
 func navigate_to_pins(pin: Sprite2D):
@@ -58,13 +58,13 @@ func start_battle():
 	source_location.call_deferred("add_sibling", battle)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_down"):
+	if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
 		if current_pin_index + 1 < visible_pins.size():
 			current_pin_index += 1
 		else :
 			current_pin_index = 0
 		navigate_to_pins(visible_pins[current_pin_index])
-	if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_up"):
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
 		if current_pin_index - 1 >= 0:
 			current_pin_index -= 1
 		else :

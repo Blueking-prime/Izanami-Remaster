@@ -160,9 +160,6 @@ func assign_ui_element_to_character(ui_object: Control):
 	if 'nametag' in ui_object and is_instance_valid(ui_object.nametag):
 		ui_object.nametag.text = character_name
 
-	if 'lvl_tag' in ui_object and is_instance_valid(ui_object.lvl_tag):
-		ui_object.lvl_tag.text = 'Lv ' + str(lvl)
-
 	if 'status_icons' in ui_object and is_instance_valid(ui_object.status_icons):
 		status_icon_container = ui_object.status_icons
 
@@ -252,7 +249,6 @@ func save() -> CharacterSaveData:
 	var save_data: CharacterSaveData = CharacterSaveData.new()
 
 	save_data.hp = hp
-	save_data.lvl = lvl
 	save_data.alive = alive
 	save_data.position = position
 	save_data.scene_file_path = scene_file_path
@@ -262,7 +258,6 @@ func save() -> CharacterSaveData:
 func load_data(data: CharacterSaveData):
 	load_character()
 
-	lvl = data.lvl
 	alive = data.alive
 
 	hp = data.hp

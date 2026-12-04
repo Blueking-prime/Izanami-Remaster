@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://b3m6b5kdj6465" path="res://Scripts/Globals/global_algorithms_logic.gd" id="15_h8mch"]
 [ext_resource type="PackedScene" uid="uid://cu6rn66xwtmri" path="res://Data/Places/random_cave_2.tscn" id="15_nkor6"]
 [ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="15_ug654"]
+[ext_resource type="PackedScene" uid="uid://chg80eyne4exm" path="res://Data/Places/TutorialCave/random_cave_1.tscn" id="15_xuhmn"]
 [ext_resource type="Resource" uid="uid://umirx22rugjw" path="res://Configs/all_gear.tres" id="16_4ds0u"]
 [ext_resource type="Script" uid="uid://mqelb8bjj3q5" path="res://Scripts/Globals/global_scene_loader.gd" id="16_stni4"]
 [ext_resource type="Resource" uid="uid://byhbhthmfcq2e" path="res://Configs/all_skills.tres" id="17_jytmj"]
@@ -63,7 +64,7 @@ town_scenes = Dictionary[StringName, PackedScene]({
 &"Gokuraku": ExtResource("12_wmsx6"),
 &"Kinta": ExtResource("10_rjy4o"),
 &"Prisons": ExtResource("11_lnxco"),
-&"RandomCave1": null,
+&"RandomCave1": ExtResource("15_xuhmn"),
 &"RandomCave2": ExtResource("15_nkor6"),
 &"RandomCave3": null,
 &"YomotsuHirasaka": ExtResource("9_jex0p")

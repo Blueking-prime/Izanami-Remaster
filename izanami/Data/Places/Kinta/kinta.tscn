@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://d3yxx42ra51hx"
 
 [node name="Kinta" unique_id=1401756524 instance=ExtResource("1_jkcqv")]
 
-[node name="Chief" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=845832440 instance=ExtResource("2_8t1gc")]
+[node name="Chief" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440 instance=ExtResource("2_8t1gc")]
 position = Vector2(959, 735)
 cutscenes = Dictionary[int, Resource]({
 0: null,
@@ -35,7 +35,7 @@ cutscenes = Dictionary[int, Resource]({
 2: ExtResource("5_soed5")
 })
 
-[node name="Kinta1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=1165947296 instance=ExtResource("2_8t1gc")]
+[node name="Kinta1" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="1" unique_id=1165947296 instance=ExtResource("2_8t1gc")]
 position = Vector2(1182, 777)
 cutscenes = Dictionary[int, Resource]({
 0: null,
@@ -43,7 +43,7 @@ cutscenes = Dictionary[int, Resource]({
 2: ExtResource("6_2bng1")
 })
 
-[node name="Kinta2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=1007951071 instance=ExtResource("2_8t1gc")]
+[node name="Kinta2" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="2" unique_id=1007951071 instance=ExtResource("2_8t1gc")]
 position = Vector2(1247, 880)
 cutscenes = Dictionary[int, Resource]({
 0: null,
@@ -51,7 +51,7 @@ cutscenes = Dictionary[int, Resource]({
 2: ExtResource("8_ygfqw")
 })
 
-[node name="Kinta3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=1137030588 instance=ExtResource("2_8t1gc")]
+[node name="Kinta3" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="3" unique_id=1137030588 instance=ExtResource("2_8t1gc")]
 position = Vector2(739, 774)
 cutscenes = Dictionary[int, Resource]({
 0: null,
@@ -59,7 +59,7 @@ cutscenes = Dictionary[int, Resource]({
 2: ExtResource("10_chmed")
 })
 
-[node name="Kinta4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=1224992560 instance=ExtResource("2_8t1gc")]
+[node name="Kinta4" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="4" unique_id=1224992560 instance=ExtResource("2_8t1gc")]
 position = Vector2(689, 862)
 cutscenes = Dictionary[int, Resource]({
 0: null,
@@ -67,7 +67,7 @@ cutscenes = Dictionary[int, Resource]({
 2: ExtResource("12_4pnoc")
 })
 
-[node name="Boss" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="6" unique_id=773650258 instance=ExtResource("2_8t1gc")]
+[node name="Boss" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="5" unique_id=773650258 instance=ExtResource("2_8t1gc")]
 position = Vector2(965, 188)
 cutscenes = Dictionary[int, Resource]({
 0: null,

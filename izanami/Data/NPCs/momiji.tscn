@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pt4glmjuhmod"]
 
 [ext_resource type="PackedScene" uid="uid://dqykicfu0u1ug" path="res://Models/Characters/Players/player.tscn" id="1_kqmq3"]
-[ext_resource type="Resource" path="res://Data/Skills/ClassSkills/SkillGroups/momiji_skills.tres" id="2_xu357"]
+[ext_resource type="Resource" uid="uid://tmewa1l5fflm" path="res://Data/Skills/ClassSkills/SkillGroups/momiji_skills.tres" id="2_xu357"]
 
 [node name="Momiji" unique_id=1047805007 instance=ExtResource("1_kqmq3")]
 classname = &"Kijohime"

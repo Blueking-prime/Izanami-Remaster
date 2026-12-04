@@ -108,7 +108,7 @@ func _down_step():
 	else :
 		curr_index = 0
 
-	if button_container.get_child(curr_index).disabled: _up_step()
+	if button_container.get_child(curr_index).disabled: _down_step()
 
 func _up_step():
 	if curr_index - 1 >= 0:
@@ -116,7 +116,7 @@ func _up_step():
 	else :
 		curr_index = button_container.get_child_count() - 1
 
-	if button_container.get_child(curr_index).disabled: _down_step()
+	if button_container.get_child(curr_index).disabled: _up_step()
 
 func _on_visibility_changed() -> void:
 	if visible:

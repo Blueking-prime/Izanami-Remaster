@@ -187,6 +187,8 @@ func _apply_status(obj: Base_Character, target: Base_Character, effect: Script):
 		if effect_extra_prop.has(effect):
 			status.extra_prop = effect_extra_prop[effect]
 
+		target.statuses.add_status(status)
+
 		if status is StatusBuff:
 			var mag_stat_total = 0
 			status.magnitude = effect_magnitude[effect][rank]
@@ -198,8 +200,9 @@ func _apply_status(obj: Base_Character, target: Base_Character, effect: Script):
 			if mag_stat_total > 0:
 				status.magnitude *= mag_stat_total
 
+			status.trigger(target)
+
 		Global.print_to_log(target.name + ' hit with ' + status.name)
-		target.statuses.add_status(status)
 		target.audio.play_status_sfx()
 	else:
 		Global.print_to_log(status.name + ' on ' + target.character_name + ' unsuccessful!')

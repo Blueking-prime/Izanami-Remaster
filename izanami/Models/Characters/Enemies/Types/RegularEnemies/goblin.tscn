@@ -1,31 +1,30 @@
-[gd_scene load_steps=5 format=3 uid="uid://dr3i0j0rl2a7g"]
+[gd_scene format=3 uid="uid://dr3i0j0rl2a7g"]
 
 [ext_resource type="PackedScene" uid="uid://dsdq0efwkbsg0" path="res://Models/Characters/Enemies/enemy.tscn" id="1_adh4s"]
+[ext_resource type="Script" uid="uid://c5y0lyfesygvd" path="res://Models/Items/base_item.gd" id="2_8mybm"]
 [ext_resource type="Script" uid="uid://b05xjy5qvosa3" path="res://Models/Skills/base_skill.gd" id="3_acdm4"]
 [ext_resource type="Resource" uid="uid://dom6uowf0ht13" path="res://Data/Skills/EnemySkills/goblin_punch.tres" id="4_kmnol"]
-[ext_resource type="Resource" path="res://Data/Items/medicine.tres" id="5_medicine"]
+
+[sub_resource type="Resource" id="Resource_8mybm"]
+resource_local_to_scene = true
+script = ExtResource("2_8mybm")
+name = &"Medicine"
+type = "Heal"
+desc = "Heals 50 HP"
+value = 50
+hp_recover = true
+price = 50
 
 [node name="Goblin" unique_id=1885853659 instance=ExtResource("1_adh4s")]
 atk_lines = Array[String](["\"The Goblin slashes at you with its claws and you take\""])
 gold = 30
 xp = 25
+loot = Array[Resource]([SubResource("Resource_8mybm")])
 character_name = "Goblin"
-root_stats = Dictionary[StringName, int]({
-&"AGI": 1,
-&"END": 1,
-&"GUI": 1,
-&"INT": 1,
-&"STR": 1,
-&"WIS": 1
-})
 max_hp = 35
-gold = 30
-xp = 25
-loot = Array[Resource]([ExtResource("5_medicine")])
 
 [node name="Skills" parent="." index="2" unique_id=330096693]
 _all_skills = Array[ExtResource("3_acdm4")]([ExtResource("4_kmnol")])
-skill_group = null
 
 [node name="Statuses" parent="." index="4" unique_id=487388594]
 base_resistances = Dictionary[StringName, float]({

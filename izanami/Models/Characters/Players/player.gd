@@ -196,6 +196,9 @@ func _on_item_list_selected(index: int) -> void:
 func assign_ui_element_to_character(ui_object: Control):
 	super.assign_ui_element_to_character(ui_object)
 
+	if 'lvl_tag' in ui_object and is_instance_valid(ui_object.lvl_tag):
+		ui_object.lvl_tag.text = 'Lv ' + str(lvl)
+
 	if 'sp_bar' in ui_object and is_instance_valid(ui_object.sp_bar):
 		ui_object.sp_bar.value = (float(sp) / max_sp) * 100
 		ui_object.sp_bar_text.text = str(sp, ' / ', max_sp)
