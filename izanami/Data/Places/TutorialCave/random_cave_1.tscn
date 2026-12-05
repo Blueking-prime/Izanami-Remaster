@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://chg80eyne4exm"]
 
 [ext_resource type="PackedScene" uid="uid://c5qgnil3yfo54" path="res://Models/Scenes/Town/town.tscn" id="1_l6bbx"]
-[ext_resource type="PackedScene" uid="uid://blnwlae28qk8o" path="res://Data/Places/TutorialCave/tutorial_boss_floor.tscn" id="2_n5cvr"]
-[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="3_fwp71"]
-[ext_resource type="Resource" uid="uid://bi61yywl817xi" path="res://Data/Places/TutorialCave/enemies_l1.tres" id="4_ngtgt"]
-[ext_resource type="Resource" uid="uid://bmy8gjtyfqtv7" path="res://Data/Places/TutorialCave/item_drops_l1.tres" id="5_8owe7"]
-[ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="6_fqwno"]
+[ext_resource type="Resource" uid="uid://b4f8eh1du5h25" path="res://Data/Places/TutorialCave/cave1_dungeon_data.tres" id="2_n5cvr"]
 
 [node name="RandomCave1" unique_id=1401756524 instance=ExtResource("1_l6bbx")]
 
@@ -22,13 +18,7 @@ visible = false
 visible = false
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
-dungeon_title = "Tutorial"
-dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("2_n5cvr")])
-dungeon_enemies = Array[ExtResource("3_fwp71")]([ExtResource("4_ngtgt"), null])
-dungeon_item_drops = Array[ExtResource("3_fwp71")]([ExtResource("5_8owe7"), ExtResource("5_8owe7")])
-dungeon_gear_drops = Array[ExtResource("3_fwp71")]([ExtResource("6_fqwno"), ExtResource("6_fqwno")])
-dungeon_MAX_ENEMIES = Array[int]([1, 1])
-dungeon_enemy_spawn_chance = Array[float]([0.5, 0.5])
+dungeon_data = ExtResource("2_n5cvr")
 
 [node name="Demonitarium" parent="." index="11" unique_id=2125678861]
 visible = false

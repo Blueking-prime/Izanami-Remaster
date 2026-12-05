@@ -41,11 +41,12 @@ func _on_item_selected(index: int) -> void:
 	show_objectives(quest)
 
 func _on_visibility_changed() -> void:
-	if visible:
-		options.grab_focus()
-		Checks.quests_tab = get_index()
-	else :
-		objective_list.hide()
+	if is_inside_tree():
+		if visible:
+			options.grab_focus()
+			Checks.quests_tab = get_index()
+		else :
+			objective_list.hide()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and objective_list.visible:

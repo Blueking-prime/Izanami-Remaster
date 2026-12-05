@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://crxh4dolp5qsr"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_ef423"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_7qvj7"]
+[ext_resource type="Resource" uid="uid://cbyfrpetfxit3" path="res://Data/Places/Gokuraku/enemies_l1.tres" id="2_ysx3o"]
+[ext_resource type="Resource" uid="uid://dxh7hda1pyccy" path="res://Data/Places/Gokuraku/enemies_l2.tres" id="3_n55ps"]
+[ext_resource type="PackedScene" uid="uid://nkb8ul07e50h" path="res://Data/Places/Gokuraku/south_tower_boss_floor.tscn" id="4_2ptos"]
+[ext_resource type="Resource" uid="uid://iadtya660esv" path="res://Data/Gear/t2_gear.tres" id="5_kfvru"]
+[ext_resource type="Resource" uid="uid://bncs274ip01mp" path="res://Data/Gear/t3_gear.tres" id="6_gugqi"]
+[ext_resource type="Resource" uid="uid://davu4ccrtl07i" path="res://Data/Places/Gokuraku/item_drops_l2.tres" id="7_bs1ss"]
+[ext_resource type="Resource" uid="uid://c6crlumywq0j6" path="res://Data/Places/Gokuraku/item_drops_l3.tres" id="8_mwgu5"]
+
+[resource]
+script = ExtResource("2_7qvj7")
+no_of_floors = 5
+no_of_layouts = 2
+dungeon_title = "Gokuraku"
+dungeon_fixed = Array[bool]([false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("4_2ptos")])
+dungeon_chunk_length = Array[int]([3, 4])
+dungeon_enemies = Array[ExtResource("1_ef423")]([ExtResource("2_ysx3o"), ExtResource("3_n55ps")])
+dungeon_item_drops = Array[ExtResource("1_ef423")]([ExtResource("7_bs1ss"), ExtResource("8_mwgu5")])
+dungeon_gear_drops = Array[ExtResource("1_ef423")]([ExtResource("5_kfvru"), ExtResource("6_gugqi")])
+dungeon_MAX_ENEMIES = Array[int]([1, 2])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.2, 0.2])
+dungeon_gear_chance = Array[float]([0.5, 0.5])
+metadata/_custom_type_script = "uid://cyp6kf8cfxhxr"

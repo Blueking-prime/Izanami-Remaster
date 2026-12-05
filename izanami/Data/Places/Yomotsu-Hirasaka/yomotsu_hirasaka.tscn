@@ -32,13 +32,8 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-02-conv.json" id="24_1o5ui"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-03-conv.json" id="27_gwlhp"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/8 - yomotsu-3-conv/8-slave-market-npc-04-conv.json" id="30_hc3ws"]
-[ext_resource type="PackedScene" uid="uid://b3mnq6om7euyp" path="res://Data/Places/Yomotsu-Hirasaka/yomotsu_boss_floor.tscn" id="33_1o5ui"]
 [ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="33_gwlhp"]
-[ext_resource type="Script" uid="uid://bn6tdwm4hho4f" path="res://Models/Scenes/Town/dungeon_town.gd" id="34_gwlhp"]
-[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="35_hc3ws"]
-[ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="36_3neid"]
-[ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="37_lqhuc"]
-[ext_resource type="Resource" uid="uid://umirx22rugjw" path="res://Configs/all_gear.tres" id="38_p5mfy"]
+[ext_resource type="Resource" uid="uid://cqsjuprtfio7g" path="res://Data/Places/Yomotsu-Hirasaka/yomotsu_dungeon_data.tres" id="34_0jwe7"]
 
 [sub_resource type="Resource" id="Resource_2d8we"]
 script = ExtResource("9_vce60")
@@ -46,12 +41,6 @@ data = Dictionary[StringName, bool]({
 &"ashura_o_fought": true
 })
 metadata/_custom_type_script = "uid://d3yxx42ra51hx"
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ndgr8"]
-radius = 170.012
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ujed2"]
-polygon = PackedVector2Array(120, 123, 120, -126, -123, -126, -123, 123)
 
 [node name="YomotsuHirasaka" unique_id=1401756524 instance=ExtResource("1_d4xe5")]
 entrance = Vector2(0, 0)
@@ -155,36 +144,7 @@ extra_checks = Array[StringName]([&"ashura_o_fought"])
 stock = ExtResource("33_gwlhp")
 
 [node name="Dungeon" parent="." index="10" unique_id=185818203]
-dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("33_1o5ui")])
-
-[node name="Dungeon2" type="StaticBody2D" parent="." index="11" unique_id=962465035]
-position = Vector2(1644, 718)
-collision_layer = 32
-collision_mask = 0
-script = ExtResource("34_gwlhp")
-dungeon_title = "Test"
-dungeon_fixed = Array[bool]([false, true])
-dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("33_1o5ui")])
-dungeon_chunk_length = Array[int]([3, 4])
-dungeon_enemies = Array[ExtResource("35_hc3ws")]([ExtResource("36_3neid"), ExtResource("36_3neid")])
-dungeon_item_drops = Array[ExtResource("35_hc3ws")]([ExtResource("37_lqhuc"), ExtResource("37_lqhuc")])
-dungeon_gear_drops = Array[ExtResource("35_hc3ws")]([ExtResource("38_p5mfy"), ExtResource("38_p5mfy")])
-dungeon_MAX_ENEMIES = Array[int]([1, 2])
-dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8])
-dungeon_treasure_spawn_chance = Array[float]([0.2, 0.2])
-dungeon_gear_chance = Array[float]([0.5, 0.5])
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Dungeon2" index="0" unique_id=414138835]
-shape = SubResource("CircleShape2D_ndgr8")
-
-[node name="Label" type="Label" parent="Dungeon2" index="1" unique_id=2026320745]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Dungeon"
-metadata/_edit_use_anchors_ = true
-
-[node name="LightOccluder2D4" type="LightOccluder2D" parent="Dungeon2" index="2" unique_id=1668601713]
-occluder = SubResource("OccluderPolygon2D_ujed2")
+dungeon_data = ExtResource("34_0jwe7")
 
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]

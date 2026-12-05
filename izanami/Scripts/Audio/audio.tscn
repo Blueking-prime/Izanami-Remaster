@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://clxn4t2xy1j4d"]
+[gd_scene format=3 uid="uid://clxn4t2xy1j4d"]
 
 [ext_resource type="Script" uid="uid://c3c6gj5a6gjug" path="res://Scripts/Audio/audio.gd" id="1_j1oi5"]
 [ext_resource type="Script" uid="uid://bdtpn47r88w0i" path="res://Scripts/Audio/audio_bgm.gd" id="2_e2x4e"]
@@ -13,18 +13,18 @@
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_kuo6t"]
 
-[node name="Audio" type="Node" node_paths=PackedStringArray("BGM", "SFX")]
+[node name="Audio" type="Node" unique_id=1602574967 node_paths=PackedStringArray("BGM", "SFX")]
 script = ExtResource("1_j1oi5")
 BGM = NodePath("BGMPlayer")
 SFX = NodePath("SFXPlayer")
 
-[node name="BGMPlayer" type="AudioStreamPlayer" parent="."]
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=415321773]
 stream = ExtResource("2_l7o61")
 autoplay = true
 bus = &"BGM"
 script = ExtResource("2_e2x4e")
 
-[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=1066034915]
 stream = SubResource("AudioStreamPolyphonic_kuo6t")
 autoplay = true
 max_polyphony = 32

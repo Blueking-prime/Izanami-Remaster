@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://c3fmesifc4csn"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_5wl63"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_o7vi8"]
+[ext_resource type="Resource" uid="uid://dg12tyl1rx3q5" path="res://Data/Places/Prisons/enemies_l1.tres" id="2_rjxst"]
+[ext_resource type="Resource" uid="uid://okidkpcnwcgk" path="res://Data/Places/Prisons/enemies_l2.tres" id="3_b6218"]
+[ext_resource type="PackedScene" uid="uid://by7epox1eodv" path="res://Data/Places/Prisons/west_tower_boss_floor.tscn" id="4_pamfb"]
+[ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="5_bgv4v"]
+[ext_resource type="Resource" uid="uid://iadtya660esv" path="res://Data/Gear/t2_gear.tres" id="6_obvru"]
+[ext_resource type="Resource" uid="uid://brcldafmrooc1" path="res://Data/Places/Prisons/item_drops_l1.tres" id="7_p8gyi"]
+[ext_resource type="Resource" uid="uid://ddwmwiocjoxbf" path="res://Data/Places/Prisons/item_drops_l2.tres" id="8_hswxx"]
+[ext_resource type="Resource" uid="uid://cyj6bcmkt4mjo" path="res://Data/Places/Prisons/item_drops_l3.tres" id="9_j0y4y"]
+
+[resource]
+script = ExtResource("2_o7vi8")
+no_of_floors = 7
+no_of_layouts = 3
+dungeon_title = "Prisons"
+dungeon_fixed = Array[bool]([false, false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, null, ExtResource("4_pamfb")])
+dungeon_chunk_length = Array[int]([3, 3, 0])
+dungeon_enemies = Array[ExtResource("1_5wl63")]([ExtResource("2_rjxst"), ExtResource("3_b6218"), null])
+dungeon_item_drops = Array[ExtResource("1_5wl63")]([ExtResource("7_p8gyi"), ExtResource("8_hswxx"), ExtResource("9_j0y4y")])
+dungeon_gear_drops = Array[ExtResource("1_5wl63")]([ExtResource("5_bgv4v"), ExtResource("5_bgv4v"), ExtResource("6_obvru")])
+dungeon_MAX_ENEMIES = Array[int]([2, 3])
+dungeon_enemy_spawn_chance = Array[float]([0.6, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.2, 0.3])
+dungeon_gear_chance = Array[float]([0.4, 0.5])
+metadata/_custom_type_script = "uid://cyp6kf8cfxhxr"

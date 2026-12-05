@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://bt8nnlvia0wxo"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_08dkq"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_ijk3d"]
+[ext_resource type="Resource" uid="uid://cc7jt776qgmyp" path="res://Data/Places/Etemenanki/enemies_l1.tres" id="2_q360a"]
+[ext_resource type="Resource" uid="uid://dipbbnmwhf1v8" path="res://Data/Places/Etemenanki/enemies_l2.tres" id="3_opt6r"]
+[ext_resource type="PackedScene" uid="uid://bgpsfq06m5b46" path="res://Data/Places/Etemenanki/north_tower_boss_floor.tscn" id="4_ct5vv"]
+[ext_resource type="Resource" uid="uid://da33c5uejp85n" path="res://Data/Gear/t4_gear.tres" id="5_kf0c6"]
+[ext_resource type="Resource" uid="uid://byb8icut6i44f" path="res://Data/Places/Etemenanki/item_drops_l3.tres" id="6_7jhpg"]
+
+[resource]
+script = ExtResource("2_ijk3d")
+no_of_floors = 15
+no_of_layouts = 5
+dungeon_title = "Babel"
+dungeon_fixed = Array[bool]([false, false, false, false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, null, null, null, ExtResource("4_ct5vv")])
+dungeon_chunk_length = Array[int]([4, 5, 5, 6, 6])
+dungeon_enemies = Array[ExtResource("1_08dkq")]([ExtResource("2_q360a"), ExtResource("2_q360a"), ExtResource("3_opt6r"), ExtResource("3_opt6r"), ExtResource("3_opt6r")])
+dungeon_item_drops = Array[ExtResource("1_08dkq")]([ExtResource("6_7jhpg"), ExtResource("6_7jhpg"), ExtResource("6_7jhpg"), ExtResource("6_7jhpg"), ExtResource("6_7jhpg")])
+dungeon_gear_drops = Array[ExtResource("1_08dkq")]([ExtResource("5_kf0c6"), ExtResource("5_kf0c6"), ExtResource("5_kf0c6"), ExtResource("5_kf0c6"), ExtResource("5_kf0c6")])
+dungeon_MAX_ENEMIES = Array[int]([3, 3, 3, 3, 3])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8, 0.8, 0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.4, 0.5, 0.1, 0.2, 0.3])
+dungeon_gear_chance = Array[float]([0.2, 0.3, 0.1, 0.2, 0.5])
+metadata/_custom_type_script = "uid://cyp6kf8cfxhxr"

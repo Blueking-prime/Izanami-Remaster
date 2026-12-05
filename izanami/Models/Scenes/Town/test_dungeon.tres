@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://chgwk63ql18sn"]
+
+[ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_lefxh"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_11y1s"]
+[ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="2_piqsb"]
+[ext_resource type="PackedScene" uid="uid://bdb28hoif5ea0" path="res://Models/Scenes/Dungeon/boss_floor.tscn" id="3_typsa"]
+[ext_resource type="Resource" uid="uid://umirx22rugjw" path="res://Configs/all_gear.tres" id="4_0lt3k"]
+[ext_resource type="Resource" uid="uid://cax38by3qeox4" path="res://Configs/all_items.tres" id="5_7wf43"]
+
+[resource]
+script = ExtResource("2_11y1s")
+no_of_floors = 2
+no_of_layouts = 2
+dungeon_title = "Test"
+dungeon_fixed = Array[bool]([false, true])
+dungeon_fixed_layouts = Array[PackedScene]([null, ExtResource("3_typsa")])
+dungeon_chunk_length = Array[int]([3, 4])
+dungeon_enemies = Array[ExtResource("1_lefxh")]([ExtResource("2_piqsb"), ExtResource("2_piqsb")])
+dungeon_item_drops = Array[ExtResource("1_lefxh")]([ExtResource("5_7wf43"), ExtResource("5_7wf43")])
+dungeon_gear_drops = Array[ExtResource("1_lefxh")]([ExtResource("4_0lt3k"), ExtResource("4_0lt3k")])
+dungeon_MAX_ENEMIES = Array[int]([1, 2])
+dungeon_enemy_spawn_chance = Array[float]([0.8, 0.8])
+dungeon_treasure_spawn_chance = Array[float]([0.2, 0.2])
+dungeon_gear_chance = Array[float]([0.5, 0.5])
+metadata/_custom_type_script = "uid://cyp6kf8cfxhxr"

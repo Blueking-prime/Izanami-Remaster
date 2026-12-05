@@ -30,7 +30,6 @@ var town: Town
 var demonitarium: Demonitarium
 var overworld_encounter: bool
 
-
 func _ready() -> void:
 	if Global.players:
 		if is_instance_valid(test_players):

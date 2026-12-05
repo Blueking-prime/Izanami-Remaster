@@ -22,30 +22,43 @@ var dungeon_sample = [
 ## MAP PROPERTIES
 @export var width: int = 8
 @export var height: int = 5
-@export var chunk_length: int = 3
-@export var enemy_types: ResourceGroup
-## Max enemies in a battle
-@export var MAX_ENEMIES: int = 3
+@export var cur_floor: int = 0
 ## Max enemies spawned on map
 @export var max_enemy_spawns: int = 10
 @export var enemy_level: int = 1
-@export var dungeon_name: String = 'test'
-@export var fixed_layout: bool = false
 @export var fixed_exit: Vector2i
 @export var town: StringName = 'YomotsuHirasaka'
-@export var cur_floor: int = 0
+@export var dungeon_data: DungeonData
+var layout: int = 0:
+	get(): return dungeon_data.get_layout(cur_floor)
+var chunk_length: int = 3:
+	get(): return dungeon_data.dungeon_chunk_length[layout]
+var enemy_types: ResourceGroup:
+	get(): return dungeon_data.dungeon_enemies[layout]
+## Max enemies in a battle
+var MAX_ENEMIES: int = 3:
+	get(): return dungeon_data.dungeon_MAX_ENEMIES[layout]
+var dungeon_name: String = 'test':
+	get(): return dungeon_data.dungeon_title
+var fixed_layout: bool = false:
+	get(): return dungeon_data.dungeon_fixed[layout]
 
 ## DROPS
-@export var item_drop_group: ResourceGroup
-@export var gear_drop_group: ResourceGroup
+var item_drop_group: ResourceGroup:
+	get(): return dungeon_data.dungeon_item_drops[layout]
+var gear_drop_group: ResourceGroup:
+	get(): return dungeon_data.dungeon_gear_drops[layout]
 var _gear_drops = []
 var _item_drops = []
 
 ## DROP RATES
 @export var enemy_spawn_chance_per_battle: float = 0.6
-@export var enemy_spawn_chance: float = 0.8
-@export var treasure_spawn_chance: float = 0.2
-@export var gear_chance: float = 0.5
+var enemy_spawn_chance: float = 0.8:
+	get(): return dungeon_data.dungeon_enemy_spawn_chance[layout]
+var treasure_spawn_chance: float = 0.2:
+	get(): return dungeon_data.dungeon_treasure_spawn_chance[layout]
+var gear_chance: float = 0.5:
+	get(): return dungeon_data.dungeon_gear_chance[layout]
 @export var max_treasure_no: int = 5
 
 ## WORKING VARIABLES
@@ -139,20 +152,48 @@ func set_boss(enemy: Enemy):
 
 
 ## EXIT LOGIC
+func load_next_floor(_floor: int):
+	await LoadingScreen.show()
+
+	var dungeon: Dungeon
+	var _layout = dungeon_data.get_layout(_floor)
+	if dungeon_data.dungeon_fixed[_layout]:
+		dungeon = dungeon_data.dungeon_fixed_layouts[_layout].instantiate()
+	else:
+		dungeon = Global.dungeon_scene.instantiate()
+	load_dungeon(dungeon, _floor)
+	queue_free()
+
+func load_dungeon(dungeon: Dungeon, _floor: int):
+	dungeon.town = town
+	dungeon.cur_floor = _floor
+	dungeon.dungeon_data = dungeon_data
+	disconnect_signals()
+	remove_players()
+	dungeon.add_players()
+	add_sibling(dungeon)
+	get_tree().current_scene = dungeon
+	dungeon.connect_signals()
+
 func exit_dungeon(completed: bool):
 	Global.players.freeze()
-
 	var confirm = await Global.show_confirmation_box("Do you want to leave the Dungeon?")
-
-	Global.players.unfreeze()
 	if confirm:
 		if completed:
 			Checks.dungeon_levels[dungeon_name.to_lower()] = maxi(
 				Checks.dungeon_levels[dungeon_name.to_lower()], cur_floor
 			)
-		player.light.enabled = false
-		Global.warp(self, Global.town_scenes[town])
+		var choices = ['Leave Dungeon']
+		for i in mini(Checks.dungeon_levels[dungeon_name.to_lower()], dungeon_data.no_of_floors - 1):
+			choices.append(str(i + 1))
+		var _floor: int = await Global.show_text_choice('System', 'Go to floor', choices)
+		if _floor > 0:
+			load_next_floor(_floor - 1)
+		else:
+			player.light.enabled = false
+			Global.warp(self, Global.town_scenes[town])
 	else :
+		Global.players.unfreeze()
 		unfreeze_enemies()
 
 func _on_detector_left_entrance():
@@ -173,7 +214,6 @@ func _load_items():
 	_gear_drops = gear_drop_group.load_all()
 	_item_drops = item_drop_group.load_all()
 
-
 func collect_treasure():
 	var x
 	var drop
@@ -186,7 +226,6 @@ func collect_treasure():
 
 	Global.players.inventory.add_entry(drop)
 	Global.display_in_quick_info_panel("You got %s!" % [drop.name])
-
 
 func _on_detector_hit_chest(_coords) -> void:
 	collect_treasure()
@@ -206,6 +245,7 @@ func initiate_battle(forced: bool):
 	#player.in_battle = true
 	background.hide()
 	objectsort.hide()
+	canvas_layer.hide()
 	# Slight delay to allow game finich cleaning up resources after previous battle
 	#await get_tree().create_timer(1).timeout
 	call_deferred("add_sibling", battle)
@@ -225,7 +265,6 @@ func unfreeze_enemies():
 				if is_instance_valid(i):
 					i.freeze = false
 					#i.hitbox.disabled = false
-
 
 
 func _on_detector_hit_enemy(body: Enemy) -> void:

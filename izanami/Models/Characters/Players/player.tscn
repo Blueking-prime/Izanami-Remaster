@@ -69,7 +69,6 @@ item_menu = NodePath("Items/ItemList")
 max_sp = 0
 sp = 0
 level_up_xp = 0
-lvl = 1
 xp = 0
 mag = 0
 level_cap = 60

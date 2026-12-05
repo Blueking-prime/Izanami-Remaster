@@ -37,7 +37,7 @@ func check_duplicate_assignment(event: InputEvent):
 		match input_type:
 			0: if i.get_key_event().keycode == event.keycode: i.call_deferred('rebind_action', get_key_event())
 
-func check_blocked_assignments(event: InputEvent) -> bool:
+func check_blocked_assignments(_event: InputEvent) -> bool:
 	#Fill in filter logic
 	return false
 

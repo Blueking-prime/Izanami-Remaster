@@ -64,7 +64,7 @@ func load_scene():
 
 	connect_signals()
 
-func _check_building(node: Variant):
+func _check_building(_node: Variant):
 	overlay.disable()
 
 func connect_signals():
@@ -145,6 +145,7 @@ func reset_from_battle():
 	Audio.call_deferred('set_background_music')
 	overlay.load_ui_elements()
 	Global.players.reset_battle_collision()
+	canvas_layer.show()
 	overlay.show()
 	if last_played_cutscene:
 		last_played_cutscene.play_cutscene()

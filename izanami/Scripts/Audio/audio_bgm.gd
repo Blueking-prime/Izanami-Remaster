@@ -7,26 +7,56 @@ enum TRACK {
 }
 
 var current_track: StringName
+var current_scene: Node
 
 func set_background_music():
-	if get_parent().current_scene == get_tree().current_scene: return
+	if current_scene == get_tree().current_scene: return
 
-	get_parent().current_scene = get_tree().current_scene
+	current_scene = get_tree().current_scene
 
-	if get_parent().current_scene is Town:
-		set_bg_audio_track('town_bgm')
-	elif get_parent().current_scene is Demonitarium:
+	if current_scene is Town:
+		_set_town_bgm(current_scene.name)
+	elif current_scene is Demonitarium:
 		set_bg_audio_track('demonitarium_bgm')
-	elif get_parent().current_scene is Dungeon:
-		set_bg_audio_track('dungeon_bgm')
-	elif get_parent().current_scene is Battle:
-		set_bg_audio_track('battle_bgm')
-	elif get_parent().current_scene is MainMenu:
+	elif current_scene is Dungeon:
+		_set_dungeon_bgm(current_scene.dungeon_name)
+	elif current_scene is Battle:
+		_set_battle_bgm()
+	elif current_scene is MainMenu:
 		set_bg_audio_track('main_menu_bgm')
 
 
 	#print('Playing: ', stream)
 	#print('Current Scene: ', current_scene)
+
+
+func _set_town_bgm(scene_name: StringName):
+	var _track: StringName
+	match scene_name:
+		_: _track = 'town_bgm'
+
+	set_bg_audio_track(_track)
+
+func _set_dungeon_bgm(scene_name: StringName):
+	var _track: StringName
+	match scene_name:
+		_: _track = 'dungeon_bgm'
+
+	set_bg_audio_track(_track)
+
+func _set_battle_bgm():
+	var _track: StringName = 'battle_bgm'
+	if current_scene.demonitarium:
+		pass
+	elif current_scene.dungeon:
+		match current_scene.dungeon.dungeon_name:
+			_: pass
+	elif current_scene.town:
+		match current_scene.town.name:
+			_: pass
+
+	set_bg_audio_track(_track)
+
 
 func quiet(state: bool):
 	if state:

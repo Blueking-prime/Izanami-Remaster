@@ -4,7 +4,8 @@ extends Node
 @export var BGM: AudioBGM
 @export var SFX: AudioSFX
 
-var current_scene: Node
+var current_scene: Node:
+	get(): return BGM.current_scene
 var current_track: StringName:
 	get(): return BGM.current_track
 

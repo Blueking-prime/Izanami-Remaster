@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/kijohime.tscn" id="7_as3pc"]
 [ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/suneater.tscn" id="8_rrdjd"]
 [ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/micah.tscn" id="9_rrdjd"]
-[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/Bosses/true_refael.tscn" id="14_yysbm"]
+[ext_resource type="PackedScene" uid="uid://ekp75stwhbha" path="res://Models/Characters/Enemies/Types/Bosses/true_refael.tscn" id="14_yysbm"]
 
 [sub_resource type="Resource" id="Resource_chl3h"]
 script = ExtResource("3_i25ui")
