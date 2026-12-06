@@ -3,6 +3,7 @@ class_name BattleKeyProcessing
 extends Node
 
 @export var log_panel: Control
+@export var status_panel: Control
 
 var idx: int = 0
 
@@ -12,10 +13,9 @@ var choice: Control:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("log_key"):
-		if log_panel.visible:
-			log_panel.hide()
-		else:
-			log_panel.show()
+		log_panel.show()
+	elif event.is_action_pressed("status_key"):
+		status_panel.show()
 
 	if not get_parent().input_disabled:
 		if get_parent().targetting:

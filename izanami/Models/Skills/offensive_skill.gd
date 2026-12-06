@@ -60,6 +60,10 @@ func act(obj: Base_Character, target: Base_Character):
 		if target.statuses.fixed_counter_damage:
 			value = target.statuses.fixed_counter_damage
 			target.statuses.fixed_counter_damage = 0
+		for i in target.statuses.status_effects.duplicate():
+			if i.name == 'Counter':
+				target.statuses.remove_status(i)
+				break
 		target = obj
 
 	if el:

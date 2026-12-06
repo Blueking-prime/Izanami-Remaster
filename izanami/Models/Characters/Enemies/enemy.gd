@@ -76,10 +76,10 @@ func battle_ai(player_array: Array, enemy_array: Array):
 	if get_skills().size() > 0 and not Global.rand_chance(basic_attack_chance):
 		skill = get_skills().pick_random()
 
-	var target_array = player_array
+	var target_array = player_array.duplicate()
 
 	if skill.type == 'Support':
-		target_array = enemy_array
+		target_array = enemy_array.duplicate()
 
 	if skill.aoe:
 		use_skill(skill, target_array)
@@ -87,6 +87,10 @@ func battle_ai(player_array: Array, enemy_array: Array):
 
 
 	else:
+		target_array = target_array.filter(func (x): return x.alive)
+		if target_array.is_empty():
+			await get_tree().create_timer(1).timeout
+			return
 		# Filter hidden targets
 		var targetable_array = target_array.filter(func (x): return x.statuses.targetable)
 		if not targetable_array.is_empty():

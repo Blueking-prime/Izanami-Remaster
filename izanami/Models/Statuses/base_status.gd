@@ -14,4 +14,10 @@ func _init() -> void:
 	desc = name
 
 func trigger(_victim: Base_Character):
-	elapsed += 1
+	if delay > 0:
+		delay -= 1
+	else:
+		elapsed += 1
+
+	if is_instance_valid(_victim.statuses.status_effect_display):
+		_victim.statuses.status_effect_display.update_info(_victim)

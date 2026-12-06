@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bas1ypvkeeov5"]
+
+[ext_resource type="Script" uid="uid://cybpa4d6xmqg7" path="res://Models/Scenes/Battle/status_line.gd" id="1_b0twb"]
+
+[node name="StatusLine" type="HBoxContainer" unique_id=109917550 node_paths=PackedStringArray("nametag", "delay", "turns")]
+script = ExtResource("1_b0twb")
+nametag = NodePath("Name")
+delay = NodePath("Delay")
+turns = NodePath("Turns")
+
+[node name="Name" type="Label" parent="." unique_id=1149613884]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Status 1"
+
+[node name="Delay" type="Label" parent="." unique_id=1285940568]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "D: 1"
+
+[node name="Turns" type="Label" parent="." unique_id=238738536]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "T: 1"

@@ -78,6 +78,8 @@ func kill_enemies():
 			get_parent().earned_xp += i.xp_drop()
 			get_parent().earned_gold += i.gold_drop()
 			get_parent().drops.append(i.item_drop())
+			setup.status_container.remove_child(i.statuses.status_effect_display)
+			i.statuses.status_effect_display.queue_free()
 			enemy_array.erase(i)
 			turn_order.erase(i)
 			actors.erase(i)

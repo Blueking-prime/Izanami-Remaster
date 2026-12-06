@@ -9,6 +9,7 @@ class_name BattleSetup
 @export var options: Control
 @export var desc_box_parent: Control
 @export var action_log: Label
+@export var status_container: VBoxContainer
 
 @onready var process_turns: BattleTurns = get_parent().process_turns
 @onready var process_input: BattleInput = get_parent().process_input
@@ -18,6 +19,7 @@ class_name BattleSetup
 @onready var town: Town = get_parent().town
 @onready var demonitarium: Demonitarium = get_parent().demonitarium
 
+@export var status_display_scene: PackedScene
 
 func actor_setup():
 	Global.description_box_parent = desc_box_parent
@@ -35,6 +37,12 @@ func actor_setup():
 	process_turns.turn_order = process_turns.actors.slice(0)
 	process_turns.turn_order.sort_custom(func(a, b): return a.stats['AGI'] > b.stats['AGI'])
 
+	for i in process_turns.actors:
+		var _display: StatusEffectDisplay = status_display_scene.instantiate()
+		i.statuses.status_effect_display = _display
+		_display.update_info(i)
+		status_container.add_child(_display)
+
 	get_tree().current_scene = get_parent()
 	Audio.call_deferred('set_background_music')
 	LoadingScreen.hide()
@@ -45,6 +53,7 @@ func _player_party_setup():
 	Global.players.action_menu = choice
 	Global.players.skill_panel = options
 	Global.players.battle_setup()
+	if not Global.players.dead.is_connected(_players_dead): Global.players.dead.connect(_players_dead)
 
 
 func exit_battle(exit_type: StringName):
@@ -91,3 +100,8 @@ func exit_battle(exit_type: StringName):
 
 	print('Leaving battle')
 	get_parent().queue_free()
+
+func _players_dead():
+	print('dead')
+	process_input.queue_free()
+	process_turns.queue_free()

@@ -17,7 +17,10 @@ func add_icon(status: Status):
 
 	icon.texture = status.icon
 	icon.effect_name.text = status.desc
-	icon.counter.text = str(status.duration - status.elapsed)
+	if status.delay > 0:
+		icon.counter.text = str(status.delay)
+	else:
+		icon.counter.text = str(status.duration - status.elapsed)
 
 	status_icon_dict.get_or_add(status, icon)
 	status_icon_container.add_child(icon)

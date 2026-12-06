@@ -211,7 +211,10 @@ func battle_reset():
 
 func die():
 	if party.all(func(x): return not x.alive):
-		await Global.show_info_popup('And so you fall, your journey never to be completed')
+		freeze()
+		dead.emit()
+		Global.show_info_popup('And so you fall, your journey never to be completed')
+		await get_tree().create_timer(3).timeout
 		Global.load_main_menu()
 
 func place_characters_in_battle():

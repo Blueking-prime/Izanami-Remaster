@@ -4,6 +4,7 @@ class_name CharacterStatuses
 
 @onready var actor: Base_Character = get_parent()
 @export var icon_handler: CharacterStatusIconHandler
+@export var status_effect_display: StatusEffectDisplay
 
 @export var status_effects: Array[Status]
 @export var status_effects_scripts: Array[Script]
@@ -23,11 +24,10 @@ class_name CharacterStatuses
 	'Light':	0,
 	'Blood':	0,
 }
-
 var resistances: Dictionary
 
 ## Gives all character skills elemental trait
-@export var enchantment: StringName
+@export_enum('Physical', 'Fire', 'Water', 'Wind', 'Dark', 'Light', 'Blood',) var enchantment: String
 
 var targetable: bool = true
 var stunned: bool = false
@@ -89,16 +89,12 @@ func trigger_status():
 	for i in status_effects:
 		if not (i is StatusBuff):
 			Global.print_to_log(i.name + ' proced')
-		if i.delay <= 0:
-			i.trigger(actor)
+		i.trigger(actor)
 		icon_handler.tick_icon(i)
 
 
 func expire_status():
 	for i in status_effects:
-		if i.delay > 0:
-			i.delay -= 1
-			continue
 		if i.elapsed >= i.duration:
 			remove_status(i)
 
@@ -111,9 +107,14 @@ func add_status(_status: Status):
 	status_effects.append(_status)
 	status_effects_scripts.append(_status.get_script())
 	icon_handler.add_icon(_status)
+	if is_instance_valid(status_effect_display):
+		status_effect_display.update_info(actor)
+
 
 func remove_status(_status: Status):
 	icon_handler.remove_icon(_status)
 
 	status_effects.erase(_status)
 	status_effects_scripts.erase(_status.get_script())
+	if is_instance_valid(status_effect_display):
+		status_effect_display.update_info(actor)

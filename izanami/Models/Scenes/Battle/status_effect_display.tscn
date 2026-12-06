@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b6upr174weyam"]
+
+[ext_resource type="Script" uid="uid://4bpfa6aa74ro" path="res://Models/Scenes/Battle/status_effect_display.gd" id="1_ecjhw"]
+[ext_resource type="PackedScene" uid="uid://bas1ypvkeeov5" path="res://Models/Scenes/Battle/status_line.tscn" id="2_dvj4c"]
+
+[node name="StatusEffectDisplay" type="PanelContainer" unique_id=1550580401 node_paths=PackedStringArray("nametag", "ATK_label", "DEF_label", "status_container")]
+offset_right = 149.0
+offset_bottom = 38.0
+theme_type_variation = &"InternalPanel"
+script = ExtResource("1_ecjhw")
+nametag = NodePath("Vbox/HBoxContainer/Name")
+ATK_label = NodePath("Vbox/HBoxContainer/ATK")
+DEF_label = NodePath("Vbox/HBoxContainer/DEF")
+status_container = NodePath("Vbox/HBoxContainer2/VBoxContainer")
+status_line_scene = ExtResource("2_dvj4c")
+
+[node name="Vbox" type="VBoxContainer" parent="." unique_id=32346274]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox" unique_id=1986612102]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Vbox/HBoxContainer" unique_id=89473387]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Name"
+
+[node name="ATK" type="Label" parent="Vbox/HBoxContainer" unique_id=277729701]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "ATK: 1"
+
+[node name="DEF" type="Label" parent="Vbox/HBoxContainer" unique_id=1795808429]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "DEF: 1"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Vbox" unique_id=856616591]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="Vbox/HBoxContainer2" unique_id=409169014]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Vbox/HBoxContainer2" unique_id=110222088]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
