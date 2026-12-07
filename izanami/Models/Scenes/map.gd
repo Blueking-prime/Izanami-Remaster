@@ -26,7 +26,7 @@ func setup_map():
 		position = scene.center()
 
 func show_map():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.MENU)
 	enabled = true
 	make_current()
 
@@ -37,7 +37,7 @@ func show_map():
 
 
 func hide_map():
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
 	enabled = false
 
 	for i in hidden_nodes:

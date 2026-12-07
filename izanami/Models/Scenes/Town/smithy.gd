@@ -17,7 +17,7 @@ class_name TownSmithy
 @onready var overlay: UIOverlay = get_parent().overlay
 
 func main():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SHOP)
 	Global.sell.connect(_sell_parser)
 
 	await Global.show_text_box('', dialogue_text.entrance_dialogue)
@@ -48,7 +48,7 @@ func exit_shop():
 		Global.shop_menu.queue_free()
 		Global.exit_button.hide()
 		overlay.show()
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SHOP)
 	else:
 		default_text()
 

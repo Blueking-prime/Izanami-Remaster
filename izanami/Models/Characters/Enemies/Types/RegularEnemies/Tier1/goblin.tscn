@@ -1,25 +1,15 @@
 [gd_scene format=3 uid="uid://dr3i0j0rl2a7g"]
 
 [ext_resource type="PackedScene" uid="uid://dsdq0efwkbsg0" path="res://Models/Characters/Enemies/enemy.tscn" id="1_adh4s"]
-[ext_resource type="Script" uid="uid://c5y0lyfesygvd" path="res://Models/Items/base_item.gd" id="2_8mybm"]
 [ext_resource type="Script" uid="uid://b05xjy5qvosa3" path="res://Models/Skills/base_skill.gd" id="3_acdm4"]
+[ext_resource type="Resource" path="res://Data/Items/medicine.tres" id="2_medicine"]
 [ext_resource type="Resource" uid="uid://dom6uowf0ht13" path="res://Data/Skills/EnemySkills/goblin_punch.tres" id="4_kmnol"]
-
-[sub_resource type="Resource" id="Resource_8mybm"]
-resource_local_to_scene = true
-script = ExtResource("2_8mybm")
-name = &"Medicine"
-type = "Heal"
-desc = "Heals 50 HP"
-value = 50
-hp_recover = true
-price = 50
 
 [node name="Goblin" unique_id=1885853659 instance=ExtResource("1_adh4s")]
 atk_lines = Array[String](["\"The Goblin slashes at you with its claws and you take\""])
 gold = 30
 xp = 25
-loot = Array[Resource]([SubResource("Resource_8mybm")])
+loot = Array[Resource]([ExtResource("2_medicine")])
 character_name = "Goblin"
 max_hp = 35
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://k861kiv106ku" path="res://Models/Scenes/Overworld/overworld.gd" id="1_6s5ae"]
 [ext_resource type="Texture2D" uid="uid://cu7ubd3bg68w" path="res://Assets/Art/uNNAMED kATANA (1).jpg" id="2_4qj6l"]
-[ext_resource type="PackedScene" uid="uid://dr3i0j0rl2a7g" path="res://Models/Characters/Enemies/Types/RegularEnemies/goblin.tscn" id="2_qknd2"]
+[ext_resource type="PackedScene" uid="uid://dr3i0j0rl2a7g" path="res://Models/Characters/Enemies/Types/RegularEnemies/Tier1/goblin.tscn" id="2_qknd2"]
 [ext_resource type="Texture2D" uid="uid://4wrb6xe7w3o3" path="res://Assets/Art/icon.svg" id="3_4qj6l"]
 [ext_resource type="Script" uid="uid://dlua1l2vyqqje" path="res://Models/Scenes/Overworld/location_pin.gd" id="4_rmeny"]
 [ext_resource type="Texture2D" uid="uid://b4xcktvul2jnv" path="res://Assets/Art/new_animated_texture.tres" id="5_4qj6l"]
@@ -11,7 +11,6 @@
 script = ExtResource("1_6s5ae")
 map = NodePath("CanvasLayer/TextureRect")
 player_marker = NodePath("CanvasLayer/PlayerMarker")
-encounter_chance = 0.85
 encounter_flags = Dictionary[StringName, bool]({
 &"false_flag": true
 })
@@ -155,10 +154,9 @@ vertical_alignment = 1
 
 [node name="Cave1" type="Sprite2D" parent="CanvasLayer/TextureRect" unique_id=1347179348]
 visible = false
-position = Vector2(-296.99994, 80.00002)
+position = Vector2(530.00006, 177)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_4qj6l")
-offset = Vector2(4144.9995, 584.9999)
 script = ExtResource("4_rmeny")
 destination = &"RandomCave1"
 flags = Array[String](["true_flag"])
@@ -168,10 +166,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4054.9995
-offset_top = 521.9998
-offset_right = 4106.999
-offset_bottom = 551.9998
+offset_left = -65.00037
+offset_top = -63.000015
+offset_right = -65.00037
+offset_bottom = -33.000015
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -255,5 +253,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayerMarker" type="Sprite2D" parent="CanvasLayer" unique_id=226690333]
-position = Vector2(-0.085, -0.14)
 texture = ExtResource("5_4qj6l")

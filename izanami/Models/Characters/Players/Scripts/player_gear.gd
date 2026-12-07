@@ -10,6 +10,7 @@ class_name PlayerGear
 	'body': null
 }
 
+var enchantment: StringName = ''
 var _curr_gear: Array
 var inventory: Inventory:
 	get():
@@ -48,7 +49,8 @@ func equip_gear(gear: Gear):
 		for i in gear.skills:
 			get_parent().skills.add_skill(i)
 
-	_add_enchantments(gear)
+	if gear.slot == 'weapon':
+		_add_enchantments(gear)
 	_add_resistances(gear)
 
 	_update_total_stats()
@@ -63,7 +65,8 @@ func unequip_gear(slot: String):
 			for i in gear_dict[slot].skills:
 				get_parent().skills.remove_skill(i)
 		_remove_resistances(gear_dict[slot])
-		_remove_enchantments(gear_dict[slot])
+		if slot == 'weapon':
+			_remove_enchantments(gear_dict[slot])
 	gear_dict[slot] = null
 
 	_update_total_stats()
@@ -71,17 +74,13 @@ func unequip_gear(slot: String):
 
 
 func _add_enchantments(gear: Gear):
-	if gear.element: get_parent().statuses.enchantment = gear.element
+	if gear.element: enchantment = gear.element
 
 func _remove_resistances(gear: Gear):
 	for i in gear.resistances: get_parent().statuses.base_resistances[i] -= gear.resistances[i]
 
 func _remove_enchantments(gear: Gear):
-	var curr_enchantment: StringName = get_parent().statuses.enchantment
-	if gear.element == curr_enchantment:
-		for i in gear_dict.values():
-			if i is Gear and i != gear and i.element == curr_enchantment: return
-		get_parent().statuses.enchantment = ''
+	if gear.element: enchantment = ''
 
 func _add_resistances(gear: Gear):
 	for i in gear.resistances: get_parent().statuses.base_resistances[i] += gear.resistances[i]

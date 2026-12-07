@@ -5,7 +5,7 @@ class_name GlobalSceneLoader
 func warp(source: Location, destination_scene: PackedScene):
 	await LoadingScreen.show()
 
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	Global.players.leader.velocity = Vector2.ZERO
 	if is_instance_valid(source):
 		source.hide()
@@ -46,10 +46,15 @@ func warp(source: Location, destination_scene: PackedScene):
 
 
 func load_main_menu():
+	await LoadingScreen.show()
+
 	var main_menu = get_parent().main_menu_scene.instantiate()
 	get_tree().unload_current_scene()
 	get_parent().add_sibling(main_menu)
 	get_tree().current_scene = main_menu
+
+	await LoadingScreen.hide()
+
 
 
 func move_node_to_other_node(node: Node, parent: Node, other_node: Node, after: int = false):

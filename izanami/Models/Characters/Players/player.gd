@@ -18,7 +18,7 @@ class_name Player
 		if _max_sp > 0:
 			return _max_sp
 		else:
-			return 50
+			return 1
 
 @export var sp: int:
 	set(value):
@@ -69,6 +69,8 @@ func _get_maxhp_value(_value: int = 1) -> int:
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(Global.players) and self != Global.players.leader: return
 
+	if freeze_movement and Input.get_vector('left', 'right', 'up', 'down').length():
+		print(Global.players.frozen)
 	if not freeze_movement:
 		var direction = Vector2()
 		direction = Input.get_vector('left', 'right', 'up', 'down')
@@ -133,7 +135,13 @@ func _increase_stats():
 
 func restore(value: float):
 	sp += value
-	#Global.print_to_log(' %s restored %f SP' % [character_name, value])
+
+	if sp >= 0:
+		statuses.exhausted = false
+		for i in statuses.status_effects.duplicate():
+			if i.name == 'ExExhaust': statuses.remove_status(i)
+
+	Global.print_to_log(' %s restored %f SP' % [character_name, value])
 
 func guard():
 	super.guard()
@@ -142,6 +150,8 @@ func guard():
 ## CHILD NODE FUNCTIONS
 ### SP
 func consume_sp(value: float) -> bool:
+	if value == 0: return true
+
 	if sp <= 0:
 		Global.print_to_log('Out of SP')
 		return false
@@ -219,7 +229,6 @@ func reset_menu():
 func die():
 	Global.print_to_log(character_name + ' has fallen')
 	super.die()
-	Global.players.die()
 
 func save() -> CharacterSaveData:
 	var save_data: PlayerSaveData = PlayerSaveData.new()

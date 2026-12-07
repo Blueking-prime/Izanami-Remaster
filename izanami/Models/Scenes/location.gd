@@ -64,6 +64,8 @@ func load_scene():
 
 	connect_signals()
 
+	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
+
 func _check_building(_node: Variant):
 	overlay.disable()
 
@@ -85,9 +87,14 @@ func _remove_test_players():
 
 func add_players():
 	objectsort.add_child(Global.players)
+	if not Global.players.dead.is_connected(_players_dead):
+		Global.players.dead.connect(_players_dead)
 
 func remove_players():
 	objectsort.remove_child(Global.players)
+	if Global.players.dead.is_connected(_players_dead):
+		Global.players.dead.disconnect(_players_dead)
+
 
 func set_scene_state():
 	match Checks.state:
@@ -152,7 +159,7 @@ func reset_from_battle():
 		last_played_cutscene = null
 
 func go_to_overworld():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	var overworld: Overworld = Global.overworld_scene.instantiate()
 	overworld.source_location = self
 	add_sibling(overworld)
@@ -168,3 +175,8 @@ func load_data(_data):
 
 func _on_left_map():
 	if not background.confirm_player_location(): handle_out_of_bounds()
+
+func _players_dead():
+	overlay.disable()
+	await Global.show_info_popup('And so you fall, your journey never to be completed')
+	Global.load_main_menu()

@@ -97,7 +97,7 @@ func show_cutscene(cutscene_name: Variant):
 	Global.pause_timer.connect(_on_pause_timeout)
 
 	if is_instance_valid(Global.players):
-		Global.players.freeze()
+		Global.players.freeze(Party.FREEZE_TYPE.CUTSCENE)
 
 	Global.set_ui_state(false)
 	cutscene = file_reader.load_cutscene(cutscene_name)
@@ -125,7 +125,7 @@ func show_cutscene(cutscene_name: Variant):
 
 	Global.set_ui_state(true)
 	if is_instance_valid(Global.players):
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.CUTSCENE)
 
 	if cutscene.info.has('add_to_party'):
 		add_party_member(cutscene.info.add_to_party)

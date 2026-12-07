@@ -56,7 +56,7 @@ func _clear_visible_menus():
 		if i and i.visible:
 			i._on_exit_button_pressed()
 
-	if retain_freeze: Global.players.freeze()
+	if retain_freeze: Global.players.freeze(Party.FREEZE_TYPE.MENU)
 	_on_menu_button_pressed()
 
 
@@ -101,7 +101,7 @@ func _on_quit_button_pressed() -> void:
 
 func _on_map_button_pressed() -> void:
 	if map_cam:
-		Global.players.freeze()
+		Global.players.freeze(Party.FREEZE_TYPE.MENU)
 		map_cam.setup_map()
 
 		if map_cam.is_current():
@@ -111,7 +111,7 @@ func _on_map_button_pressed() -> void:
 
 func _on_freecam_button_pressed() -> void:
 	if free_cam:
-		Global.players.freeze()
+		Global.players.freeze(Party.FREEZE_TYPE.MENU)
 
 		free_cam.setup_map()
 		if free_cam.is_current():
@@ -130,9 +130,9 @@ func _on_log_button_pressed() -> void:
 	if Global.text_log:
 		if Global.text_log.visible:
 			Global.text_log.hide()
-			Global.players.unfreeze()
+			Global.players.unfreeze(Party.FREEZE_TYPE.CUTSCENE)
 		else:
-			Global.players.freeze()
+			Global.players.freeze(Party.FREEZE_TYPE.CUTSCENE)
 			_clear_visible_menus()
 			Global.text_log.show()
 

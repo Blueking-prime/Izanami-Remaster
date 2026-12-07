@@ -43,6 +43,9 @@ func actor_setup():
 		_display.update_info(i)
 		status_container.add_child(_display)
 
+	if not process_turns.log_scroll.get_v_scroll_bar().changed.is_connected(process_turns._scroll_log_to_end):
+		process_turns.log_scroll.get_v_scroll_bar().changed.connect(process_turns._scroll_log_to_end)
+
 	get_tree().current_scene = get_parent()
 	Audio.call_deferred('set_background_music')
 	LoadingScreen.hide()
@@ -66,14 +69,11 @@ func exit_battle(exit_type: StringName):
 		get_parent().earned_gold = 0
 
 		results_screen.set_banner(false)
-	else :
+	elif exit_type == 'win':
 		for drop in get_parent().drops:
 			Global.players.inventory.add_entry(drop)
 		Checks.set_flags(get_parent().flags)
 		results_screen.set_banner(true)
-	#elif exit_type == "win":
-		#get_parent().earned_xp
-		#get_parent().earned_gold
 
 	Global.players.level_up(get_parent().earned_xp, results_screen)
 	Global.players.gold += get_parent().earned_gold
@@ -85,6 +85,10 @@ func exit_battle(exit_type: StringName):
 	results_screen.show()
 	# Prepare return scene
 
+
+	if exit_type == 'die':
+		await Global.show_info_popup('And so you fall, your journey never to be completed')
+		Global.load_main_menu()
 	await results_screen.exited
 
 	if dungeon:
@@ -102,6 +106,11 @@ func exit_battle(exit_type: StringName):
 	get_parent().queue_free()
 
 func _players_dead():
-	print('dead')
 	process_input.queue_free()
 	process_turns.queue_free()
+	results_screen.set_banner(false)
+
+	results_screen.show()
+
+	await Global.show_info_popup('And so you fall, your journey never to be completed')
+	Global.load_main_menu()

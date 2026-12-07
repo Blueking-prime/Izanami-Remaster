@@ -157,7 +157,7 @@ func set_ui_state(show: bool): return UI.set_ui_state(show)
 
 #region SceneLoader
 func warp(source: Location, destination_scene: PackedScene): return await SCENE_LOADER.warp(source, destination_scene)
-func load_main_menu(): return SCENE_LOADER.load_main_menu()
+func load_main_menu(): return await SCENE_LOADER.load_main_menu()
 func move_node_to_other_node(node: Node, parent: Node, other_node: Node, after: int = false): return SCENE_LOADER.move_node_to_other_node(node, parent, other_node, after)
 func get_resource(resource_name: String, type: String) -> Resource: return SCENE_LOADER.get_resource(resource_name, type)
 func load_packed_scene(_name: String, type: StringName) -> Node2D: return SCENE_LOADER.load_packed_scene(_name, type)

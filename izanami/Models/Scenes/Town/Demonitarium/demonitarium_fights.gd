@@ -33,7 +33,7 @@ func fight_enemy(enemy_scene):
 	root_node.hide()
 
 func reset_from_battle():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	await Global.show_text_box(get_parent().dialogue_text.speaker, 'Oh! So you survived?')
 	Global.exit_button.show()
 	Global.sell.connect(get_parent()._sell_parser)

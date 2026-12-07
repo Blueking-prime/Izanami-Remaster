@@ -20,3 +20,12 @@ stats = Dictionary[StringName, int]({
 &"WIS": 4
 })
 skills = Array[ExtResource("2_skill")]([ExtResource("3_weapon_skill")])
+resistances = Dictionary[StringName, float]({
+&"Physical": 0.0,
+&"Fire": 0.5,
+&"Water": 0.0,
+&"Wind": 0.0,
+&"Dark": 0.0,
+&"Light": 0.0,
+&"Blood": 0.0
+})

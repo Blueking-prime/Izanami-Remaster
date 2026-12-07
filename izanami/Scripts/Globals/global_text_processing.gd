@@ -3,20 +3,27 @@ extends Node
 class_name GlobalTextProcessing
 
 #var active_tags: Array[String] = ['br']
+var action_log: Label:
+	get(): return get_parent().action_log
+	set(value): get_parent().action_log = value
+
+var text_log: TextLog:
+	get(): return get_parent().text_log
+	set(value): get_parent().text_log = value
 
 func add_to_text_log(dialogue: Array):
-	if not get_parent().text_log:
-		get_parent().text_log = get_parent().text_log_scene.instantiate()
+	if not text_log:
+		text_log = get_parent().text_log_scene.instantiate()
 
-	get_parent().text_log.label.append_text(await process_text_tags(dialogue[0], false) + '\n')
-	get_parent().text_log.label.push_indent(2)
-	get_parent().text_log.label.append_text(await process_text_tags(dialogue[1], false) + '\n')
+	text_log.label.append_text(await process_text_tags(dialogue[0], false) + '\n')
+	text_log.label.push_indent(2)
+	text_log.label.append_text(await process_text_tags(dialogue[1], false) + '\n')
 	if dialogue.size() >= 3:
-		get_parent().text_log.label.push_list(3, RichTextLabel.LIST_DOTS, true)
+		text_log.label.push_list(3, RichTextLabel.LIST_DOTS, true)
 		for i in dialogue[2]:
-			get_parent().text_log.label.append_text(await process_text_tags(i.name, false) + '\n')
-	get_parent().text_log.label.pop_all()
-	get_parent().text_log.label.newline()
+			text_log.label.append_text(await process_text_tags(i.name, false) + '\n')
+	text_log.label.pop_all()
+	text_log.label.newline()
 
 
 func clear_custom_tags(_text: String) -> String:
@@ -25,12 +32,12 @@ func clear_custom_tags(_text: String) -> String:
 	return _text
 
 func print_to_log(text: Variant):
-	if not get_parent().action_log: return
+	if not action_log: return
 
 	if text is String:
-		get_parent().action_log.text += '\n' + text
+		action_log.text += '\n' + text
 	else :
-		get_parent().action_log.text += '\n' + str(text)
+		action_log.text += '\n' + str(text)
 
 func process_text_tags(text: String, active: bool = true):
 	var search_result: Array = Global.custom_tags_filter.search_all(text)

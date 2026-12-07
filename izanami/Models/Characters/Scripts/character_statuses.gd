@@ -59,10 +59,11 @@ func status():
 
 func clear_status_all():
 	reset_status()
-	for i in status_effects:
+	for i in status_effects.duplicate():
 		remove_status(i)
 
 	icon_handler.clear_icons()
+	status_effect_display = null
 	status_effects = []
 	status_effects_scripts = []
 

@@ -24,7 +24,7 @@ class_name DemonitariumCounter
 @export var shopkeep: NPC
 
 func main():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SHOP)
 
 	Global.exit_button.show()
 	Global.sell.connect(_sell_parser)
@@ -59,7 +59,7 @@ func exit_shop():
 		Global.sell.disconnect(_sell_parser)
 		Global.exit_button.hide()
 		hide_shop_menu()
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SHOP)
 		get_parent().overlay.show()
 	else:
 		await choose_option()

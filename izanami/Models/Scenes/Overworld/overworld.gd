@@ -8,7 +8,7 @@ class_name Overworld
 @export var encounter_flags: Dictionary[StringName, bool]
 @export var encounter_enemies: Array[PackedScene]
 
-var visible_pins: Array[LocationPin]:
+var visible_pins: Array:
 	set(arg):
 		visible_pins = arg
 		visible_pins.sort_custom(func(a, b): return a.global_position < b.global_position)

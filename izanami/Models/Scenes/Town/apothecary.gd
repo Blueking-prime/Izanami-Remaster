@@ -18,7 +18,7 @@ class_name TownApothecary
 
 func main():
 	Checks.set_flags({'apothecary_visit': true})
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SHOP)
 
 	Global.sell.connect(_sell_parser)
 
@@ -46,7 +46,7 @@ func exit_shop():
 		Global.exit_button.hide()
 		overlay.load_ui_elements()
 		overlay.show()
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SHOP)
 	else:
 		default_text()
 

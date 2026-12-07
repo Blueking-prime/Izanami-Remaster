@@ -147,6 +147,7 @@ chunk_scene = ExtResource("8_yjhow")
 libraries/ = SubResource("AnimationLibrary_vl1c5")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." index="8" unique_id=2059945218]
+visible = false
 color = Color(0.04, 0.04, 0.04, 0.8980392)
 
 [node name="ExitButton" parent="CanvasLayer" parent_id_path=PackedInt32Array(688247954) index="2" unique_id=1936125841]

@@ -49,7 +49,9 @@ func act(obj: Base_Character, target: Base_Character):
 	var el: String
 	if element != '':
 		el = element
-	elif obj.statuses.enchantment != '':
+	if obj is Player and obj.gear.enchantment != '':
+		el = obj.gear.enchantment
+	if obj.statuses.enchantment != '':
 		el = obj.statuses.enchantment
 
 	if target.statuses.counterstance:

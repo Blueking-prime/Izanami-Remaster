@@ -67,7 +67,7 @@ func _clear_data_cards(children: Dictionary = {}):
 func _on_exit_button_pressed() -> void:
 	Global.exit_signal.disconnect(_on_exit_button_pressed)
 	Global.exit_button.hide()
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
 	target_selector.hide()
 	hide()
 
@@ -99,9 +99,8 @@ func _on_visibility_changed() -> void:
 	Audio.quiet(visible)
 	Audio.play_show_menu_sfx(visible)
 	if visible:
-		Global.players.freeze()
+		Global.players.freeze(Party.FREEZE_TYPE.MENU)
 		if not Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.connect(_on_exit_button_pressed)
 		Global.exit_button.show()
 	else:
 		if is_instance_valid(Global.exit_button): Global.exit_button.hide()
-		if is_instance_valid(Global.players): Global.players.unfreeze()

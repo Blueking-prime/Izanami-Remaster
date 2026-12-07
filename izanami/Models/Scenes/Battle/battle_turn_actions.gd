@@ -4,6 +4,7 @@ class_name BattleTurns
 
 @export var turncount_label: Label
 @export var turn_order_display: HBoxContainer
+@export var log_scroll: ScrollContainer
 
 @onready var process_input: BattleInput = get_parent().process_input
 @onready var setup: BattleSetup = get_parent().setup
@@ -14,24 +15,22 @@ var turn_order: Array = []
 var enemy_array: Array = []
 var player_array: Array = []
 
+var turn_order_display_data: Dictionary [Base_Character, PanelContainer]
+
 var turncount: int = 1
 var current_player: Player
 var actor: Base_Character
 var idx: int = 0
 
-
 func act():
 	if not actor:
 		actor = turn_order[0]
 
-	fill_turn_count_display()
-	highlight_current_actor()
-
-	actor.set_acting()
-
 	if not actor.alive:
 		advance_actor()
 		return
+
+	actor.set_acting()
 
 	Global.print_to_log('-------------------------------------------')
 
@@ -41,18 +40,20 @@ func act():
 		advance_actor()
 		return
 
-	#print(actor.character_name)
-	#actor.focus()
+	fill_turn_count_display()
+	highlight_current_actor()
+
 	if actor is Enemy:
 		process_input.input_disabled = true
 		await actor.battle_ai(player_array, enemy_array)
 		advance_actor()
-	else:
+	elif actor is Player:
 		process_input.input_disabled = false
 		current_player = actor
 		process_input.show_choice()
+	else:
+		advance_actor()
 
-		#actor.unfocus()
 
 func advance_actor():
 	process_input.reset_target()
@@ -61,7 +62,7 @@ func advance_actor():
 	#Check if enemies were one-shot basically
 	if check_if_enemies_all_dead():
 		kill_enemies()
-		end_battle()
+		setup.exit_battle("win")
 
 	idx += 1
 	if idx >= actors.size():
@@ -78,8 +79,14 @@ func kill_enemies():
 			get_parent().earned_xp += i.xp_drop()
 			get_parent().earned_gold += i.gold_drop()
 			get_parent().drops.append(i.item_drop())
+
+			turn_order_display.remove_child(turn_order_display_data[i])
+			turn_order_display_data[i].queue_free()
+			turn_order_display_data.erase(i)
+
 			setup.status_container.remove_child(i.statuses.status_effect_display)
 			i.statuses.status_effect_display.queue_free()
+
 			enemy_array.erase(i)
 			turn_order.erase(i)
 			actors.erase(i)
@@ -98,20 +105,14 @@ func end_turn():
 	kill_enemies()
 
 	if not len(enemy_array):
-		end_battle()
+		setup.exit_battle("win")
 
 	turncount_label.text = str(turncount)
 
-func end_battle():
-	setup.exit_battle("win")
 
 func fill_turn_count_display():
-	for i in turn_order_display.get_children():
-		turn_order_display.remove_child(i)
-		i.queue_free()
-
 	for i in turn_order:
-		if i.alive:
+		if i.alive and i not in turn_order_display_data:
 			turn_order_display.add_child(create_turn_count_icon(i))
 
 func create_turn_count_icon(entity: Base_Character) -> PanelContainer:
@@ -125,13 +126,19 @@ func create_turn_count_icon(entity: Base_Character) -> PanelContainer:
 	panel_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel_container.theme_type_variation = 'BlankPanel'
 
+	turn_order_display_data[entity] = panel_container
+
 	return panel_container
 
 func highlight_current_actor():
-	for i in turn_order_display.get_children():
-		i.theme_type_variation = 'BlankPanel'
-		if i.get_index() == idx:
-			i.theme_type_variation = 'Highlight'
+	for i in turn_order_display_data:
+		if i == actor:
+			turn_order_display_data[i].theme_type_variation = 'Highlight'
+		else:
+			if i.alive:
+				turn_order_display_data[i].theme_type_variation = 'BlankPanel'
+			else:
+				turn_order_display_data[i].theme_type_variation = 'GreyPanel'
 
 #func enemy_attack_script_placeholder():
 	#var target_player = randi_range(0, player_array.size() - 1)
@@ -148,3 +155,6 @@ func highlight_current_actor():
 #
 #func _on_battle_ready() -> void:
 	#act()
+
+func _scroll_log_to_end():
+	log_scroll.scroll_vertical = log_scroll.get_v_scroll_bar().max_value

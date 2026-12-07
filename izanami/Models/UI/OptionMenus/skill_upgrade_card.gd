@@ -16,7 +16,7 @@ func update_listing():
 func rank_indicator(rank: int) -> String:
 	return 'X'.repeat(rank) + '-'.repeat(2 - rank)
 
-func upgrade_skill(skill: Skill):
+func upgrade_skill():
 	# Deduct Currency
 	skill.rank += 1
 
@@ -27,5 +27,5 @@ func _on_item_activated(index: int) -> void:
 	_on_item_selected(index)
 	var confirm = await Global.show_confirmation_box('Upgrade ' + skill.name + ' to rank ' + str(skill.rank + 2) + '?')
 	if confirm:
-		upgrade_skill(skill)
+		upgrade_skill()
 	_on_item_selected(index)

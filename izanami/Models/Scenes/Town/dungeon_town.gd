@@ -9,7 +9,7 @@ var cur_layout: int
 var _floor: int
 
 func main():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SHOP)
 	Global.exit_button.show()
 
 	if not Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.connect(_on_exit_button_pressed)
@@ -27,8 +27,8 @@ func main():
 
 	var confirm: bool = await Global.show_confirmation_box("Confirm: ")
 
-	Global.players.unfreeze()
 	if confirm:
+		Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 		await LoadingScreen.show()
 		if dungeon_data.dungeon_fixed[cur_layout]:
 			dungeon = dungeon_data.dungeon_fixed_layouts[cur_layout].instantiate()
@@ -55,5 +55,5 @@ func _on_exit_button_pressed():
 		Global.text_box.queue_free()
 	Global.exit_signal.disconnect(_on_exit_button_pressed)
 	Global.exit_button.hide()
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.SHOP)
 	get_parent().overlay.show()

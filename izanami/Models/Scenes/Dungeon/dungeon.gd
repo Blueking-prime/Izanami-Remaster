@@ -176,7 +176,7 @@ func load_dungeon(dungeon: Dungeon, _floor: int):
 	dungeon.connect_signals()
 
 func exit_dungeon(completed: bool):
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	var confirm = await Global.show_confirmation_box("Do you want to leave the Dungeon?")
 	if confirm:
 		if completed:
@@ -193,7 +193,7 @@ func exit_dungeon(completed: bool):
 			player.light.enabled = false
 			Global.warp(self, Global.town_scenes[town])
 	else :
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 		unfreeze_enemies()
 
 func _on_detector_left_entrance():

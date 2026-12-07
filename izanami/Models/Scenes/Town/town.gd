@@ -40,11 +40,11 @@ func _check_building(node: Variant):
 		#func_church()
 
 func reset_from_battle():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	super.reset_from_battle()
 	show()
 	await LoadingScreen.hide()
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 
 
 func handle_out_of_bounds():
@@ -70,9 +70,9 @@ func load_data(data: TownSaveData):
 func _on_entrance_body_entered(_body: Node2D) -> void:
 	if disable_entrance: return
 
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	if await Global.show_confirmation_box('Go to overworld?'):
 		Global.push_back_player(entrance, Location.TILEMAP_CELL_SIZE * 2)
 		go_to_overworld()
 	else :
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)

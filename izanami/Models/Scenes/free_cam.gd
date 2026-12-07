@@ -58,10 +58,10 @@ func _input(event: InputEvent) -> void:
 
 
 func show_cam():
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.MENU)
 	enabled = true
 	make_current()
 
 func hide_cam():
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
 	enabled = false

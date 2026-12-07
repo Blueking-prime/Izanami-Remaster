@@ -12,7 +12,7 @@
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-jail-entry-scene-conv.json" id="9_5el7e"]
 [ext_resource type="JSON" path="res://Assets/izanami-dialogue/converted/3 - west-tower-conv/3-west-tower-jailkeeper-01-conv.json" id="9_ajdk7"]
 [ext_resource type="Script" uid="uid://d3yxx42ra51hx" path="res://Scripts/Checks/set_flag.gd" id="10_6aa1h"]
-[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/RegularEnemies/iron_gigas.tscn" id="10_u2kaj"]
+[ext_resource type="PackedScene" path="res://Models/Characters/Enemies/Types/RegularEnemies/Tier3/iron_gigas.tscn" id="10_u2kaj"]
 [ext_resource type="Resource" uid="uid://c3fmesifc4csn" path="res://Data/Places/Prisons/prisons_dungeon_data.tres" id="14_2pff1"]
 
 [sub_resource type="Resource" id="Resource_5el7e"]

@@ -17,7 +17,7 @@ func _on_exit_button_pressed() -> void:
 func _on_visibility_changed() -> void:
 	#Music.quiet(visible)
 	if visible:
-		Global.players.freeze()
+		Global.players.freeze(Party.FREEZE_TYPE.SHOP)
 		if not Global.exit_signal.is_connected(_on_exit_button_pressed): Global.exit_signal.connect(_on_exit_button_pressed)
 		Global.exit_button.show()
 		Global.description_box_parent = desc_box_container

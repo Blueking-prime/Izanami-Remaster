@@ -14,9 +14,9 @@ var switching: bool = false:
 	set(arg):
 		switching = arg
 		if arg:
-			Global.players.freeze()
+			Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 		else:
-			Global.players.unfreeze()
+			Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 
 var chunk_tiles: Array = []
 var current_chunk: DungeonChunk:
@@ -81,7 +81,7 @@ func update_player_chunk(chunk: DungeonChunk):
 	switching = true
 
 	# Keep player from loitering on border
-	Global.players.freeze()
+	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	root_node.player.detector.left_chunk_border.disconnect(root_node._on_detector_hit_border)
 
 	var direction := _get_chunk_direction(chunk)
@@ -96,7 +96,7 @@ func update_player_chunk(chunk: DungeonChunk):
 	# Check if player in target chunk
 	if not confirm_player_location(chunk):
 		root_node.player.detector.left_chunk_border.connect(root_node._on_detector_hit_border)
-		Global.players.unfreeze()
+		Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 		switching = false
 		return
 	root_node.animation_player.play("leave_chunk")
@@ -119,7 +119,7 @@ func update_player_chunk(chunk: DungeonChunk):
 		await get_tree().process_frame
 
 	root_node.player.detector.left_chunk_border.connect(root_node._on_detector_hit_border)
-	Global.players.unfreeze()
+	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	switching = false
 	root_node.animation_player.play("enter_chunk")
 

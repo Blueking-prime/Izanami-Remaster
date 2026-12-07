@@ -60,10 +60,11 @@ script = ExtResource("5_6gl7k")
 log_panel = NodePath("../../CanvasLayer/ActionBoxUI/HBox/TabContainer/Log")
 status_panel = NodePath("../../CanvasLayer/ActionBoxUI/HBox/TabContainer/Status")
 
-[node name="Turns" type="Node" parent="." unique_id=905006907 node_paths=PackedStringArray("turncount_label", "turn_order_display")]
+[node name="Turns" type="Node" parent="." unique_id=905006907 node_paths=PackedStringArray("turncount_label", "turn_order_display", "log_scroll")]
 script = ExtResource("5_jqv44")
 turncount_label = NodePath("../CanvasLayer/Count/MarginContainer/GridContainer/Label2")
 turn_order_display = NodePath("../CanvasLayer/TurnDisplay/Hbox")
+log_scroll = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer/Log/Scroll")
 
 [node name="Actions" type="Node" parent="." unique_id=1799230028]
 script = ExtResource("6_mlml3")
@@ -150,10 +151,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 mouse_filter = 0
-current_tab = 1
+current_tab = 0
 
 [node name="Log" type="MarginContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer" unique_id=273079223]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -174,6 +174,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Status" type="MarginContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer" unique_id=1609711482]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

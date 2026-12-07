@@ -35,7 +35,7 @@ func _on_visibility_changed() -> void:
 	Audio.play_show_menu_sfx(visible)
 	menu_switcher.set_process_input(visible)
 	if visible:
-		if is_instance_valid(Global.players): Global.players.freeze()
+		if is_instance_valid(Global.players): Global.players.freeze(Party.FREEZE_TYPE.MENU)
 		if not Global.exit_signal.is_connected(self._on_exit_button_pressed): Global.exit_signal.connect(self._on_exit_button_pressed)
 		if is_instance_valid(Global.exit_button): Global.exit_button.show()
 		Global.description_box_parent = desc_box_container
@@ -43,5 +43,5 @@ func _on_visibility_changed() -> void:
 		if self.name == 'Settings' and is_node_ready(): SaveAndLoad.save_settings()
 		if Global.exit_signal.is_connected(self._on_exit_button_pressed): Global.exit_signal.disconnect(self._on_exit_button_pressed)
 		if is_instance_valid(Global.exit_button): Global.exit_button.hide()
-		if is_instance_valid(Global.players): Global.players.unfreeze()
+		if is_instance_valid(Global.players): Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
 		if is_instance_valid(Global.description_box): Global.description_box.hide()

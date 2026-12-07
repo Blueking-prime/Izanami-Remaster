@@ -20,7 +20,16 @@ const MAX_PARTY_SIZE: int = 4
 var party: Array = []
 var leader: Player
 var index: int = 0
-var frozen: bool = false
+
+enum FREEZE_TYPE {
+	UNFROZEN,
+	MENU,
+	SHOP,
+	CUTSCENE,
+	SCENE_TRANSITION
+}
+
+var frozen: FREEZE_TYPE
 var chased: bool = false
 
 var party_panels: Dictionary = {}
@@ -141,11 +150,12 @@ func remove_from_party(player: Player):
 	player.gear.inventory = null
 
 func warp_players(area: WarpPoint):
-		freeze()
-		var confirm = await Global.show_confirmation_box("Go to %s" % [area.destination])
-		unfreeze()
-		if confirm:
-			Global.warp(get_tree().current_scene, Global.town_scenes[area.destination])
+	freeze(FREEZE_TYPE.SCENE_TRANSITION)
+	var confirm = await Global.show_confirmation_box("Go to %s" % [area.destination])
+	if confirm:
+		Global.warp(get_tree().current_scene, Global.town_scenes[area.destination])
+	else :
+		unfreeze(FREEZE_TYPE.SCENE_TRANSITION)
 
 func clear_party(exceptions: Array = []):
 	for i in party:
@@ -154,7 +164,7 @@ func clear_party(exceptions: Array = []):
 
 ## BATTLE SCENE
 func battle_collision():
-	freeze()
+	freeze(FREEZE_TYPE.SCENE_TRANSITION)
 	leader.hitbox.set_deferred('disabled', true)
 	leader.detector.set_deferred('monitoring', false)
 	leader.detector.set_deferred('monitorable', false)
@@ -173,7 +183,7 @@ func battle_setup():
 		#i.show()
 		#i.battle_display()
 
-	freeze()
+	freeze(FREEZE_TYPE.SCENE_TRANSITION)
 
 	place_menu()
 	place_characters_in_battle()
@@ -193,7 +203,7 @@ func battle_reset():
 		i.hide()
 		i.statuses.clear_status_all()
 
-	unfreeze()
+	unfreeze(FREEZE_TYPE.SCENE_TRANSITION)
 
 	revert_menu()
 
@@ -211,11 +221,11 @@ func battle_reset():
 
 func die():
 	if party.all(func(x): return not x.alive):
-		freeze()
+		freeze(FREEZE_TYPE.SCENE_TRANSITION)
 		dead.emit()
-		Global.show_info_popup('And so you fall, your journey never to be completed')
-		await get_tree().create_timer(3).timeout
-		Global.load_main_menu()
+
+		Global.players = null
+		queue_free()
 
 func place_characters_in_battle():
 	for i in party:
@@ -275,13 +285,15 @@ func avg_player_lvl() -> float:
 	return party.reduce(func (acc: int, y): return acc + y.lvl, 0) / party.size()
 
 # MOVEMENT HANDLING
-func freeze():
-	frozen = true
+func freeze(freeze_type: FREEZE_TYPE):
+	frozen = freeze_type
 	for i in party:
 		i.freeze_movement = true
 
-func unfreeze():
-	frozen = false
+func unfreeze(freeze_type: FREEZE_TYPE):
+	if frozen != freeze_type: return
+
+	frozen = FREEZE_TYPE.UNFROZEN
 	for i in party:
 		i.freeze_movement = false
 
