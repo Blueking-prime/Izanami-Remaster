@@ -112,5 +112,13 @@ func _players_dead():
 
 	results_screen.show()
 
+	if dungeon:
+		dungeon.queue_free()
+	elif town:
+		town.queue_free()
+	elif demonitarium:
+		demonitarium.queue_free()
+
 	await Global.show_info_popup('And so you fall, your journey never to be completed')
+	results_screen.hide()
 	Global.load_main_menu()

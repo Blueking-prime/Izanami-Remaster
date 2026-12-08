@@ -47,8 +47,8 @@ signal dead
 
 func _ready() -> void:
 	load_party()
-	inventory.load_stock(inventory.item_group, false)
-	inventory.load_stock(inventory.gear_group, false)
+	#inventory.load_stock(inventory.item_group, false)
+	#inventory.load_stock(inventory.gear_group, false)
 
 func load_party():
 	party = get_children().filter(func(x): if x is Player and is_instance_valid(x): return x)

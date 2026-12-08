@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://bt8nnlvia0wxo"]
 
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_08dkq"]
-[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_ijk3d"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Dungeon/dungeon_data.gd" id="2_ijk3d"]
 [ext_resource type="Resource" uid="uid://cc7jt776qgmyp" path="res://Data/Places/Etemenanki/enemies_l1.tres" id="2_q360a"]
 [ext_resource type="Resource" uid="uid://dipbbnmwhf1v8" path="res://Data/Places/Etemenanki/enemies_l2.tres" id="3_opt6r"]
 [ext_resource type="PackedScene" uid="uid://bgpsfq06m5b46" path="res://Data/Places/Etemenanki/north_tower_boss_floor.tscn" id="4_ct5vv"]

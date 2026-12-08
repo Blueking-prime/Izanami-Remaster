@@ -69,8 +69,8 @@ func _get_maxhp_value(_value: int = 1) -> int:
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(Global.players) and self != Global.players.leader: return
 
-	if freeze_movement and Input.get_vector('left', 'right', 'up', 'down').length():
-		print(Global.players.frozen)
+	#if freeze_movement and Input.get_vector('left', 'right', 'up', 'down').length():
+		#print(Global.players.frozen)
 	if not freeze_movement:
 		var direction = Vector2()
 		direction = Input.get_vector('left', 'right', 'up', 'down')

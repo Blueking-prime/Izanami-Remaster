@@ -132,43 +132,43 @@ func render_outer_walls():
 	_render_left_edge(chunk_type & DungeonMap.LEFT)
 	_render_right_edge(chunk_type & DungeonMap.RIGHT)
 
-	if not outer_walls.is_empty():
-		set_cells_terrain_connect(outer_walls, wall_terrain_set, wall_terrain, false)
-
 	if not chunk_load_zones.is_empty():
 		for i in chunk_load_zones: set_cell(i, chunk_loader_source_id, chunk_loader_atlas_coords)
 
+	if not outer_walls.is_empty():
+		set_cells_terrain_connect(outer_walls, wall_terrain_set, wall_terrain, false)
+
 func _render_up_edge(border: bool):
-	if border:
-		for i in range(marker.x, marker.x + width):
-			outer_walls.append(Vector2i(i, marker.y + 1))
-	else:
+	if not border:
 		for i in range(marker.x, marker.x + width + 1):
 			chunk_load_zones.append(Vector2i(i, marker.y))
+	else:
+		for i in range(marker.x, marker.x + width):
+			outer_walls.append(Vector2i(i, marker.y + 1))
 
 func _render_down_edge(border: bool):
-	if border:
-		for i in range(marker.x, marker.x + width):
-			outer_walls.append(Vector2i(i, marker.y + height - 1))
-	else:
+	if not border:
 		for i in range(marker.x, marker.x + width + 1):
 			chunk_load_zones.append(Vector2i(i, marker.y + height))
+	else:
+		for i in range(marker.x, marker.x + width):
+			outer_walls.append(Vector2i(i, marker.y + height - 1))
 
 func _render_left_edge(border: bool):
-	if border:
-		for i in range(marker.y, marker.y + height):
-			outer_walls.append(Vector2i(marker.x + 1, i))
-	else:
+	if not border:
 		for i in range(marker.y, marker.y + height + 1):
 			chunk_load_zones.append(Vector2i(marker.x, i))
+	else:
+		for i in range(marker.y, marker.y + height):
+			outer_walls.append(Vector2i(marker.x + 1, i))
 
 func _render_right_edge(border: bool):
-	if border:
-		for i in range(marker.y, marker.y + height):
-			outer_walls.append(Vector2i(marker.x + width - 1, i ))
-	else:
+	if not border:
 		for i in range(marker.y, marker.y + height + 1):
 			chunk_load_zones.append(Vector2i(marker.x + width, i ))
+	else:
+		for i in range(marker.y, marker.y + height):
+			outer_walls.append(Vector2i(marker.x + width - 1, i ))
 
 #func check_collisions():
 	#Global.players.leader.hitbox.check_overlap(self)
@@ -181,5 +181,6 @@ func _render_right_edge(border: bool):
 
 func _on_detector_hit_chest(coords) -> void:
 	set_cell(coords, treasure_opened_source_id, treasure_opened_atlas_coords)
-	map.chunks[chunk_no].opened_chests.append(coords)
-	map.chunks[chunk_no].treasure_tiles.erase(coords)
+	if not root_node.fixed_layout:
+		map.chunks[chunk_no].opened_chests.append(coords)
+		map.chunks[chunk_no].treasure_tiles.erase(coords)

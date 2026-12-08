@@ -6,7 +6,10 @@
 [node name="CaliburnFloor" unique_id=1510255609 instance=ExtResource("1_pb5bs")]
 town = &"RandomCave1"
 
-[node name="Boss" parent="ObjectsSort/NPCs" parent_id_path=PackedInt32Array(1395145928) index="0" unique_id=845832440]
+[node name="NPCs" parent="ObjectsSort" parent_id_path=PackedInt32Array(1553400495) index="2" unique_id=1395145928]
+position = Vector2(0, 0)
+
+[node name="Boss" parent="ObjectsSort/NPCs" index="0" unique_id=845832440]
 battles = Dictionary[int, Array]({
 1: [ExtResource("2_7x8po")]
 })

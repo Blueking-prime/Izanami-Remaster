@@ -20,8 +20,10 @@ class_name NPC
 
 var frozen: bool = false
 var current_cutscene: JSON
+var fought: bool = false
 
-@onready var root_node: Location = get_tree().current_scene
+@onready var root_node: Location:
+	get(): return get_tree().current_scene
 
 var current_battle: Dictionary [StringName, Variant] = {
 	'enemies': [],
@@ -40,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		collider.global_position = path_follow.global_position
 		sprite.global_position = path_follow.global_position
 
-	if not Global.players.frozen:
+	if is_instance_valid(Global.players) and Global.players.frozen == Party.FREEZE_TYPE.UNFROZEN:
 		frozen = fixed
 
 
@@ -68,24 +70,32 @@ func play_cutscene():
 		if current_cutscene:
 			await Dialogue.show_cutscene(current_cutscene)
 		if current_battle:
-			if extra_battle_flags.has(Checks.state) and not Checks.check_flags(extra_battle_flags[Checks.state]):
-				pass
-			else:
-				start_battle()
+			if extra_battle_flags.has(Checks.state):
+				if not Checks.check_flags(extra_battle_flags[Checks.state]):
+					return
+			elif fought:
+				if not cutscenes.has(Checks.state):
+					hide()
+				return
+			start_battle()
 
 func start_battle():
 	LoadingScreen.show()
+	fought = true
 	var battle: Battle = Global.battle_scene.instantiate()
 	battle.rand_spawn = false
+
+	battle.flags = current_battle.flags
+	battle.enemy_set = current_battle.enemies
+	battle.forced = true
 
 	if root_node is Town:
 		battle.town = root_node
 	elif root_node is Demonitarium:
 		battle.demonitarium = root_node
+	elif root_node is Dungeon:
+		battle.dungeon = root_node
 
-	battle.flags = current_battle.flags
-	battle.enemy_set = current_battle.enemies
-	battle.forced = true
 	root_node.hide()
 	root_node.overlay.disable()
 	root_node.last_played_cutscene = self

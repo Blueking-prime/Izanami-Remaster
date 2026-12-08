@@ -167,7 +167,7 @@ func _marker(length: int) -> Array:
 
 
 func create_noise_map():
-	#noise_map.seed = randi()
+	noise_map.seed = Checks.custom_seed
 	Global.create_dsu_checker(noise_map, height, width, path_noise_cutoff)
 
 	treasure_no = 1 + Global.rand_spread(treasure_spawn_chance, max_treasure_no)

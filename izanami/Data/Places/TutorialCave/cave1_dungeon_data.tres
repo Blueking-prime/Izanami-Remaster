@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://b4f8eh1du5h25"]
 
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_46q5t"]
-[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_7sg1m"]
 [ext_resource type="Resource" uid="uid://bi61yywl817xi" path="res://Data/Places/TutorialCave/enemies_l1.tres" id="2_dn2g5"]
 [ext_resource type="PackedScene" uid="uid://blnwlae28qk8o" path="res://Data/Places/TutorialCave/tutorial_boss_floor.tscn" id="3_vahui"]
 [ext_resource type="Resource" uid="uid://5hfl50bfwwpy" path="res://Data/Gear/t1_gear.tres" id="4_wwwhh"]
 [ext_resource type="Resource" uid="uid://bmy8gjtyfqtv7" path="res://Data/Places/TutorialCave/item_drops_l1.tres" id="5_st4mk"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Dungeon/dungeon_data.gd" id="6_dn2g5"]
 
 [resource]
-script = ExtResource("2_7sg1m")
-no_of_floors = 2
+script = ExtResource("6_dn2g5")
+no_of_floors = 4
 no_of_layouts = 2
 dungeon_title = "Tutorial"
 dungeon_fixed = Array[bool]([false, true])
@@ -19,7 +19,7 @@ dungeon_enemies = Array[ExtResource("1_46q5t")]([ExtResource("2_dn2g5"), null])
 dungeon_item_drops = Array[ExtResource("1_46q5t")]([ExtResource("5_st4mk"), ExtResource("5_st4mk")])
 dungeon_gear_drops = Array[ExtResource("1_46q5t")]([ExtResource("4_wwwhh"), ExtResource("4_wwwhh")])
 dungeon_MAX_ENEMIES = Array[int]([1, 1])
-dungeon_enemy_spawn_chance = Array[float]([0.5, 0.5])
+dungeon_enemy_spawn_chance = Array[float]([0.3, 0.5])
 dungeon_treasure_spawn_chance = Array[float]([0.2, 0.2])
 dungeon_gear_chance = Array[float]([0.5, 0.5])
 metadata/_custom_type_script = "uid://cyp6kf8cfxhxr"

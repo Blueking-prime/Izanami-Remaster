@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DungeonData" format=3 uid="uid://crxh4dolp5qsr"]
 
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_ef423"]
-[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_7qvj7"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Dungeon/dungeon_data.gd" id="2_7qvj7"]
 [ext_resource type="Resource" uid="uid://cbyfrpetfxit3" path="res://Data/Places/Gokuraku/enemies_l1.tres" id="2_ysx3o"]
 [ext_resource type="Resource" uid="uid://dxh7hda1pyccy" path="res://Data/Places/Gokuraku/enemies_l2.tres" id="3_n55ps"]
 [ext_resource type="PackedScene" uid="uid://nkb8ul07e50h" path="res://Data/Places/Gokuraku/south_tower_boss_floor.tscn" id="4_2ptos"]

@@ -18,7 +18,7 @@ func main():
 	if not Checks.dungeon_levels.has(dungeon_data.dungeon_title.to_lower()):
 		Checks.dungeon_levels[dungeon_data.dungeon_title.to_lower()] = 1
 
-	for i in mini(Checks.dungeon_levels[dungeon_data.dungeon_title.to_lower()], dungeon_data.no_of_floors - 1):
+	for i in mini(Checks.dungeon_levels[dungeon_data.dungeon_title.to_lower()], dungeon_data.no_of_floors):
 		choices.append(str(i + 1))
 
 	_floor = await Global.show_text_choice('System', 'Select dungeon floor', choices)

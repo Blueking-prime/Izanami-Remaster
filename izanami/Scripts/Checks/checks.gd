@@ -60,7 +60,7 @@ var completed_quests: Array[GlobalQuests.Quest]
 #region TRACKERS
 var dungeon_levels: Dictionary [StringName, int] = {
 	'test': 2,
-	'prisons': 1,
+	'tutorial': 5,
 }
 
 var defeated_demons: Dictionary[String, Variant] = {'uid://dr3i0j0rl2a7g': null}
@@ -134,4 +134,4 @@ func load_flags(flag_data: Array):
 func load_settings(settings_data: Array):
 	for i in settings_data:
 		settings_flags.set(i.name, i.value)
-	input_map.load_input_map()
+	#input_map.load_input_map()

@@ -84,6 +84,7 @@ func load_scene():
 
 	super.load_scene()
 
+	Global.set_seed(cur_floor * dungeon_name.hash())
 	#print('Post super() ', (start_time - Time.get_ticks_msec()) * -1)
 
 	_load_items()
@@ -152,8 +153,14 @@ func set_boss(enemy: Enemy):
 
 
 ## EXIT LOGIC
-func load_next_floor(_floor: int):
+func load_next_floor(completed: bool):
 	await LoadingScreen.show()
+
+	var _floor: int
+	if completed:
+		_floor = cur_floor + 1
+	else:
+		_floor = cur_floor - 1
 
 	var dungeon: Dungeon
 	var _layout = dungeon_data.get_layout(_floor)
@@ -161,7 +168,7 @@ func load_next_floor(_floor: int):
 		dungeon = dungeon_data.dungeon_fixed_layouts[_layout].instantiate()
 	else:
 		dungeon = Global.dungeon_scene.instantiate()
-	load_dungeon(dungeon, _floor)
+	await load_dungeon(dungeon, _floor)
 	queue_free()
 
 func load_dungeon(dungeon: Dungeon, _floor: int):
@@ -177,18 +184,25 @@ func load_dungeon(dungeon: Dungeon, _floor: int):
 
 func exit_dungeon(completed: bool):
 	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
-	var confirm = await Global.show_confirmation_box("Do you want to leave the Dungeon?")
+	var confirm: bool = await Global.show_confirmation_box("Do you want to leave the floor?")
+
 	if confirm:
+		Global.set_seed()
+		var choices := ['Leave Dungeon']
 		if completed:
-			Checks.dungeon_levels[dungeon_name.to_lower()] = maxi(
-				Checks.dungeon_levels[dungeon_name.to_lower()], cur_floor
+			Checks.dungeon_levels[dungeon_name.to_lower()] = mini(
+					maxi(Checks.dungeon_levels[dungeon_name.to_lower()], cur_floor + 2
+				), dungeon_data.no_of_floors
 			)
-		var choices = ['Leave Dungeon']
-		for i in mini(Checks.dungeon_levels[dungeon_name.to_lower()], dungeon_data.no_of_floors - 1):
-			choices.append(str(i + 1))
-		var _floor: int = await Global.show_text_choice('System', 'Go to floor', choices)
-		if _floor > 0:
-			load_next_floor(_floor - 1)
+			if cur_floor < Checks.dungeon_levels[dungeon_name.to_lower()] - 1:
+				choices.append('Next floor')
+		else:
+			if cur_floor > 0:
+				choices.append('Previous floor')
+
+		var _floor: int = await Global.show_text_choice('System', 'Go to: ', choices)
+		if _floor:
+			load_next_floor(completed)
 		else:
 			player.light.enabled = false
 			Global.warp(self, Global.town_scenes[town])
@@ -243,9 +257,7 @@ func initiate_battle(forced: bool):
 	battle.enemy_level = enemy_level
 	battle.forced = forced
 	#player.in_battle = true
-	background.hide()
-	objectsort.hide()
-	canvas_layer.hide()
+	hide()
 	# Slight delay to allow game finich cleaning up resources after previous battle
 	#await get_tree().create_timer(1).timeout
 	call_deferred("add_sibling", battle)
@@ -285,9 +297,7 @@ func _on_detector_hit_border(chunk):
 	wall_chunks.update_player_chunk(chunk)
 
 func reset_from_battle():
-	background.show()
 	super.reset_from_battle()
-	objectsort.show()
 	enemy_display.update_display()
 	ability_flags()
 	unfreeze_enemies()

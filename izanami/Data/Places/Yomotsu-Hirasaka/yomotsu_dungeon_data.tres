@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b17sy7t5x0ufu" path="res://addons/godot_resource_groups/resource_group.gd" id="1_4n6og"]
 [ext_resource type="PackedScene" uid="uid://b3mnq6om7euyp" path="res://Data/Places/Yomotsu-Hirasaka/yomotsu_boss_floor.tscn" id="2_4qs2w"]
-[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Town/dungeon_data.gd" id="2_5jvka"]
+[ext_resource type="Script" uid="uid://cyp6kf8cfxhxr" path="res://Models/Scenes/Dungeon/dungeon_data.gd" id="2_5jvka"]
 
 [resource]
 script = ExtResource("2_5jvka")
