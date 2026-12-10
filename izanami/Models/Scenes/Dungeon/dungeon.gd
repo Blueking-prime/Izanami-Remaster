@@ -121,6 +121,7 @@ func connect_signals():
 	player.detector.hit_exit.connect(_on_detector_hit_exit)
 	player.detector.left_entrance.connect(_on_detector_left_entrance)
 	player.detector.left_chunk_border.connect(_on_detector_hit_border)
+	player.player_moved.connect(_enable_border_collision)
 
 func disconnect_signals():
 	super.disconnect_signals()
@@ -293,8 +294,14 @@ func _on_detector_hit_enemy(body: Enemy) -> void:
 		initiate_battle(false)
 	if is_instance_valid(body):	body.queue_free()
 
-func _on_detector_hit_border(chunk):
-	wall_chunks.update_player_chunk(chunk)
+func _on_detector_hit_border(coords):
+	await wall_chunks.update_player_chunk(coords)
+
+func _enable_border_collision():
+	if not player.detector.left_chunk_border.is_connected(_on_detector_hit_border):
+		print('Connect border')
+		player.detector.left_chunk_border.connect(_on_detector_hit_border)
+
 
 func reset_from_battle():
 	super.reset_from_battle()

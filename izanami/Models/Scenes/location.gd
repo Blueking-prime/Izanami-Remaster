@@ -37,7 +37,7 @@ func _ready() -> void:
 	#if get_tree().current_scene == self: connect_signals()
 
 func load_scene():
-	if not Global.players:
+	if not is_instance_valid(Global.players):
 		Global.players = test_players
 		test_players = null
 	else:
@@ -64,7 +64,6 @@ func load_scene():
 
 	connect_signals()
 
-	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 
 func _check_building(_node: Variant):
 	overlay.disable()

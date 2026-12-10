@@ -44,7 +44,6 @@ func reset_from_battle():
 	super.reset_from_battle()
 	show()
 	await LoadingScreen.hide()
-	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 
 
 func handle_out_of_bounds():

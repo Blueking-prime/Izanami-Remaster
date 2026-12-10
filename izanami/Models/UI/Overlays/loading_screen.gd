@@ -14,7 +14,7 @@ func show():
 func hide():
 	if not canvas_layer.visible: return
 
-	if is_instance_valid(Global.players): Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	animation_player.play("fade_out")
 	await animation_player.animation_finished
 	canvas_layer.hide()
+	if is_instance_valid(Global.players): Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)

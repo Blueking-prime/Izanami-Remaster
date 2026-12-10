@@ -45,8 +45,13 @@ const SP_RESTORE_FRACTION: float = 0.05
 @export var classname: StringName
 @export var lock: bool = false
 
+signal player_moved
 ## STATES
-var freeze_movement: bool = false
+var freeze_movement: bool = false:
+	set(arg):
+		freeze_movement = arg
+		if arg:
+			velocity = Vector2.ZERO
 
 func load_character():
 	ally = 1
@@ -79,7 +84,7 @@ func _physics_process(delta: float) -> void:
 		if direction.length():
 			direction = direction.normalized()
 			velocity = direction * speed * delta * 1000
-			moved.emit()
+			player_moved.emit()
 		else:
 			velocity.x = move_toward(velocity.x, 0, speed)
 			velocity.y = move_toward(velocity.y, 0, speed)

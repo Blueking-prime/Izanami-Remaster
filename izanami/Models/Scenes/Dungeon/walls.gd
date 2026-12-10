@@ -132,8 +132,10 @@ func render_outer_walls():
 	_render_left_edge(chunk_type & DungeonMap.LEFT)
 	_render_right_edge(chunk_type & DungeonMap.RIGHT)
 
-	if not chunk_load_zones.is_empty():
-		for i in chunk_load_zones: set_cell(i, chunk_loader_source_id, chunk_loader_atlas_coords)
+	if get_parent() is WallChunkLoader and get_parent().current_chunk == self and not chunk_load_zones.is_empty():
+		for i in chunk_load_zones:
+			if i not in walls:
+				set_cell(i, chunk_loader_source_id, chunk_loader_atlas_coords)
 
 	if not outer_walls.is_empty():
 		set_cells_terrain_connect(outer_walls, wall_terrain_set, wall_terrain, false)

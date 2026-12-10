@@ -37,7 +37,4 @@ func _track_player():
 		position = Global.players.leader.global_position
 
 func move_camera(coords: Vector2i):
-	while tilemap_position != coords:
-		tilemap_position = Vector2(tilemap_position).move_toward(coords, fised_move_speed)
-		#await get_tree().create_timer(0.1).timeout
-	return 0
+	tilemap_position = coords

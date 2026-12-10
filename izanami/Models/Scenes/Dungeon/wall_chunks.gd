@@ -23,6 +23,11 @@ var current_chunk: DungeonChunk:
 	get(): return root_node.tilemap
 	set(arg): root_node.tilemap = arg
 
+var chunk_aspect_ratio_angle: float = 30:
+	get(): return rad_to_deg(atan(float(root_node.height) / root_node.width))
+
+const CHUNK_PUSH_DISTANCE: int = -2
+
 func load_chunks(new_map: bool):
 	chunk_tiles.resize(5)
 
@@ -54,7 +59,7 @@ func load_chunks(new_map: bool):
 
 	root_node.camera.tilemap_position = current_chunk.rect.get_center()
 	root_node.background.show_loaded_background.call_deferred()
-
+	current_chunk.render_outer_walls.call_deferred()
 
 func load_new_chunk(pos: int, index: int) -> DungeonChunk:
 	if is_instance_valid(chunk_tiles[pos]): return
@@ -73,82 +78,65 @@ func load_new_chunk(pos: int, index: int) -> DungeonChunk:
 func unload_chunk(chunk: DungeonChunk):
 	if is_instance_valid(chunk): chunk.queue_free()
 
-func update_player_chunk(chunk: DungeonChunk):
-	if current_chunk == chunk: return
-	if not is_instance_valid(chunk): return
+func update_player_chunk(coords: Vector2i):
 	if switching: return
-
 	switching = true
 
-	# Keep player from loitering on border
-	Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	root_node.player.detector.left_chunk_border.disconnect(root_node._on_detector_hit_border)
+	await LoadingScreen.show()
 
-	var direction := _get_chunk_direction(chunk)
-	var target_point: Vector2i = chunk.rect.get_center()
-	if direction % 2:
-		target_point.x = root_node.player.tilemap_position.x
-	else:
-		target_point.y = root_node.player.tilemap_position.y
+	var direction: DIRECTION = _get_direction(coords)
+	print(DIRECTION.find_key(direction))
+	var new_chunk: DungeonChunk = chunk_tiles[direction]
+	# Keep player from loitering on border
+	Global.push_back_player(new_chunk.rect.get_center(), CHUNK_PUSH_DISTANCE , true, false)
 
-	Global.push_back_player(target_point, - 2 , true, false)
-
-	# Check if player in target chunk
-	if not confirm_player_location(chunk):
-		root_node.player.detector.left_chunk_border.connect(root_node._on_detector_hit_border)
-		Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
-		switching = false
-		return
-	root_node.animation_player.play("leave_chunk")
-	await root_node.animation_player.animation_finished
 
 	for i in chunk_tiles:
-		if i != current_chunk and i != chunk:
+		if i != current_chunk and i != new_chunk:
 			unload_chunk(i)
+	await get_tree().process_frame
 
 	chunk_tiles.fill(null)
 	# Set central node
-	chunk_tiles[DIRECTION.CENTER] = chunk
+	chunk_tiles[DIRECTION.CENTER] = new_chunk
 	# Gets reverse direction
 	chunk_tiles[_get_reverse_direction(direction)] = current_chunk
-	current_chunk = chunk
+	current_chunk = new_chunk
 
 	root_node.camera.move_camera(current_chunk.rect.get_center())
 
-	for i in 10:
-		await get_tree().process_frame
+	await load_chunks(false)
+	await LoadingScreen.hide()
 
-	root_node.player.detector.left_chunk_border.connect(root_node._on_detector_hit_border)
-	Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 	switching = false
-	root_node.animation_player.play("enter_chunk")
-
-	load_chunks(false)
 
 
-func _get_chunk_direction(chunk: DungeonChunk) -> int:
-	var angle := Vector2(current_chunk.rect.get_center()).angle_to_point(chunk.rect.get_center())
-	var direction = 0
-	angle = rad_to_deg(angle) + 45 # Rotate to align quadrants with cardinal directions
-	if angle < 0: angle += 360 # Convert negative angles
+func _get_direction(coords: Vector2i) -> DIRECTION:
+	var angle = Vector2(current_chunk.rect.get_center()).angle_to_point(coords)
+	var direction: DIRECTION
+	# Rotate coord system to line up corner with 0
+	angle = rad_to_deg(angle) + chunk_aspect_ratio_angle
+	if angle < 0: angle += 360 # Convert to 360 degree
 
-	if angle < 90:
+	print(chunk_aspect_ratio_angle)
+	if angle < chunk_aspect_ratio_angle * 2:
 		direction = DIRECTION.RIGHT
 	elif angle < 180:
 		direction = DIRECTION.DOWN
-	elif angle < 270:
+	elif angle < 180 + chunk_aspect_ratio_angle * 2:
 		direction = DIRECTION.LEFT
 	else:
 		direction = DIRECTION.UP
 
 	return direction
 
-func _get_reverse_direction(direction: int) -> int:
-	return (direction + 2) % 4
+func _get_reverse_direction(direction: DIRECTION) -> DIRECTION:
+	return (direction + 2) % 4 as DIRECTION
 
 
-func confirm_player_location(chunk: DungeonChunk) -> bool:
-	if chunk.rect.has_point(root_node.player.tilemap_position):
+func confirm_player_location() -> bool:
+	if current_chunk.rect.has_point(root_node.player.tilemap_position):
 		return true
 	else:
 		return false
