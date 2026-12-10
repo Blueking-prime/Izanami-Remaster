@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://6hw0pek0fysd" path="res://Models/Scenes/Dungeon/dungeon_enemy_display.gd" id="11_co7ba"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_f2ske"]
-frequency = 0.02
+frequency = 0.05
 
 [sub_resource type="Animation" id="Animation_l2ewl"]
 length = 0.001
@@ -127,7 +127,6 @@ limit_navigation = false
 [node name="Map" type="Node" parent="." index="3" unique_id=542672646]
 script = ExtResource("3_kk8fo")
 noise_map = SubResource("FastNoiseLite_f2ske")
-path_noise_cutoff = 0.2
 
 [node name="Background" parent="." index="4" unique_id=1757614582 node_paths=PackedStringArray("map", "chunk_handler")]
 map = NodePath("../Map")

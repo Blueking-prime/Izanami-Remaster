@@ -82,7 +82,6 @@ func _physics_process(delta: float) -> void:
 
 
 		if direction.length():
-			direction = direction.normalized()
 			velocity = direction * speed * delta * 1000
 			player_moved.emit()
 		else:

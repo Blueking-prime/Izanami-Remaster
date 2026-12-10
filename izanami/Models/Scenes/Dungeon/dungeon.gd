@@ -299,7 +299,6 @@ func _on_detector_hit_border(coords):
 
 func _enable_border_collision():
 	if not player.detector.left_chunk_border.is_connected(_on_detector_hit_border):
-		print('Connect border')
 		player.detector.left_chunk_border.connect(_on_detector_hit_border)
 
 

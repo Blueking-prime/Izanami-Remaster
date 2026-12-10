@@ -2,6 +2,35 @@ extends Node
 
 class_name GlobalSceneLoader
 
+# Player movement variables
+var pushing_player: bool = false
+var dest_position: Vector2
+var player: Player
+var last_postion: Vector2
+var counter: int = 0
+const PUSH_SPEED: int = 2000
+const COUNT_MAX: int = 5
+
+func _physics_process(delta: float) -> void:
+	if pushing_player and is_instance_valid(player):
+		if player.global_position == dest_position:
+			pushing_player = false
+			return
+		if (player.global_position - last_postion).length() < 1:
+			counter += 1
+			# Make sure dest can actually be reached after 5 frames
+			if counter > COUNT_MAX:
+				pushing_player = false
+				counter = 0
+				last_postion = Vector2.ZERO
+				return
+
+		last_postion = player.global_position
+		player.velocity = (dest_position - player.global_position) * delta * PUSH_SPEED
+		player.get_real_velocity()
+		player.move_and_slide()
+
+
 func warp(source: Location, destination_scene: PackedScene):
 	await LoadingScreen.show()
 
@@ -56,7 +85,6 @@ func load_main_menu():
 	await LoadingScreen.hide()
 
 
-
 func move_node_to_other_node(node: Node, parent: Node, other_node: Node, after: int = false):
 	if (other_node.get_parent() != parent) or (node.get_parent() != parent):
 		print('Parent node not match')
@@ -97,9 +125,9 @@ func load_packed_scene(_name: String, type: StringName) -> Node2D:
 	else:
 		return
 
+
 func push_back_player(centre: Vector2, distance: int, tilemap: bool = false, _warp: bool = true):
-	var push_velocity_multiplier: int = 10
-	var player: Player = Global.players.leader
+	player = Global.players.leader
 	var direction: Vector2
 
 	if tilemap:
@@ -112,9 +140,8 @@ func push_back_player(centre: Vector2, distance: int, tilemap: bool = false, _wa
 		if tilemap: player.tilemap_position += Vector2i(direction.round()) * distance
 		else: player.global_position += direction * distance
 	else:
-		player.velocity = direction * push_velocity_multiplier * distance
-		player.get_real_velocity()
-		player.move_and_slide()
+		dest_position = player.global_position + (direction * distance)
+		pushing_player = true
 
 func spawn_player(player_name: String) -> Player:
 	var index = get_parent().all_players.find_custom(func (x): return x.containsn(player_name))

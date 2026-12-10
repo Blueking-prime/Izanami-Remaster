@@ -22,8 +22,8 @@ var player: Player:
 @export var entrance_source_id: int
 @export var exit_atlas_coords: Vector2i
 @export var exit_source_id: int
-@export var chunk_loader_atlas_coords: Vector2i
-@export var chunk_loader_source_id: int
+@export var chunk_loader_terrain_set: int
+@export var chunk_loader_terrain: int
 @export var wall_terrain_set: int
 @export var wall_terrain: int
 @export var empty_tile_terrain_set: int
@@ -74,8 +74,8 @@ func render_objects():
 
 		render_empty()
 		render_treasure_chests()
+		await render_inner_walls()
 		render_outer_walls()
-		render_inner_walls()
 
 		place_enemies()
 	root_node.freeze_enemies()
@@ -124,7 +124,20 @@ func render_empty():
 	set_cells_terrain_connect(empty_tiles, empty_tile_terrain_set, empty_tile_terrain, false)
 
 func render_inner_walls():
+	for i in walls.duplicate():
+		_filter_narrow_walls(i)
+
 	set_cells_terrain_connect(walls, wall_terrain_set, wall_terrain, false)
+
+func _filter_narrow_walls(coord: Vector2i):
+	var count: int = 0
+	if coord + Vector2i.LEFT in walls or coord + Vector2i.RIGHT in walls:
+		count += 1
+	if coord + Vector2i.UP in walls or coord + Vector2i.DOWN in walls:
+		count += 1
+
+	if count < 2:
+		walls.erase(coord)
 
 func render_outer_walls():
 	_render_up_edge(chunk_type & DungeonMap.UP)
@@ -132,18 +145,14 @@ func render_outer_walls():
 	_render_left_edge(chunk_type & DungeonMap.LEFT)
 	_render_right_edge(chunk_type & DungeonMap.RIGHT)
 
-	if get_parent() is WallChunkLoader and get_parent().current_chunk == self and not chunk_load_zones.is_empty():
-		for i in chunk_load_zones:
-			if i not in walls:
-				set_cell(i, chunk_loader_source_id, chunk_loader_atlas_coords)
-
 	if not outer_walls.is_empty():
 		set_cells_terrain_connect(outer_walls, wall_terrain_set, wall_terrain, false)
 
 func _render_up_edge(border: bool):
 	if not border:
 		for i in range(marker.x, marker.x + width + 1):
-			chunk_load_zones.append(Vector2i(i, marker.y))
+			var coord := Vector2i(i, marker.y)
+			if not _next_to_wall(coord, DungeonMap.UP): chunk_load_zones.append(coord)
 	else:
 		for i in range(marker.x, marker.x + width):
 			outer_walls.append(Vector2i(i, marker.y + 1))
@@ -151,7 +160,8 @@ func _render_up_edge(border: bool):
 func _render_down_edge(border: bool):
 	if not border:
 		for i in range(marker.x, marker.x + width + 1):
-			chunk_load_zones.append(Vector2i(i, marker.y + height))
+			var coord := Vector2i(i, marker.y + height)
+			if not _next_to_wall(coord, DungeonMap.DOWN): chunk_load_zones.append(coord)
 	else:
 		for i in range(marker.x, marker.x + width):
 			outer_walls.append(Vector2i(i, marker.y + height - 1))
@@ -159,7 +169,8 @@ func _render_down_edge(border: bool):
 func _render_left_edge(border: bool):
 	if not border:
 		for i in range(marker.y, marker.y + height + 1):
-			chunk_load_zones.append(Vector2i(marker.x, i))
+			var coord := Vector2i(marker.x, i)
+			if not _next_to_wall(coord, DungeonMap.LEFT): chunk_load_zones.append(coord)
 	else:
 		for i in range(marker.y, marker.y + height):
 			outer_walls.append(Vector2i(marker.x + 1, i))
@@ -167,7 +178,8 @@ func _render_left_edge(border: bool):
 func _render_right_edge(border: bool):
 	if not border:
 		for i in range(marker.y, marker.y + height + 1):
-			chunk_load_zones.append(Vector2i(marker.x + width, i ))
+			var coord := Vector2i(marker.x + width, i )
+			if not _next_to_wall(coord, DungeonMap.RIGHT): chunk_load_zones.append(coord)
 	else:
 		for i in range(marker.y, marker.y + height):
 			outer_walls.append(Vector2i(marker.x + width - 1, i ))
@@ -179,6 +191,23 @@ func _render_right_edge(border: bool):
 #
 #func center() -> Vector2:
 	#return root_node.center()
+
+func _next_to_wall(coord: Vector2i, direction: int) -> bool:
+	if coord in walls: return true
+	match direction:
+		DungeonMap.UP:		if coord + Vector2i.UP in walls:	return true
+		DungeonMap.LEFT:	if coord + Vector2i.LEFT in walls:	return true
+		DungeonMap.RIGHT:	if coord + Vector2i.RIGHT in walls:	return true
+		DungeonMap.DOWN:	if coord + Vector2i.DOWN in walls:	return true
+	return false
+
+
+func enable_chunk_borders():
+	set_cells_terrain_connect(chunk_load_zones, chunk_loader_terrain_set, chunk_loader_terrain)
+
+func disable_chunk_borders():
+	for i in chunk_load_zones:
+		erase_cell(i)
 
 
 func _on_detector_hit_chest(coords) -> void:

@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://c50pucj5u271f" path="res://Models/Scenes/Dungeon/dungeon_og_tileset.tres" id="1_fkjy7"]
 [ext_resource type="Script" uid="uid://bjud3qpdsk12e" path="res://Models/Scenes/Dungeon/walls.gd" id="2_d28i2"]
 
-[node name="Walls" type="TileMapLayer"]
+[node name="Walls" type="TileMapLayer" unique_id=1793499304]
 tile_set = ExtResource("1_fkjy7")
 physics_quadrant_size = 1
 script = ExtResource("2_d28i2")
@@ -13,8 +13,8 @@ treasure_opened_atlas_coords = Vector2i(2, 5)
 treasure_opened_source_id = 2
 entrance_atlas_coords = Vector2i(2, 2)
 exit_atlas_coords = Vector2i(3, 2)
-chunk_loader_atlas_coords = Vector2i(10, 1)
-chunk_loader_source_id = 4
+chunk_loader_terrain_set = 2
+chunk_loader_terrain = 3
 wall_terrain_set = 2
 empty_tile_terrain_set = 2
 empty_tile_terrain = 2

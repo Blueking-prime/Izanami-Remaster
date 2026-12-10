@@ -17,16 +17,13 @@ var switching: bool = false:
 			Global.players.freeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
 		else:
 			Global.players.unfreeze(Party.FREEZE_TYPE.SCENE_TRANSITION)
-
 var chunk_tiles: Array = []
 var current_chunk: DungeonChunk:
 	get(): return root_node.tilemap
 	set(arg): root_node.tilemap = arg
-
 var chunk_aspect_ratio_angle: float = 30:
 	get(): return rad_to_deg(atan(float(root_node.height) / root_node.width))
-
-const CHUNK_PUSH_DISTANCE: int = -2
+const CHUNK_PUSH_DISTANCE: int = -3
 
 func load_chunks(new_map: bool):
 	chunk_tiles.resize(5)
@@ -36,6 +33,7 @@ func load_chunks(new_map: bool):
 		while map.chunks[index].start.is_empty():
 			index += 1
 		current_chunk = load_new_chunk(DIRECTION.CENTER, index)
+		current_chunk.enable_chunk_borders()
 		root_node.player.tilemap_position = current_chunk.entrance.clamp(
 			Vector2i(2, 2), Vector2i(map.width - 2, map.height -2)
 		)
@@ -59,7 +57,6 @@ func load_chunks(new_map: bool):
 
 	root_node.camera.tilemap_position = current_chunk.rect.get_center()
 	root_node.background.show_loaded_background.call_deferred()
-	current_chunk.render_outer_walls.call_deferred()
 
 func load_new_chunk(pos: int, index: int) -> DungeonChunk:
 	if is_instance_valid(chunk_tiles[pos]): return
@@ -74,7 +71,6 @@ func load_new_chunk(pos: int, index: int) -> DungeonChunk:
 
 	return chunk
 
-
 func unload_chunk(chunk: DungeonChunk):
 	if is_instance_valid(chunk): chunk.queue_free()
 
@@ -84,9 +80,8 @@ func update_player_chunk(coords: Vector2i):
 
 	root_node.player.detector.left_chunk_border.disconnect(root_node._on_detector_hit_border)
 	await LoadingScreen.show()
-
+	current_chunk.disable_chunk_borders()
 	var direction: DIRECTION = _get_direction(coords)
-	print(DIRECTION.find_key(direction))
 	var new_chunk: DungeonChunk = chunk_tiles[direction]
 	# Keep player from loitering on border
 	Global.push_back_player(new_chunk.rect.get_center(), CHUNK_PUSH_DISTANCE , true, false)
@@ -105,7 +100,7 @@ func update_player_chunk(coords: Vector2i):
 	current_chunk = new_chunk
 
 	root_node.camera.move_camera(current_chunk.rect.get_center())
-
+	current_chunk.enable_chunk_borders()
 	await load_chunks(false)
 	await LoadingScreen.hide()
 
@@ -119,7 +114,6 @@ func _get_direction(coords: Vector2i) -> DIRECTION:
 	angle = rad_to_deg(angle) + chunk_aspect_ratio_angle
 	if angle < 0: angle += 360 # Convert to 360 degree
 
-	print(chunk_aspect_ratio_angle)
 	if angle < chunk_aspect_ratio_angle * 2:
 		direction = DIRECTION.RIGHT
 	elif angle < 180:
