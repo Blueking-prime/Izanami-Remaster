@@ -33,7 +33,7 @@ func load_chunks(new_map: bool):
 		while map.chunks[index].start.is_empty():
 			index += 1
 		current_chunk = load_new_chunk(DIRECTION.CENTER, index)
-		current_chunk.enable_chunk_borders()
+		current_chunk.set_active_chunk()
 		root_node.player.tilemap_position = current_chunk.entrance.clamp(
 			Vector2i(2, 2), Vector2i(map.width - 2, map.height -2)
 		)
@@ -80,7 +80,7 @@ func update_player_chunk(coords: Vector2i):
 
 	root_node.player.detector.left_chunk_border.disconnect(root_node._on_detector_hit_border)
 	await LoadingScreen.show()
-	current_chunk.disable_chunk_borders()
+	current_chunk.unset_active_chunk()
 	var direction: DIRECTION = _get_direction(coords)
 	var new_chunk: DungeonChunk = chunk_tiles[direction]
 	# Keep player from loitering on border
@@ -100,7 +100,7 @@ func update_player_chunk(coords: Vector2i):
 	current_chunk = new_chunk
 
 	root_node.camera.move_camera(current_chunk.rect.get_center())
-	current_chunk.enable_chunk_borders()
+	current_chunk.set_active_chunk()
 	await load_chunks(false)
 	await LoadingScreen.hide()
 

@@ -12,8 +12,8 @@ class_name LocationBackground
 @export var height: int
 
 var chunks: Dictionary = {}
-var all_tiles: Array[Vector2i] = []
-var current_tiles: Array[Vector2i] = []
+var all_tiles: Dictionary[Vector2i, DungeonMap.TILE_TYPES] = {}
+var current_tiles: Dictionary[Vector2i, DungeonMap.TILE_TYPES] = {}
 
 func draw_background():
 	clear()
@@ -34,25 +34,25 @@ func draw_background():
 		sectionalise_background()
 
 func _create_set_of_tiles():
-	all_tiles = []
+	all_tiles = {}
 	for y in range(-1, height + 2):
 		for x in range(-1, width + 2):
-			all_tiles.append(Vector2i(x, y))
+			all_tiles[Vector2i(x, y)] = DungeonMap.TILE_TYPES.EMPTY
 
-func _render_background(tiles: Array):
+func _render_background(tiles: Dictionary):
 	clear()
-	set_cells_terrain_connect(tiles, terrain_set, terrain_id)
+	set_cells_terrain_connect(tiles.keys(), terrain_set, terrain_id)
 
 func sectionalise_background():
 	var chunk_no := 0
 	for i in map.markers:
-		chunks[chunk_no] = map.get_tiles_in_chunk(i, all_tiles)
+		chunks[chunk_no] = map.get_tiles_in_chunk(i, all_tiles, DungeonMap.TILE_TYPES.EMPTY)
 		chunk_no += 1
 
 func show_loaded_background():
-	current_tiles = []
+	current_tiles = {}
 	for i in chunk_handler.chunk_tiles:
-		if i is DungeonChunk: current_tiles.append_array(chunks[i.chunk_no])
+		if i is DungeonChunk: current_tiles.merge(chunks[i.chunk_no])
 
 	_render_background(current_tiles)
 

@@ -3,6 +3,7 @@ extends Camera2D
 class_name Map
 
 @export var scene: Node
+@export var mini_map: PanelContainer
 
 @export var map_zoom_factor: float = 0.8
 
@@ -26,20 +27,26 @@ func setup_map():
 		position = scene.center()
 
 func show_map():
-	Global.players.freeze(Party.FREEZE_TYPE.MENU)
-	enabled = true
-	make_current()
+	if is_instance_valid(mini_map):
+		mini_map.show()
+	else:
+		Global.players.freeze(Party.FREEZE_TYPE.MENU)
+		enabled = true
+		make_current()
 
-	for i in scene.canvas_layer.get_children():
-		if i.visible:
-			hidden_nodes.append(i)
-			i.hide()
+		for i in scene.canvas_layer.get_children():
+			if i.visible:
+				hidden_nodes.append(i)
+				i.hide()
 
 
 func hide_map():
-	Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
-	enabled = false
+	if is_instance_valid(mini_map):
+		mini_map.hide()
+	else:
+		Global.players.unfreeze(Party.FREEZE_TYPE.MENU)
+		enabled = false
 
-	for i in hidden_nodes:
-		i.show()
-	hidden_nodes.clear()
+		for i in hidden_nodes:
+			i.show()
+		hidden_nodes.clear()

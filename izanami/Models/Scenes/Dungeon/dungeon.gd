@@ -16,6 +16,7 @@ var dungeon_sample = [
 @export var animation_player: AnimationPlayer
 
 #@export var navigation_region: NavigationRegion2D
+@export var map_display: DungeonMapDisplay
 @export var enemy_display: DungeonEnemyDisplay
 @export var floor_indicator: Label
 
@@ -42,7 +43,14 @@ var dungeon_name: String = 'test':
 	get(): return dungeon_data.dungeon_title
 var fixed_layout: bool = false:
 	get(): return dungeon_data.dungeon_fixed[layout]
-
+var show_end_early: bool = false
+var opened_chests: Dictionary[Vector2i, DungeonMap.TILE_TYPES]:
+	get():
+		var _typed_dict: Dictionary[Vector2i, DungeonMap.TILE_TYPES] = {}
+		if not Checks.dungeon_opened_chests.has(dungeon_name.to_lower()):
+			Checks.dungeon_opened_chests[dungeon_name.to_lower()] = _typed_dict
+		_typed_dict.assign(Checks.dungeon_opened_chests[dungeon_name.to_lower()])
+		return _typed_dict
 ## DROPS
 var item_drop_group: ResourceGroup:
 	get(): return dungeon_data.dungeon_item_drops[layout]
@@ -76,6 +84,8 @@ func ability_flags():
 	super.ability_flags()
 	if Checks.check_flags(['enemy_display_ability']):
 		enemy_display.show()
+	if Checks.check_flags(['reveal_end_ability']):
+		show_end_early = true
 
 func load_scene():
 	#var start_time = Time.get_ticks_msec()
@@ -122,6 +132,7 @@ func connect_signals():
 	player.detector.left_entrance.connect(_on_detector_left_entrance)
 	player.detector.left_chunk_border.connect(_on_detector_hit_border)
 	player.player_moved.connect(_enable_border_collision)
+	player.moved.connect(_update_minimap)
 
 func disconnect_signals():
 	super.disconnect_signals()
@@ -130,6 +141,8 @@ func disconnect_signals():
 	player.detector.hit_exit.disconnect(_on_detector_hit_exit)
 	player.detector.hit_entrance.disconnect(_on_detector_hit_entrance)
 	player.detector.left_chunk_border.disconnect(_on_detector_hit_border)
+	player.player_moved.disconnect(_enable_border_collision)
+	player.moved.disconnect(_update_minimap)
 
 func handle_out_of_bounds():
 	Global.players.leader.tilemap_position = wall_chunks.current_chunk.rect.get_center()
@@ -243,6 +256,7 @@ func collect_treasure():
 	Global.display_in_quick_info_panel("You got %s!" % [drop.name])
 
 func _on_detector_hit_chest(_coords) -> void:
+	Checks.dungeon_opened_chests[dungeon_name.to_lower()][_coords] = DungeonMap.TILE_TYPES.TREASURE
 	collect_treasure()
 
 
@@ -301,6 +315,9 @@ func _enable_border_collision():
 	if not player.detector.left_chunk_border.is_connected(_on_detector_hit_border):
 		player.detector.left_chunk_border.connect(_on_detector_hit_border)
 
+
+func _update_minimap():
+	map_display.update_player_indicator(player.tilemap_position)
 
 func reset_from_battle():
 	super.reset_from_battle()

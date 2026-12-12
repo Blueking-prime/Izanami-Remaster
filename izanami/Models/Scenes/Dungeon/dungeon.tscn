@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d4fsdqxn6alxo" path="res://Models/Scenes/location.tscn" id="1_pweoc"]
 [ext_resource type="Script" uid="uid://bec8jnwutx78b" path="res://Models/Scenes/Dungeon/dungeon.gd" id="2_g8y5j"]
 [ext_resource type="Script" uid="uid://cl1xfi8potiq4" path="res://Models/Scenes/Dungeon/dungeon_map.gd" id="3_kk8fo"]
+[ext_resource type="Script" uid="uid://b7nq4omuss7n0" path="res://Models/Scenes/Dungeon/map_display.gd" id="7_ng7fm"]
 [ext_resource type="Script" uid="uid://b75f6fmdm2y1x" path="res://Models/Scenes/Dungeon/wall_chunks.gd" id="7_yj5q6"]
 [ext_resource type="PackedScene" uid="uid://vssfk8x0qnt2" path="res://Models/Scenes/Dungeon/Chunk.tscn" id="8_yjhow"]
 [ext_resource type="Script" uid="uid://6hw0pek0fysd" path="res://Models/Scenes/Dungeon/dungeon_enemy_display.gd" id="11_co7ba"]
@@ -100,11 +101,12 @@ _data = {
 &"leave_chunk": SubResource("Animation_gtkgy")
 }
 
-[node name="Dungeon" unique_id=1510255609 node_paths=PackedStringArray("map", "wall_chunks", "animation_player", "enemy_display", "floor_indicator") instance=ExtResource("1_pweoc")]
+[node name="Dungeon" unique_id=1510255609 node_paths=PackedStringArray("map", "wall_chunks", "animation_player", "map_display", "enemy_display", "floor_indicator") instance=ExtResource("1_pweoc")]
 script = ExtResource("2_g8y5j")
 map = NodePath("Map")
 wall_chunks = NodePath("ObjectsSort/WallChunks")
 animation_player = NodePath("AnimationPlayer")
+map_display = NodePath("CanvasLayer/MiniMap/TextureRect")
 enemy_display = NodePath("CanvasLayer/EnemyDisplay")
 floor_indicator = NodePath("CanvasLayer/FloorIndicator/Label")
 width = 46
@@ -120,6 +122,9 @@ max_treasure_no = 5
 
 [node name="PlayerCam" parent="." index="0" unique_id=671880362]
 fixed = true
+
+[node name="MapCam" parent="." index="1" unique_id=593482673 node_paths=PackedStringArray("mini_map")]
+mini_map = NodePath("../CanvasLayer/MiniMap")
 
 [node name="FreeCam" parent="." index="2" unique_id=2099917493]
 limit_navigation = false
@@ -157,7 +162,6 @@ offset_right = 8.0
 offset_bottom = 8.0
 
 [node name="EnemyDisplay" type="PanelContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(688247954) index="3" unique_id=285730089 node_paths=PackedStringArray("container")]
-visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -208,6 +212,21 @@ grow_vertical = 0
 [node name="Label" type="Label" parent="CanvasLayer/FloorIndicator" index="0" unique_id=85156636]
 layout_mode = 2
 text = "Floor 1"
+
+[node name="MiniMap" type="PanelContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(688247954) index="6" unique_id=1542977785]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 61.0
+offset_top = -49.0
+offset_right = 104.0
+offset_bottom = -8.0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MiniMap" index="0" unique_id=106804198]
+layout_mode = 2
+script = ExtResource("7_ng7fm")
+pixel_scale = 2
 
 [editable path="CanvasLayer/Overlays/Save"]
 [editable path="CanvasLayer/Overlays/Save/VBoxContainer/SaveMenu"]

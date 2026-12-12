@@ -62,6 +62,10 @@ var dungeon_levels: Dictionary [StringName, int] = {
 	'test': 2,
 	'tutorial': 5,
 }
+var dungeon_opened_chests: Dictionary [StringName, Dictionary] = {
+	'tutorial': {},
+}
+var dungeon_map_data: Dictionary [StringName, Dictionary] = {}
 
 var defeated_demons: Dictionary[String, Variant] = {'uid://dr3i0j0rl2a7g': null}
 #endregion

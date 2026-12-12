@@ -21,6 +21,12 @@ var completed_quests: Array[GlobalQuests.Quest]:
 var dungeon_levels: Dictionary[StringName, int]:
 	get(): return get_parent().dungeon_levels
 	set(value): get_parent().dungeon_levels = value
+var dungeon_opened_chests: Dictionary [StringName, Dictionary]:
+	get(): return get_parent().dungeon_opened_chests
+	set(value): get_parent().dungeon_opened_chests = value
+var dungeon_map_data: Dictionary [StringName, Dictionary]:
+	get(): return get_parent().dungeon_map_data
+	set(value): get_parent().dungeon_map_data = value
 var defeated_demons: Dictionary[String, Variant]:
 	get(): return get_parent().defeated_demons
 	set(value): get_parent().defeated_demons = value
