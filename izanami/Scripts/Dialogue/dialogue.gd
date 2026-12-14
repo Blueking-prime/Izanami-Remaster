@@ -106,6 +106,9 @@ func show_cutscene(cutscene_name: Variant):
 		if get_tree().current_scene is Location:
 			get_tree().current_scene.overlay.disable()
 		# Check info
+		if cutscene.info.has('background'):
+			var texture: Texture = load(cutscene.info.background)
+			Global.change_background(texture)
 		if Checks.check_flags(cutscene.main.checks):
 			await parse_branch(cutscene.main)
 		else:
@@ -121,6 +124,7 @@ func show_cutscene(cutscene_name: Variant):
 	if is_instance_valid(Global.text_log):
 		Global.text_log.hide()
 
+	Global.change_background(null)
 	get_tree().get_current_scene().canvas_layer.remove_child(Global.text_log)
 
 	Global.set_ui_state(true)

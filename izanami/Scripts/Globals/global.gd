@@ -262,5 +262,4 @@ func _input(event: InputEvent) -> void:
 			Audio.play_exit_menu_sfx()
 	if event.is_action_pressed('test'):
 		print('--------------------TEST----------------------')
-		print(Checks.settings_flags.input_type)
-		print(get_tree().current_scene)
+		print('Player Pos: ', players.leader.tilemap_position)

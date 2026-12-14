@@ -50,3 +50,9 @@ func hide_map():
 		for i in hidden_nodes:
 			i.show()
 		hidden_nodes.clear()
+
+func is_current_view() -> bool:
+	if is_instance_valid(mini_map):
+		return mini_map.visible
+	else :
+		return is_current()

@@ -101,10 +101,9 @@ func _on_quit_button_pressed() -> void:
 
 func _on_map_button_pressed() -> void:
 	if map_cam:
-		Global.players.freeze(Party.FREEZE_TYPE.MENU)
 		map_cam.setup_map()
 
-		if map_cam.is_current():
+		if map_cam.is_current_view():
 			map_cam.hide_map()
 		else:
 			map_cam.show_map()

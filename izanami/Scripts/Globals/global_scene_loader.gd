@@ -13,6 +13,7 @@ const COUNT_MAX: int = 5
 
 func _physics_process(delta: float) -> void:
 	if pushing_player and is_instance_valid(player):
+		#print(player.global_position - last_postion)
 		if player.global_position == dest_position:
 			pushing_player = false
 			return

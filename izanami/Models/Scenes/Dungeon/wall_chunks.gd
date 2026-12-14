@@ -23,7 +23,7 @@ var current_chunk: DungeonChunk:
 	set(arg): root_node.tilemap = arg
 var chunk_aspect_ratio_angle: float = 30:
 	get(): return rad_to_deg(atan(float(root_node.height) / root_node.width))
-const CHUNK_PUSH_DISTANCE: int = -3
+const CHUNK_PUSH_DISTANCE: int = -4
 
 func load_chunks(new_map: bool):
 	chunk_tiles.resize(5)
@@ -84,6 +84,8 @@ func update_player_chunk(coords: Vector2i):
 	var direction: DIRECTION = _get_direction(coords)
 	var new_chunk: DungeonChunk = chunk_tiles[direction]
 	# Keep player from loitering on border
+	root_node.player.tilemap_position = coords
+	await get_tree().physics_frame
 	Global.push_back_player(new_chunk.rect.get_center(), CHUNK_PUSH_DISTANCE , true, false)
 
 

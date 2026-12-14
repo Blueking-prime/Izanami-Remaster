@@ -84,6 +84,9 @@ func partition_layout():
 	var w_marks := _marker(width)
 	var h_marks := _marker(height)
 
+	print('W: ', w_marks, ' ', width)
+	print('H: ', h_marks, ' ', height)
+
 	for i in w_marks:
 		for j in h_marks:
 			markers[Vector2i(i, j)] = TILE_TYPES.MARKER
@@ -176,12 +179,12 @@ func _pad_tile(tile_set: Dictionary[Vector2i, TILE_TYPES]):
 			if i in walls:
 				walls.erase(i)
 
-func _marker(length: int) -> Array:
-	var marks := []
+func _marker(length: int) -> Array[int]:
+	var marks: Array[int] = []
 	var i := 0
 	while i < length:
-		marks.append(i)
-		i += length / chunk_length
+		marks.append(i) #- 1 if i > 0 else i)
+		i += (length / chunk_length)
 
 	return marks
 

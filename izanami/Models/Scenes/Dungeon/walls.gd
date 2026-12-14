@@ -148,44 +148,36 @@ func render_outer_walls():
 		set_cells_terrain_connect(outer_walls.keys(), wall_terrain_set, wall_terrain, false)
 
 func _render_up_edge(border: bool):
-	if not border:
-		for i in range(marker.x, marker.x + width + 1):
-			var coord := Vector2i(i, marker.y)
-			if not _next_to_wall(coord, DungeonMap.UP):
-				chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
-	else:
-		for i in range(marker.x, marker.x + width):
-			outer_walls[Vector2i(i, marker.y + 1)] = DungeonMap.TILE_TYPES.WALL
+	for i in range(marker.x + 1, marker.x + width):
+		var coord := Vector2i(i, marker.y)
+		if not border and not _next_to_wall(coord, DungeonMap.UP) and coord.x != 0:
+			chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
+		else:
+			outer_walls[coord] = DungeonMap.TILE_TYPES.WALL
 
 func _render_down_edge(border: bool):
-	if not border:
-		for i in range(marker.x, marker.x + width + 1):
-			var coord := Vector2i(i, marker.y + height)
-			if not _next_to_wall(coord, DungeonMap.DOWN):
-				chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
-	else:
-		for i in range(marker.x, marker.x + width):
-			outer_walls[Vector2i(i, marker.y + height - 1)] = DungeonMap.TILE_TYPES.WALL
+	for i in range(marker.x, marker.x + width):
+		var coord := Vector2i(i, marker.y + height - 1)
+		if not border and not _next_to_wall(coord, DungeonMap.DOWN) and coord.x != map.width:
+			chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
+		else:
+			outer_walls[coord] = DungeonMap.TILE_TYPES.WALL
 
 func _render_left_edge(border: bool):
-	if not border:
-		for i in range(marker.y, marker.y + height + 1):
-			var coord := Vector2i(marker.x, i)
-			if not _next_to_wall(coord, DungeonMap.LEFT):
-				chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
-	else:
-		for i in range(marker.y, marker.y + height):
-			outer_walls[Vector2i(marker.x + 1, i)] = DungeonMap.TILE_TYPES.WALL
+	for i in range(marker.y, marker.y + height):
+		var coord := Vector2i(marker.x, i)
+		if not border and not _next_to_wall(coord, DungeonMap.LEFT) and coord.y != 0:
+			chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
+		else:
+			outer_walls[coord] = DungeonMap.TILE_TYPES.WALL
 
 func _render_right_edge(border: bool):
-	if not border:
-		for i in range(marker.y, marker.y + height + 1):
-			var coord := Vector2i(marker.x + width, i )
-			if not _next_to_wall(coord, DungeonMap.RIGHT):
-				chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
-	else:
-		for i in range(marker.y, marker.y + height):
-			outer_walls[Vector2i(marker.x + width - 1, i)] = DungeonMap.TILE_TYPES.WALL
+	for i in range(marker.y, marker.y + height):
+		var coord := Vector2i(marker.x + width - 1, i)
+		if not border and not _next_to_wall(coord, DungeonMap.RIGHT) and coord.y != map.height:
+			chunk_load_zones[coord] = DungeonMap.TILE_TYPES.LOAD_ZONE
+		else:
+			outer_walls[coord] = DungeonMap.TILE_TYPES.WALL
 
 #func check_collisions():
 	#Global.players.leader.hitbox.check_overlap(self)
@@ -196,22 +188,28 @@ func _render_right_edge(border: bool):
 	#return root_node.center()
 
 func _next_to_wall(coord: Vector2i, direction: int) -> bool:
-	if coord in map.walls: return true
+	if coord in map.walls or coord in outer_walls: return true
 	match direction:
 		DungeonMap.UP:		if coord + Vector2i.UP in map.walls:	return true
+		DungeonMap.DOWN:	if coord + Vector2i.DOWN in map.walls:	return true
 		DungeonMap.LEFT:	if coord + Vector2i.LEFT in map.walls:	return true
 		DungeonMap.RIGHT:	if coord + Vector2i.RIGHT in map.walls:	return true
-		DungeonMap.DOWN:	if coord + Vector2i.DOWN in map.walls:	return true
 	return false
 
 
 func set_active_chunk():
+	process_mode = Node.PROCESS_MODE_INHERIT
 	root_node.map_display.update_map_display(walls, chests, entrance, exit)
+	var _overlapped_load_zones = chunk_load_zones.keys().filter(_next_to_wall.bind(0))
+	for i in _overlapped_load_zones:
+		chunk_load_zones.erase(i)
+
 	set_cells_terrain_connect(chunk_load_zones.keys(), chunk_loader_terrain_set, chunk_loader_terrain)
 
 func unset_active_chunk():
 	for i in chunk_load_zones:
 		erase_cell(i)
+	process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _on_detector_hit_chest(coords) -> void:

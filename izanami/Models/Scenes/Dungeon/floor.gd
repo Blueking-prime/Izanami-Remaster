@@ -35,8 +35,8 @@ func draw_background():
 
 func _create_set_of_tiles():
 	all_tiles = {}
-	for y in range(-1, height + 2):
-		for x in range(-1, width + 2):
+	for y in range(-1, height + 3):
+		for x in range(-1, width + 3):
 			all_tiles[Vector2i(x, y)] = DungeonMap.TILE_TYPES.EMPTY
 
 func _render_background(tiles: Dictionary):
