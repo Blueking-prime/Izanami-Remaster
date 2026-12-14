@@ -97,8 +97,7 @@ func place_enemies():
 	if not root_node.fixed_layout:
 		var enemy_set = enemy_types.load_all()
 		for coord in enemies:
-			var _type = randi_range(0, enemy_set.size() - 1)
-			var enemy: Enemy = enemy_set[_type].instantiate()
+			var enemy: Enemy = enemy_set.pick_random().instantiate()
 
 			add_child(enemy)
 			enemy.dungeon_display()

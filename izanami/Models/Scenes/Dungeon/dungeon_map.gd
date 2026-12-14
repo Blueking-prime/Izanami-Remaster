@@ -53,11 +53,13 @@ var enemy_tiles: Dictionary[Vector2i, TILE_TYPES]
 var walls: Dictionary[Vector2i, TILE_TYPES]
 var empty_tiles: Dictionary[Vector2i, TILE_TYPES]
 
-
+var point_data: PackedVector2Array
 var treasure_no: int
 var enemy_no: int
 
 var chunks: Dictionary = {}
+var _generation_failure_reason := "Map generation did not complete."
+const MAX_SEED_ATTEMPTS := 3
 const UP = 1
 const DOWN = 2
 const LEFT = 4
@@ -69,23 +71,53 @@ func draw_new_map():
 
 	chunk_rect = Rect2i(0, 0, chunk_width, chunk_height)
 
-	generate_layout()
+	if not generate_layout():
+		return
 	partition_layout()
 
-func generate_layout():
-	create_noise_map()
-	generate_walls()
+func generate_layout() -> bool:
+	for attempt in range(MAX_SEED_ATTEMPTS):
+		_clear_generation_state()
+		_generation_failure_reason = "Map generation did not complete."
+		if create_noise_map():
+			generate_walls()
 
-	_pad_tile(filled_coords)
+			_pad_tile(filled_coords)
 
-	create_map_display()
+			create_map_display()
+			return true
+
+		if attempt + 1 < MAX_SEED_ATTEMPTS:
+			var failed_seed: int = Checks.custom_seed
+			Checks.custom_seed += 1
+			push_warning(
+				"Dungeon generation failed for seed %d: %s Retrying with seed %d."
+				% [failed_seed, _generation_failure_reason, Checks.custom_seed]
+			)
+
+	_clear_generation_state()
+	push_error(
+		"Dungeon generation failed after %d seed attempts. Last failure: %s"
+		% [MAX_SEED_ATTEMPTS, _generation_failure_reason]
+	)
+	return false
+
+func _clear_generation_state() -> void:
+	markers.clear()
+	filled_coords.clear()
+	dungeon_map.clear()
+	treasure_tiles.clear()
+	enemy_tiles.clear()
+	walls.clear()
+	empty_tiles.clear()
+	point_data.clear()
+	chunks.clear()
+	start = Global.INVALID_COORD
+	stop = Global.INVALID_COORD
 
 func partition_layout():
 	var w_marks := _marker(width)
 	var h_marks := _marker(height)
-
-	print('W: ', w_marks, ' ', width)
-	print('H: ', h_marks, ' ', height)
 
 	for i in w_marks:
 		for j in h_marks:
@@ -140,20 +172,18 @@ func _get_empty_tiles() -> Array[Vector2i]:
 
 	return tiles
 
-func _get_valid_point(_cutoff: float = path_noise_cutoff) -> Vector2i:
-	var point = Global.rand_coord(width, height)
-
-	var count := 0
-	while point in filled_coords \
-		or not Global.path_checker.call(start, point, _cutoff) \
-		or _check_edge_spawn(point):
-			point = Global.rand_coord(width, height)
-			count += 1
-			if count > 1024: break
-
-	filled_coords[point] = TILE_TYPES.EMPTY
-
+func _get_valid_point(tile_type: TILE_TYPES = TILE_TYPES.EMPTY, _cutoff: float = path_noise_cutoff) -> Vector2i:
+	var point: Vector2i = Global.random_point_in_region(
+		start,
+		_cutoff,
+		Callable(self, "_can_spawn_point")
+	)
+	if point != Global.INVALID_COORD:
+		filled_coords[point] = tile_type
 	return point
+
+func _can_spawn_point(point: Vector2i) -> bool:
+	return (point not in filled_coords and not _check_edge_spawn(point))
 
 func _check_edge_spawn(coords: Vector2i) -> bool:
 	# Modulate coords to make chunk agnostic
@@ -189,41 +219,56 @@ func _marker(length: int) -> Array[int]:
 	return marks
 
 
-func create_noise_map():
+func create_noise_map() -> bool:
 	noise_map.seed = Checks.custom_seed
-	Global.create_dsu_checker(noise_map, height, width, path_noise_cutoff)
+	Global.build_dsu_regions(noise_map, height, width, path_noise_cutoff)
 
 	treasure_no = 1 + Global.rand_spread(treasure_spawn_chance, max_treasure_no)
 	enemy_no = Global.rand_spread(enemy_spawn_chance, max_enemy_spawns)
 
-	# Prevent fromm generating on map edge
-	width -= 1
-	height -= 1
-
-	start = Global.rand_coord(width, height)
-	while noise_map.get_noise_2dv(start) < path_noise_cutoff or _check_edge_spawn(start):
-		start = Global.rand_coord(width, height)
+	start = Global.random_point_in_any_region(
+		path_noise_cutoff,
+		Callable(self, "_can_spawn_point")
+	)
+	if start == Global.INVALID_COORD:
+		_generation_failure_reason = "No valid start point exists."
+		return false
 	filled_coords[start] = TILE_TYPES.START
 
-	stop = _get_valid_point()
-	while stop.distance_to(start) <= chunk_height or stop.distance_to(start) <= chunk_width:
+	#print('Start: ', start)
+	point_data.append(start)
+	while true:
+		#print('Stop: ', stop, 'Dy: ', stop.distance_to(start), '/', chunk_height, 'Dx: ', stop.distance_to(start), '/', chunk_width)
 		stop = _get_valid_point()
+		if stop == Global.INVALID_COORD:
+			_generation_failure_reason = "No reachable stop point satisfies the distance requirement."
+			return false
+		if stop.distance_to(start) > chunk_height and stop.distance_to(start) > chunk_width:
+			break
+		#point_data.append(stop)
 	filled_coords[stop] = TILE_TYPES.STOP
+
+	#save_game_data(point_data)
+	#print('Stop on edge: ', _check_edge_spawn(stop))
 
 	var coord: Vector2i
 	for i in treasure_no:
-		coord = _get_valid_point()
+		coord = _get_valid_point(TILE_TYPES.TREASURE)
+		if coord == Global.INVALID_COORD:
+			break
 		if not coord in opened_chests:
 			treasure_tiles[coord] = TILE_TYPES.TREASURE
-		filled_coords[coord] = TILE_TYPES.TREASURE
 
 	for i in enemy_no:
-		coord = _get_valid_point(enemy_noise_cutoff + path_noise_cutoff)
+		coord = _get_valid_point(
+			TILE_TYPES.ENEMY,
+			enemy_noise_cutoff + path_noise_cutoff
+		)
+		if coord == Global.INVALID_COORD:
+			break
 		enemy_tiles[coord] = TILE_TYPES.ENEMY
-		filled_coords[coord] = TILE_TYPES.ENEMY
 
-	width += 1
-	height += 1
+	return true
 
 func generate_walls():
 	var tiles = _get_empty_tiles()
@@ -243,3 +288,14 @@ func create_map_display():
 		map_display.set_scaled_pixel(stop, Color.RED)
 
 	map_display.texture = ImageTexture.create_from_image(map_display.image)
+
+func save_game_data(data: PackedVector2Array) -> void:
+	var file = FileAccess.open("user://point_data.dat", FileAccess.WRITE)
+	if file:
+		## Option A: Store directly as binary data (preserves Godot types like Vector2)
+		#file.store_var(data)
+
+		#Option B: Store as readable JSON string
+		file.store_string(JSON.stringify(data))
+
+		file.close()
