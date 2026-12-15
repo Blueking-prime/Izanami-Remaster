@@ -27,7 +27,6 @@ const CHUNK_PUSH_DISTANCE: int = -4
 
 func load_chunks(new_map: bool):
 	chunk_tiles.resize(5)
-
 	var index := 0
 	if new_map:
 		while map.chunks[index].start.is_empty():

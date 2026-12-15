@@ -90,14 +90,32 @@ func build_dsu_regions(noise_map: FastNoiseLite, height: int, width: int, constr
 			points.append(Vector2i(x, y))
 			_region_points[root] = points
 
-func random_point_in_region(start: Vector2i, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i:
-	if _dsu == null or not _is_in_bounds(start):
+func save_regions_to_json(_path: String = "user://regions.json") -> Error:
+	_path = "user://regions" + str(Checks.custom_seed) + ".json"
+	var json_regions: Dictionary = {}
+	for region_id: int in _region_points:
+		var points_json: Array = []
+		for point: Vector2i in _region_points[region_id]:
+			points_json.append([point.x, point.y])
+		json_regions[str(region_id)] = points_json
+
+	var file := FileAccess.open(_path, FileAccess.WRITE)
+	if file == null:
+		var error := FileAccess.get_open_error()
+		push_error("Could not save region data to '%s': %s" % [_path, error])
+		return error
+
+	file.store_string(JSON.stringify(json_regions, "\t"))
+	file.close()
+	return OK
+
+func random_point_in_region(region: int, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i:
+	if _dsu == null or not (region in _region_points):
 		return Global.INVALID_COORD
-	if _noise_values[_grid_index(start)] < maxf(cutoff, _constraint):
+	if _noise_values[region] < maxf(cutoff, _constraint):
 		return Global.INVALID_COORD
 
-	var root := _dsu.find(_grid_index(start))
-	var points: Array = _region_points.get(root, [])
+	var points: Array = _region_points.get(_dsu.find(region), [])
 	return _choose_random_point([points], cutoff, is_valid)
 
 func random_point_in_any_region(cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i:
@@ -105,6 +123,16 @@ func random_point_in_any_region(cutoff: float = 0.0, is_valid: Callable = Callab
 		return Global.INVALID_COORD
 
 	return _choose_random_point(_region_points.values(), cutoff, is_valid)
+
+func get_largest_region() -> int:
+	if _region_points.is_empty(): return -1
+
+	var largest_id: int = _region_points.keys().front()
+	for i in _region_points:
+		if _region_points[i].size() > _region_points[largest_id].size():
+			largest_id = i
+
+	return largest_id
 
 func _choose_random_point(regions: Array, cutoff: float, is_valid: Callable) -> Vector2i:
 	var selected: Vector2i = Global.INVALID_COORD

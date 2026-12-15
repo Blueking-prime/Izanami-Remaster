@@ -134,8 +134,10 @@ func process_text_tags(text: String): return await TEXT.process_text_tags(text)
 
 #region Algorithms
 func build_dsu_regions(noise_map: FastNoiseLite, height: int, width: int, constraint: float): return ALGORITHMS.build_dsu_regions(noise_map, height, width, constraint)
-func random_point_in_region(start: Vector2i, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i: return ALGORITHMS.random_point_in_region(start, cutoff, is_valid)
+func save_regions_to_json(_path: String = "user://regions.json") -> Error: return ALGORITHMS.save_regions_to_json(_path)
+func random_point_in_region(region: int, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i: return ALGORITHMS.random_point_in_region(region, cutoff, is_valid)
 func random_point_in_any_region(cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i: return ALGORITHMS.random_point_in_any_region(cutoff, is_valid)
+func get_largest_region() -> int: return ALGORITHMS.get_largest_region()
 func rand_spread(chance: float, limit: int) -> int: return ALGORITHMS.rand_spread(chance, limit)
 func rand_chance(chance: float) -> bool: return ALGORITHMS.rand_chance(chance)
 func set_seed(_seed: int = 0): return ALGORITHMS.set_seed(_seed)
@@ -263,4 +265,4 @@ func _input(event: InputEvent) -> void:
 			Audio.play_exit_menu_sfx()
 	if event.is_action_pressed('test'):
 		print('--------------------TEST----------------------')
-		print('Player Pos: ', players.leader.tilemap_position)
+		print(get_largest_region())

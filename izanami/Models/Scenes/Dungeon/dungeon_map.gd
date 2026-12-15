@@ -28,6 +28,7 @@ class_name DungeonMap
 @export var enemy_noise_cutoff: float
 @export var edge_padding: int = 2
 
+var region: int
 var start: Vector2i
 var stop: Vector2i
 var chunk_rect: Rect2i
@@ -57,6 +58,7 @@ var point_data: PackedVector2Array
 var treasure_no: int
 var enemy_no: int
 
+var chunk_rects: Dictionary[Vector2i, Rect2i]
 var chunks: Dictionary = {}
 var _generation_failure_reason := "Map generation did not complete."
 const MAX_SEED_ATTEMPTS := 3
@@ -73,13 +75,21 @@ func draw_new_map():
 
 	if not generate_layout():
 		return
+
 	partition_layout()
 
 func generate_layout() -> bool:
-	for attempt in range(MAX_SEED_ATTEMPTS):
+	for attempt in MAX_SEED_ATTEMPTS:
 		_clear_generation_state()
 		_generation_failure_reason = "Map generation did not complete."
+		_generate_markers()
+
 		if create_noise_map():
+			print('Noise map created')
+
+			_generate_entities(TILE_TYPES.ENEMY, enemy_no, enemy_tiles, enemy_noise_cutoff + path_noise_cutoff)
+			_generate_entities(TILE_TYPES.TREASURE, treasure_no, treasure_tiles)
+
 			generate_walls()
 
 			_pad_tile(filled_coords)
@@ -116,13 +126,6 @@ func _clear_generation_state() -> void:
 	stop = Global.INVALID_COORD
 
 func partition_layout():
-	var w_marks := _marker(width)
-	var h_marks := _marker(height)
-
-	for i in w_marks:
-		for j in h_marks:
-			markers[Vector2i(i, j)] = TILE_TYPES.MARKER
-
 	var chunk_no := 0
 	for i in markers:
 		var chunk_data: Dictionary = {}
@@ -151,15 +154,15 @@ func _get_chunk_type(marker: Vector2i) -> int:
 	return type
 
 func get_tiles_in_chunk(marker: Vector2i, tiles: Dictionary[Vector2i, TILE_TYPES], type: TILE_TYPES) -> Dictionary[Vector2i, TILE_TYPES]:
-		var chunk_tiles: Dictionary[Vector2i, TILE_TYPES] = {}
-		for j in tiles:
-			if j.x in range(marker.x, marker.x + chunk_width) and j.y in range(marker.y, marker.y + chunk_height):
-				chunk_tiles[j] = type
-			# Skips some unnecessary iterations
-			elif j.x >= marker.x + chunk_width and j.y >= marker.y + chunk_height:
-				break
+	var chunk_tiles: Dictionary[Vector2i, TILE_TYPES] = {}
+	for j in tiles:
+		if chunk_rects[marker].has_point(j):
+			chunk_tiles[j] = type
+		# Skips some unnecessary iterations
+		elif j.x > marker.x + chunk_width and j.y > marker.y + chunk_height:
+			break
 
-		return chunk_tiles
+	return chunk_tiles
 
 func _get_empty_tiles() -> Array[Vector2i]:
 	var tiles: Array[Vector2i] = []
@@ -173,9 +176,7 @@ func _get_empty_tiles() -> Array[Vector2i]:
 	return tiles
 
 func _get_valid_point(tile_type: TILE_TYPES = TILE_TYPES.EMPTY, _cutoff: float = path_noise_cutoff) -> Vector2i:
-	var point: Vector2i = Global.random_point_in_region(
-		start,
-		_cutoff,
+	var point: Vector2i = Global.random_point_in_region(region, _cutoff,
 		Callable(self, "_can_spawn_point")
 	)
 	if point != Global.INVALID_COORD:
@@ -218,18 +219,28 @@ func _marker(length: int) -> Array[int]:
 
 	return marks
 
+func _generate_markers():
+	var w_marks := _marker(width)
+	var h_marks := _marker(height)
+
+	var coord: Vector2i
+	for i in w_marks:
+		for j in h_marks:
+			coord = Vector2i(i, j)
+			markers[coord] = TILE_TYPES.MARKER
+			chunk_rects[coord] = chunk_rect
+			chunk_rects[coord].position = coord
 
 func create_noise_map() -> bool:
+	# Create noise map and process
 	noise_map.seed = Checks.custom_seed
 	Global.build_dsu_regions(noise_map, height, width, path_noise_cutoff)
+	region = Global.get_largest_region()
 
 	treasure_no = 1 + Global.rand_spread(treasure_spawn_chance, max_treasure_no)
 	enemy_no = Global.rand_spread(enemy_spawn_chance, max_enemy_spawns)
 
-	start = Global.random_point_in_any_region(
-		path_noise_cutoff,
-		Callable(self, "_can_spawn_point")
-	)
+	start = Global.random_point_in_region(region, path_noise_cutoff, Callable(self, "_can_spawn_point"))
 	if start == Global.INVALID_COORD:
 		_generation_failure_reason = "No valid start point exists."
 		return false
@@ -237,38 +248,37 @@ func create_noise_map() -> bool:
 
 	#print('Start: ', start)
 	point_data.append(start)
+	Global.save_regions_to_json()
 	while true:
-		#print('Stop: ', stop, 'Dy: ', stop.distance_to(start), '/', chunk_height, 'Dx: ', stop.distance_to(start), '/', chunk_width)
 		stop = _get_valid_point()
 		if stop == Global.INVALID_COORD:
 			_generation_failure_reason = "No reachable stop point satisfies the distance requirement."
+			save_game_data(point_data)
 			return false
-		if stop.distance_to(start) > chunk_height and stop.distance_to(start) > chunk_width:
+		if not _in_same_chunk(start, stop):
 			break
-		#point_data.append(stop)
+		point_data.append(stop)
 	filled_coords[stop] = TILE_TYPES.STOP
+	save_game_data(point_data)
 
-	#save_game_data(point_data)
 	#print('Stop on edge: ', _check_edge_spawn(stop))
-
-	var coord: Vector2i
-	for i in treasure_no:
-		coord = _get_valid_point(TILE_TYPES.TREASURE)
-		if coord == Global.INVALID_COORD:
-			break
-		if not coord in opened_chests:
-			treasure_tiles[coord] = TILE_TYPES.TREASURE
-
-	for i in enemy_no:
-		coord = _get_valid_point(
-			TILE_TYPES.ENEMY,
-			enemy_noise_cutoff + path_noise_cutoff
-		)
-		if coord == Global.INVALID_COORD:
-			break
-		enemy_tiles[coord] = TILE_TYPES.ENEMY
-
 	return true
+
+func _in_same_chunk(p1: Vector2i, p2: Vector2i) -> bool:
+	for rect: Rect2i in chunk_rects.values():
+		if rect.has_point(p1) and rect.has_point(p2):
+			return true
+
+	return false
+
+func _generate_entities(
+	type: TILE_TYPES, entity_no: int, tiles: Dictionary[Vector2i, TILE_TYPES],
+	_cutoff: int = path_noise_cutoff):
+	var coord: Vector2i
+	for i in entity_no:
+		coord = _get_valid_point(type, _cutoff)
+		if coord == Global.INVALID_COORD: break
+		tiles[coord] = type
 
 func generate_walls():
 	var tiles = _get_empty_tiles()
@@ -290,7 +300,7 @@ func create_map_display():
 	map_display.texture = ImageTexture.create_from_image(map_display.image)
 
 func save_game_data(data: PackedVector2Array) -> void:
-	var file = FileAccess.open("user://point_data.dat", FileAccess.WRITE)
+	var file = FileAccess.open("user://point_data" + str(Checks.custom_seed) + ".dat", FileAccess.WRITE)
 	if file:
 		## Option A: Store directly as binary data (preserves Godot types like Vector2)
 		#file.store_var(data)
