@@ -3,67 +3,156 @@ extends Node
 class_name GlobalAlgorithms
 
 class DSU:
-	"""An implementation of the Disjoint Set Union data structure.
-		Works like kinda like a linked Array"""
-	var height: int
-	var width: int
-	var parent: Array
+	var parent: PackedInt32Array
+	var region_size: PackedInt32Array
 
-	func _init(_width: int, _height: int):
-		self.height = _height
-		self.width = _width
+	func _init(count: int):
+		parent.resize(count)
+		region_size.resize(count)
+		for i in range(count):
+			parent[i] = i
+			region_size[i] = 1
 
-		# Initialize each node to be its own parent
-		self.parent = range(width * height)
+	func find(node: int) -> int:
+		var root := node
+		while parent[root] != root:
+			root = parent[root]
 
-	func find(i) -> int:
-		# Trace parents to find root parent
-		if self.parent[i] == i:
-			return i
-		self.parent[i] = self.find(self.parent[i])
-		return self.parent[i]
+		while parent[node] != node:
+			var next_node: int = parent[node]
+			parent[node] = root
+			node = next_node
 
-	func union(i, j):
-		# point the parent root parent of i to the root parent of j
-		var root_i = self.find(i)
-		var root_j = self.find(j)
+		return root
 
-		if root_i != root_j:
-			self.parent[root_i] = root_j
+	func union(first: int, second: int) -> void:
+		var root_first := find(first)
+		var root_second := find(second)
+		if root_first == root_second:
+			return
 
-func create_dsu_checker(noise_map: FastNoiseLite, height: int, width: int, constraint: float):
-	"""Processes the grid and returns a function to check connectivity."""
-	if not noise_map: return
+		if region_size[root_first] < region_size[root_second]:
+			var smaller_root := root_first
+			root_first = root_second
+			root_second = smaller_root
 
-	var dsu: DSU = DSU.new(width, height)
+		parent[root_second] = root_first
+		region_size[root_first] += region_size[root_second]
 
-	# Step 1: Pre-process the noise_map to union all adjacent open spaces
+var _dsu: DSU
+var _region_points: Dictionary = {}
+var _noise_values: PackedFloat32Array
+var _constraint: float
+var _grid_width: int
+var _grid_height: int
+
+func build_dsu_regions(noise_map: FastNoiseLite, height: int, width: int, constraint: float):
+	if noise_map == null or width <= 0 or height <= 0:
+		push_error("Cannot build DSU regions without a noise map and positive grid dimensions.")
+		_dsu = null
+		_region_points.clear()
+		_noise_values.clear()
+		return
+
+	_constraint = constraint
+	_grid_width = width
+	_grid_height = height
+	_dsu = DSU.new(width * height)
+	_region_points.clear()
+
+	_noise_values.resize(width * height)
+	var open_cells := PackedByteArray()
+	open_cells.resize(width * height)
 	for y in range(height):
 		for x in range(width):
-			if noise_map.get_noise_2d(x, y) >= constraint:
-				var index1 = y * width + x
-				# Union with the node to the yight
-				if x + 1 < width and noise_map.get_noise_2d(x + 1, y) >= constraint:
-					var index2 = y * width + (x + 1)
-					dsu.union(index1, index2)
-				# Union with the node below
-				if y + 1 < height and noise_map.get_noise_2d(x, y + 1) >= constraint:
-					var index2 = (y + 1) * width + x
-					dsu.union(index1, index2)
+			var index := y * width + x
+			var noise_value := noise_map.get_noise_2d(x, y)
+			_noise_values[index] = noise_value
+			open_cells[index] = int(noise_value >= constraint)
 
-	# Step 2: Return a fast checker function
-	var checker: Callable = func (start: Vector2i, end: Vector2i, cutoff: float = 0):
-		if (noise_map.get_noise_2dv(start) < cutoff) or (noise_map.get_noise_2dv(end) < cutoff):
-			return false
-		var start_index = start.y * width + start.x
-		var end_index = end.y * width + end.x
-		return dsu.find(start_index) == dsu.find(end_index)
+	for y in range(height):
+		for x in range(width):
+			var index := y * width + x
+			if open_cells[index] == 0: continue
+			if x + 1 < width and open_cells[index + 1] == 1:
+				_dsu.union(index, index + 1)
+			if y + 1 < height and open_cells[index + width] == 1:
+				_dsu.union(index, index + width)
 
-	get_parent().path_checker = checker
+	for y in range(height):
+		for x in range(width):
+			var index := y * width + x
+			if open_cells[index] == 0: continue
+			var root := _dsu.find(index)
+			if not _region_points.has(root):
+				_region_points[root] = []
+			var points: Array = _region_points[root]
+			points.append(Vector2i(x, y))
+			_region_points[root] = points
 
-func rand_coord(width: int, height: int) -> Vector2i:
-	return Vector2i(randi_range(0, width - 1), randi_range(0, height - 1))
+func save_regions_to_json(_path: String = "user://regions.json") -> Error:
+	_path = "user://regions" + str(Checks.custom_seed) + ".json"
+	var json_regions: Dictionary = {}
+	for region_id: int in _region_points:
+		var points_json: Array = []
+		for point: Vector2i in _region_points[region_id]:
+			points_json.append([point.x, point.y])
+		json_regions[str(region_id)] = points_json
 
+	var file := FileAccess.open(_path, FileAccess.WRITE)
+	if file == null:
+		var error := FileAccess.get_open_error()
+		push_error("Could not save region data to '%s': %s" % [_path, error])
+		return error
+
+	file.store_string(JSON.stringify(json_regions, "\t"))
+	file.close()
+	return OK
+
+func random_point_in_region(region: int, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i:
+	if _dsu == null or not (region in _region_points):
+		return Global.INVALID_COORD
+	if _noise_values[region] < maxf(cutoff, _constraint):
+		return Global.INVALID_COORD
+
+	var points: Array = _region_points.get(_dsu.find(region), [])
+	return _choose_random_point([points], cutoff, is_valid)
+
+func random_point_in_any_region(cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i:
+	if _dsu == null:
+		return Global.INVALID_COORD
+
+	return _choose_random_point(_region_points.values(), cutoff, is_valid)
+
+func get_largest_region() -> int:
+	if _region_points.is_empty(): return -1
+
+	var largest_id: int = _region_points.keys().front()
+	for i in _region_points:
+		if _region_points[i].size() > _region_points[largest_id].size():
+			largest_id = i
+
+	return largest_id
+
+func _choose_random_point(regions: Array, cutoff: float, is_valid: Callable) -> Vector2i:
+	var selected: Vector2i = Global.INVALID_COORD
+	var eligible_count := 0
+	var effective_cutoff := maxf(cutoff, _constraint)
+	for points: Array in regions:
+		for point: Vector2i in points:
+			if _noise_values[_grid_index(point)] < effective_cutoff: continue
+			if is_valid.is_valid() and not is_valid.call(point): continue
+			# Reservoir sampling
+			eligible_count += 1
+			if randi_range(1, eligible_count) == 1:
+				selected = point
+	return selected
+
+func _is_in_bounds(point: Vector2i) -> bool:
+	return point.x >= 0 and point.x < _grid_width and point.y >= 0 and point.y < _grid_height
+
+func _grid_index(point: Vector2i) -> int:
+	return point.y * _grid_width + point.x
 
 func rand_spread(chance: float, limit: int) -> int:
 	var n = 0

@@ -27,7 +27,6 @@ const CHUNK_PUSH_DISTANCE: int = -4
 
 func load_chunks(new_map: bool):
 	chunk_tiles.resize(5)
-
 	var index := 0
 	if new_map:
 		while map.chunks[index].start.is_empty():
@@ -82,6 +81,9 @@ func update_player_chunk(coords: Vector2i):
 	await LoadingScreen.show()
 	current_chunk.unset_active_chunk()
 	var direction: DIRECTION = _get_direction(coords)
+	# If corner case
+	if not is_instance_valid(chunk_tiles[direction]):
+		direction = _get_direction(coords, true)
 	var new_chunk: DungeonChunk = chunk_tiles[direction]
 	# Keep player from loitering on border
 	root_node.player.tilemap_position = coords
@@ -109,26 +111,46 @@ func update_player_chunk(coords: Vector2i):
 	switching = false
 
 
-func _get_direction(coords: Vector2i) -> DIRECTION:
+func _get_direction(coords: Vector2i, alt: bool = false) -> DIRECTION:
 	var angle = Vector2(current_chunk.rect.get_center()).angle_to_point(coords)
 	var direction: DIRECTION
+	# For corner cases where one of the directions is invalid
+	var _offset_direction: int
 	# Rotate coord system to line up corner with 0
 	angle = rad_to_deg(angle) + chunk_aspect_ratio_angle
 	if angle < 0: angle += 360 # Convert to 360 degree
 
-	if angle < chunk_aspect_ratio_angle * 2:
+	var _right := chunk_aspect_ratio_angle * 2
+	var _down := 180
+	var _left := 180 + chunk_aspect_ratio_angle * 2
+
+	if angle < _right:
 		direction = DIRECTION.RIGHT
-	elif angle < 180:
+		_offset_direction = _get_direction_offest(angle, _right, 0)
+	elif angle < _down:
 		direction = DIRECTION.DOWN
-	elif angle < 180 + chunk_aspect_ratio_angle * 2:
+		_offset_direction = _get_direction_offest(angle, _down, _right)
+	elif angle < _left:
 		direction = DIRECTION.LEFT
+		_offset_direction = _get_direction_offest(angle, _left, _down)
 	else:
 		direction = DIRECTION.UP
+		_offset_direction = _get_direction_offest(angle, 360, _left)
 
-	return direction
+	if alt:
+		# Restrict to exclude center
+		return posmod((direction + _offset_direction), 4)
+	else :
+		return direction
+
+func _get_direction_offest(angle: float, range: float, l_range: float) -> int:
+	if angle < (range - l_range) / 2 + l_range:
+		return -1
+	else :
+		return +1
 
 func _get_reverse_direction(direction: DIRECTION) -> DIRECTION:
-	return (direction + 2) % 4 as DIRECTION
+	return posmod(direction + 2, 4) as DIRECTION
 
 
 func confirm_player_location() -> bool:

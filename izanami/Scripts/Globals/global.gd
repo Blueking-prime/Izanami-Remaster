@@ -1,5 +1,7 @@
 extends Node
 
+const INVALID_COORD: Vector2i = Vector2i(-1, -1)
+
 @export_category("Sub Nodes")
 @export var TEXT: GlobalTextProcessing
 @export var UI: GlobalUIElements
@@ -75,8 +77,6 @@ var popup: AcceptDialog
 var text_log: TextLog
 var exit_button: Button
 
-var path_checker: Callable
-
 # RESPONSES
 var textbox_response: int
 var confrimation_response: bool
@@ -133,8 +133,11 @@ func process_text_tags(text: String): return await TEXT.process_text_tags(text)
 #endregion
 
 #region Algorithms
-func create_dsu_checker(noise_map: FastNoiseLite, height: int, width: int, constraint: float): return ALGORITHMS.create_dsu_checker(noise_map, height, width, constraint)
-func rand_coord(width: int, height: int) -> Vector2i: return ALGORITHMS.rand_coord(width, height)
+func build_dsu_regions(noise_map: FastNoiseLite, height: int, width: int, constraint: float): return ALGORITHMS.build_dsu_regions(noise_map, height, width, constraint)
+func save_regions_to_json(_path: String = "user://regions.json") -> Error: return ALGORITHMS.save_regions_to_json(_path)
+func random_point_in_region(region: int, cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i: return ALGORITHMS.random_point_in_region(region, cutoff, is_valid)
+func random_point_in_any_region(cutoff: float = 0.0, is_valid: Callable = Callable()) -> Vector2i: return ALGORITHMS.random_point_in_any_region(cutoff, is_valid)
+func get_largest_region() -> int: return ALGORITHMS.get_largest_region()
 func rand_spread(chance: float, limit: int) -> int: return ALGORITHMS.rand_spread(chance, limit)
 func rand_chance(chance: float) -> bool: return ALGORITHMS.rand_chance(chance)
 func set_seed(_seed: int = 0): return ALGORITHMS.set_seed(_seed)
@@ -262,4 +265,4 @@ func _input(event: InputEvent) -> void:
 			Audio.play_exit_menu_sfx()
 	if event.is_action_pressed('test'):
 		print('--------------------TEST----------------------')
-		print('Player Pos: ', players.leader.tilemap_position)
+		print(get_largest_region())

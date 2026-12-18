@@ -17,6 +17,7 @@ class_name UIOverlay
 @export var save_icon: Control
 
 @export_category("Overlays")
+@export var overlay_container: Node
 @export var save_menu: SaveMenu
 @export var settings_menu: OverlayMenu
 @export var inventory_menu: InventoryMenu
@@ -26,6 +27,7 @@ class_name UIOverlay
 var curr_menu: Control
 var menu_list: Array
 var save_enabled: bool = true
+var overlay_data: Dictionary [Node, bool] = {}
 
 
 func _get_key_event_keycode(action_name: String) -> String:
@@ -70,8 +72,24 @@ func load_ui_elements():
 	music_display.update_track()
 
 func disable():
+	print('Disabling Overlay')
+	if is_instance_valid(overlay_container): _hide_overlays()
 	input_processing.set_process_input(false)
 	hide()
+
+
+func _hide_overlays():
+	for i in overlay_container.get_children():
+		if i is Control:
+			overlay_data[i] = i.visible
+			i.hide()
+
+func _restore_overlays():
+	for i in overlay_container.get_children():
+		if i is Control and i in overlay_data:
+			i.visible = overlay_data[i]
+	overlay_data.clear()
+
 
 func connect_signals():
 	if not status_menu.refresh_details_display.is_connected(player_status.display_player_data):
@@ -83,3 +101,4 @@ func connect_signals():
 func _on_visibility_changed() -> void:
 	if visible:
 		input_processing.set_process_input(visible)
+		if is_instance_valid(overlay_container): _restore_overlays()
