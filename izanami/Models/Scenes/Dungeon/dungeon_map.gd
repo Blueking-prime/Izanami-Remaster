@@ -24,8 +24,8 @@ class_name DungeonMap
 @export var noise_map: FastNoiseLite
 
 @export var legend: Array = ['I', 'O', '*', 'T', '█', 'E']
-@export var path_noise_cutoff: float = 0
-@export var enemy_noise_cutoff: float
+@export_range(-1, 1, 0.1) var path_noise_cutoff: float = 0
+@export_range(-1, 1, 0.1) var enemy_noise_cutoff: float
 @export var edge_padding: int = 2
 
 var region: int
@@ -85,8 +85,6 @@ func generate_layout() -> bool:
 		_generate_markers()
 
 		if create_noise_map():
-			print('Noise map created')
-
 			_generate_entities(TILE_TYPES.ENEMY, enemy_no, enemy_tiles, enemy_noise_cutoff + path_noise_cutoff)
 			_generate_entities(TILE_TYPES.TREASURE, treasure_no, treasure_tiles)
 
@@ -253,13 +251,13 @@ func create_noise_map() -> bool:
 		stop = _get_valid_point()
 		if stop == Global.INVALID_COORD:
 			_generation_failure_reason = "No reachable stop point satisfies the distance requirement."
-			save_game_data(point_data)
+			save_point_data(point_data)
 			return false
 		if not _in_same_chunk(start, stop):
 			break
 		point_data.append(stop)
 	filled_coords[stop] = TILE_TYPES.STOP
-	save_game_data(point_data)
+	save_point_data(point_data)
 
 	#print('Stop on edge: ', _check_edge_spawn(stop))
 	return true
@@ -299,13 +297,9 @@ func create_map_display():
 
 	map_display.texture = ImageTexture.create_from_image(map_display.image)
 
-func save_game_data(data: PackedVector2Array) -> void:
-	var file = FileAccess.open("user://point_data" + str(Checks.custom_seed) + ".dat", FileAccess.WRITE)
+func save_point_data(data: PackedVector2Array) -> void:
+	var _filename := "user://point_data" + str(Checks.custom_seed) + ".dat"
+	var file = FileAccess.open(_filename, FileAccess.WRITE)
 	if file:
-		## Option A: Store directly as binary data (preserves Godot types like Vector2)
-		#file.store_var(data)
-
-		#Option B: Store as readable JSON string
 		file.store_string(JSON.stringify(data))
-
 		file.close()

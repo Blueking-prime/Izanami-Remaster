@@ -3,7 +3,7 @@ extends TileMapLayer
 class_name DungeonChunk
 
 @onready var root_node: Dungeon:
-	get(): return get_parent().get_parent().get_parent()
+	get(): return get_parent().root_node
 @onready var map: DungeonMap:
 	get(): return root_node.map
 @onready var enemy_types: ResourceGroup:

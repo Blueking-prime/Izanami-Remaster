@@ -166,15 +166,14 @@ func go_to_overworld():
 
 func handle_out_of_bounds(): pass
 
-func save():
-	pass
+func save(): pass
 
-func load_data(_data):
-	pass
+func load_data(_data): pass
 
 
 func _on_left_map():
-	if not background.confirm_player_location(): handle_out_of_bounds()
+	if not background.confirm_player_location():
+		handle_out_of_bounds()
 
 func _players_dead():
 	overlay.disable()

@@ -3,7 +3,7 @@ extends PanelContainer
 class_name DungeonEnemyDisplay
 
 @onready var root_node: Dungeon:
-	get(): return get_parent().get_parent()
+	get(): return get_parent().get_parent().get_parent()
 
 @export var container: VBoxContainer
 

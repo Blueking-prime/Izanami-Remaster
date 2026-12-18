@@ -116,6 +116,8 @@ func load_scene():
 			Vector2i(2, 2), Vector2i(width - 2, height -2)
 		)
 		tilemap.exit = fixed_exit
+		map_display.hide()
+		overlay.map_cam = null
 
 	overlay.save_enabled = false
 
@@ -131,8 +133,9 @@ func connect_signals():
 	player.detector.hit_exit.connect(_on_detector_hit_exit)
 	player.detector.left_entrance.connect(_on_detector_left_entrance)
 	player.detector.left_chunk_border.connect(_on_detector_hit_border)
-	player.player_moved.connect(_enable_border_collision)
-	player.moved.connect(_update_minimap)
+	if not fixed_layout:
+		player.player_moved.connect(_enable_border_collision)
+		player.moved.connect(_update_minimap)
 
 func disconnect_signals():
 	super.disconnect_signals()
@@ -141,8 +144,9 @@ func disconnect_signals():
 	player.detector.hit_exit.disconnect(_on_detector_hit_exit)
 	player.detector.hit_entrance.disconnect(_on_detector_hit_entrance)
 	player.detector.left_chunk_border.disconnect(_on_detector_hit_border)
-	player.player_moved.disconnect(_enable_border_collision)
-	player.moved.disconnect(_update_minimap)
+	if not fixed_layout:
+		player.player_moved.disconnect(_enable_border_collision)
+		player.moved.disconnect(_update_minimap)
 
 func handle_out_of_bounds():
 	Global.players.leader.tilemap_position = wall_chunks.current_chunk.rect.get_center()
@@ -271,7 +275,7 @@ func initiate_battle(forced: bool):
 	battle.enemy_group = enemy_types
 	battle.enemy_level = enemy_level
 	battle.forced = forced
-	#player.in_battle = true
+
 	hide()
 	# Slight delay to allow game finich cleaning up resources after previous battle
 	#await get_tree().create_timer(1).timeout
@@ -299,7 +303,6 @@ func _on_detector_hit_enemy(body: Enemy) -> void:
 	freeze_enemies()
 	#Global.push_back_player(body.global_position, 1)
 	await get_tree().create_timer(0.5).timeout
-	enemy_display.hide()
 	#! USE scene_file_path TO REMEMBERWHAT NODE TO LOAD
 	if body == boss_enemy:
 		initiate_battle(true)
@@ -320,6 +323,7 @@ func _update_minimap():
 	map_display.update_player_indicator(player.tilemap_position)
 
 func reset_from_battle():
+	canvas_layer.show()
 	super.reset_from_battle()
 	enemy_display.update_display()
 	ability_flags()
