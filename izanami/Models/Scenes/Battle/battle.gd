@@ -12,6 +12,7 @@ class_name Battle
 @export var test_players: Party
 @export var enemies: BattleEnemies
 @export var flags: Dictionary
+var resistance_ability: bool = true
 
 ## CHILD NODES
 @export var setup: BattleSetup
@@ -38,6 +39,7 @@ func _ready() -> void:
 	else :
 		Global.players = test_players
 
+	setup.ability_flags()
 	setup.actor_setup()
 	#print(turn_order)
 	process_turns.act()

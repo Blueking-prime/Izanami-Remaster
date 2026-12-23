@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://b3nogdpgqda7d" path="res://Models/Characters/battle_sprite.tscn" id="4_5t7r8"]
 [ext_resource type="Script" uid="uid://cnlodrfk3ygh6" path="res://Models/Scenes/Battle/battle_key_processing.gd" id="5_6gl7k"]
 [ext_resource type="Resource" uid="uid://d1ojuriup7dgc" path="res://Configs/all_enemies.tres" id="5_6mwjl"]
+[ext_resource type="PackedScene" uid="uid://mmkequvllobb" path="res://Models/Scenes/Battle/resistance_display.tscn" id="5_hcpai"]
 [ext_resource type="Script" uid="uid://5uwa33jhw5eq" path="res://Models/Scenes/Battle/battle_turn_actions.gd" id="5_jqv44"]
 [ext_resource type="Script" uid="uid://b221itnwg2fwd" path="res://Models/Scenes/Battle/battle_actions.gd" id="6_mlml3"]
+[ext_resource type="PackedScene" uid="uid://bahbw57ddd7vt" path="res://Scripts/menu_switcher.tscn" id="10_u5nt6"]
 [ext_resource type="PackedScene" uid="uid://twvv0wexmurt" path="res://Models/UI/OptionMenus/options.tscn" id="11_bvqio"]
 [ext_resource type="PackedScene" uid="uid://b6upr174weyam" path="res://Models/Scenes/Battle/status_effect_display.tscn" id="12_7nh36"]
 [ext_resource type="PackedScene" uid="uid://x6cb76ly3pgx" path="res://Models/Scenes/Battle/results_screen.tscn" id="13_ppcew"]
@@ -30,7 +32,7 @@ process_turns = NodePath("Turns")
 process_actions = NodePath("Actions")
 canvas_layer = NodePath("CanvasLayer")
 
-[node name="Setup" type="Node" parent="." unique_id=980132329 node_paths=PackedStringArray("results_screen", "player_section", "choice", "options", "desc_box_parent", "action_log", "status_container")]
+[node name="Setup" type="Node" parent="." unique_id=980132329 node_paths=PackedStringArray("results_screen", "player_section", "choice", "options", "desc_box_parent", "action_log", "status_container", "resistance_container")]
 script = ExtResource("3_dbox5")
 results_screen = NodePath("../CanvasLayer/ResultsScreen")
 player_section = NodePath("../CanvasLayer/ActorContainer/PlayerSection")
@@ -39,7 +41,9 @@ options = NodePath("../CanvasLayer/ActionBoxUI/HBox/Options")
 desc_box_parent = NodePath("../CanvasLayer/ActionBoxUI/HBox")
 action_log = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer/Log/Scroll/LogText")
 status_container = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer/Status/Scroll/VBoxContainer")
+resistance_container = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer/Info/Scroll/VBoxContainer")
 status_display_scene = ExtResource("12_7nh36")
+resistance_display_scene = ExtResource("5_hcpai")
 
 [node name="Input" type="Node" parent="." unique_id=1400202352 node_paths=PackedStringArray("choice", "options", "dummy_control", "desc_box", "dummy_option", "attack_button", "skills_button", "items_button", "guard_button", "run_button", "key_processing")]
 script = ExtResource("4_1gqnq")
@@ -68,6 +72,9 @@ log_scroll = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer/Log/Scroll")
 
 [node name="Actions" type="Node" parent="." unique_id=1799230028]
 script = ExtResource("6_mlml3")
+
+[node name="MenuSwitcher" parent="." unique_id=305803824 node_paths=PackedStringArray("menu_container") instance=ExtResource("10_u5nt6")]
+menu_container = NodePath("../CanvasLayer/ActionBoxUI/HBox/TabContainer")
 
 [node name="Players" parent="." unique_id=1679969314 instance=ExtResource("2_a6unq")]
 visible = false
@@ -190,6 +197,27 @@ size_flags_horizontal = 3
 follow_focus = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer/Status/Scroll" unique_id=1370191258]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Info" type="MarginContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer" unique_id=1999220574]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+metadata/_tab_index = 2
+
+[node name="Scroll" type="ScrollContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer/Info" unique_id=1934157036]
+layout_mode = 2
+size_flags_horizontal = 3
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer/Info/Scroll" unique_id=34006131]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

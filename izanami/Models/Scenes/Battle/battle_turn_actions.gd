@@ -72,6 +72,7 @@ func advance_actor():
 	act()
 
 func kill_enemies():
+	var _res_panel
 	for i in enemy_array:
 		if not i.alive:
 			if i.trigger_revive(): continue
@@ -87,10 +88,17 @@ func kill_enemies():
 			setup.status_container.remove_child(i.statuses.status_effect_display)
 			i.statuses.status_effect_display.queue_free()
 
+			_res_panel = setup.resistance_display_data[i]
+			setup.resistance_container.remove_child(_res_panel)
+			_res_panel.queue_free()
+			setup.resistance_display_data.erase(i)
+
 			enemy_array.erase(i)
 			turn_order.erase(i)
 			actors.erase(i)
 			i.queue_free()
+
+	_res_panel = null
 
 func check_if_enemies_all_dead():
 	for i in enemy_array:

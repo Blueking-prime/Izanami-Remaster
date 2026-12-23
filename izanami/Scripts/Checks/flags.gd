@@ -175,8 +175,6 @@ var cave_one_trigger: bool = false
 var cave_two_trigger: bool = false
 var cave_three_trigger: bool = false
 
-var enemy_display_ability: bool = false
-
 #region Party Member Flags
 var is_party_full: bool:
 	get(): return Global.players.is_party_full()
@@ -188,4 +186,11 @@ var momiji_in_party: bool = false
 
 #region Cutscene Flags
 var played_cutscenes: Array = []
+#endregion
+
+#region Abilities
+var sprint_unlocked: bool = false
+var enemy_display_ability: bool = false
+var reveal_end_ability: bool = false
+var resistance_display_ability: bool = false
 #endregion

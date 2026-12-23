@@ -39,6 +39,7 @@ class_name Player
 
 ## CONSTANTS
 const SP_RESTORE_FRACTION: float = 0.05
+const SPRINT_FACTOR: float = 2
 @export var level_cap: int = 60
 @export var speed: int = 50
 @export var cost: int = 100
@@ -52,6 +53,7 @@ var freeze_movement: bool = false:
 		freeze_movement = arg
 		if arg:
 			velocity = Vector2.ZERO
+var sprint: bool = false
 
 func load_character():
 	ally = 1
@@ -83,6 +85,8 @@ func _physics_process(delta: float) -> void:
 
 		if direction.length():
 			velocity = direction * speed * delta * 1000
+			if Input.is_action_pressed('sprint_key') and sprint:
+				velocity *= SPRINT_FACTOR
 			player_moved.emit()
 		else:
 			velocity.x = move_toward(velocity.x, 0, speed)
@@ -151,6 +155,10 @@ func guard():
 	super.guard()
 	restore(max_sp * SP_RESTORE_FRACTION)
 
+func ability_flags():
+	if Checks.check_flags(['sprint_unlocked']):
+		sprint = true
+
 ## CHILD NODE FUNCTIONS
 ### SP
 func consume_sp(value: float) -> bool:
@@ -176,7 +184,6 @@ func show_skill_menu(menu: Options):
 	_display_skills()
 	skill_menu.grab_focus()
 
-
 func _on_skill_list_selected(index: int) -> void:
 	Global.show_description(get_skill_by_id(index))
 	Global.description_box.size_flags_stretch_ratio = 2
@@ -195,7 +202,6 @@ func show_item_menu(menu: Options):
 	if not item_menu.item_selected.is_connected(_on_item_list_selected): item_menu.item_selected.connect(_on_item_list_selected)
 	_display_items()
 	item_menu.grab_focus()
-
 
 func use_item(item: Item, _target):
 	super.use_item(item, _target)
@@ -275,6 +281,8 @@ func load_data(data: CharacterSaveData):
 
 	hp = data.hp
 	sp = data.sp
+
+	ability_flags()
 
 #func _on_detector_object_hit(object_type: Variant) -> void:
 	#Global.print_to_log(object_type, ' hit')

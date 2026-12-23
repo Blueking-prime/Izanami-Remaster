@@ -10,6 +10,7 @@ class_name BattleSetup
 @export var desc_box_parent: Control
 @export var action_log: Label
 @export var status_container: VBoxContainer
+@export var resistance_container: VBoxContainer
 
 @onready var process_turns: BattleTurns = get_parent().process_turns
 @onready var process_input: BattleInput = get_parent().process_input
@@ -20,6 +21,13 @@ class_name BattleSetup
 @onready var demonitarium: Demonitarium = get_parent().demonitarium
 
 @export var status_display_scene: PackedScene
+@export var resistance_display_scene: PackedScene
+
+var resistance_display_data: Dictionary [Base_Character, ResistanceDisplay]
+
+func ability_flags():
+	if Checks.check_flags(['resistance_display_ability']):
+		get_parent().resistance_ability = true
 
 func actor_setup():
 	Global.description_box_parent = desc_box_parent
@@ -37,11 +45,7 @@ func actor_setup():
 	process_turns.turn_order = process_turns.actors.slice(0)
 	process_turns.turn_order.sort_custom(func(a, b): return a.stats['AGI'] > b.stats['AGI'])
 
-	for i in process_turns.actors:
-		var _display: StatusEffectDisplay = status_display_scene.instantiate()
-		i.statuses.status_effect_display = _display
-		_display.update_info(i)
-		status_container.add_child(_display)
+	_setup_displays()
 
 	if not process_turns.log_scroll.get_v_scroll_bar().changed.is_connected(process_turns._scroll_log_to_end):
 		process_turns.log_scroll.get_v_scroll_bar().changed.connect(process_turns._scroll_log_to_end)
@@ -50,6 +54,19 @@ func actor_setup():
 	Audio.call_deferred('set_background_music')
 	LoadingScreen.hide()
 
+
+
+func _setup_displays():
+	for i in process_turns.actors:
+		var stat_display: StatusEffectDisplay = status_display_scene.instantiate()
+		i.statuses.status_effect_display = stat_display
+		stat_display.update_info(i)
+		status_container.add_child(stat_display)
+		if get_parent().resistance_ability:
+			var res_display: ResistanceDisplay = resistance_display_scene.instantiate()
+			res_display.update_info(i)
+			resistance_display_data[i] = res_display
+			resistance_container.add_child(res_display)
 
 func _player_party_setup():
 	Global.players.player_section = player_section

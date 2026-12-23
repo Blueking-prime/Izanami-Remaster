@@ -37,6 +37,8 @@ func action():
 	process_input.desc_box.show()
 	process_turns.advance_actor()
 
+	setup.resistance_display_data[process_turns.current_player].update_info(process_turns.current_player)
+
 
 
 ## ACTION MENU FUNCTIONS
