@@ -12,7 +12,7 @@ class_name Battle
 @export var test_players: Party
 @export var enemies: BattleEnemies
 @export var flags: Dictionary
-var resistance_ability: bool = true
+var resistance_ability: bool = false
 
 ## CHILD NODES
 @export var setup: BattleSetup

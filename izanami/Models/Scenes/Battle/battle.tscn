@@ -158,9 +158,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 mouse_filter = 0
-current_tab = 0
+current_tab = 2
 
 [node name="Log" type="MarginContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer" unique_id=273079223]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -202,7 +203,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Info" type="MarginContainer" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer" unique_id=1999220574]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -221,6 +221,13 @@ follow_focus = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/ActionBoxUI/HBox/TabContainer/Info/Scroll/VBoxContainer" unique_id=410606089]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Not Unlocked"
+horizontal_alignment = 1
+vertical_alignment = 3
 
 [node name="Actions" type="VBoxContainer" parent="CanvasLayer/ActionBoxUI/HBox" unique_id=1543829593]
 layout_mode = 2

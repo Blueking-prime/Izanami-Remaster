@@ -28,6 +28,10 @@ var resistance_display_data: Dictionary [Base_Character, ResistanceDisplay]
 func ability_flags():
 	if Checks.check_flags(['resistance_display_ability']):
 		get_parent().resistance_ability = true
+		for i in resistance_container.get_children():
+			if is_instance_valid(i):
+				resistance_container.remove_child(i)
+				i.queue_free()
 
 func actor_setup():
 	Global.description_box_parent = desc_box_parent
@@ -53,7 +57,6 @@ func actor_setup():
 	get_tree().current_scene = get_parent()
 	Audio.call_deferred('set_background_music')
 	LoadingScreen.hide()
-
 
 
 func _setup_displays():

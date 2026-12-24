@@ -11,7 +11,7 @@ class_name Town
 @export var palace: Node
 @export var test: Node
 
-var locations = ["Palace", "Church", "Smithy", "Apothecary", "Demonitorium", "Dungeon", "SlaveMarket", "CustomTrigger"]
+var locations = ["Palace", "Church", "Smithy", "Apothecary", "Demonitarium", "Dungeon", "SlaveMarket", "CustomTrigger"]
 var disable_entrance: bool = false
 
 func set_scene_state():
@@ -21,6 +21,7 @@ func set_scene_state():
 func _disable_hidden_buildings():
 	for i in get_children():
 		if i is StaticBody2D and i.name in locations:
+			print('disabling')
 			i.get_child(0).disabled = not i.visible
 
 func _check_building(node: Variant):
